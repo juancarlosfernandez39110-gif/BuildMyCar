@@ -1,0 +1,16 @@
+# BuildMyCar
+
+Aplicación para crear, planificar y gestionar proyectos de modificación de coches: garaje, modificaciones, presupuestos, catálogo de piezas y progreso visual.
+
+## Estructura
+
+- `BuildMyCar/` → aplicación Android.
+- `buildmycar-api/` → backend Spring Boot.
+- `documentation/` → documentación técnica y funcional.
+- `AGENTS.md` → instrucciones para los agentes.
+- `context.md` → contexto general del proyecto.
+- `STATUS.md` → estado actual del desarrollo.
+
+## Tecnologías
+
+Android (Java, XML, Material Components, Retrofit) · Spring Boot · MySQL 8 · Flyway · Docker Compose. Web en una fase posterior.

@@ -1,0 +1,24 @@
+# Modelo de datos inicial
+
+Base de datos: `buildmycar` (MySQL 8). Cambios solo mediante migraciones Flyway versionadas.
+El modelo evolucionará por fases: crear cada tabla solo cuando su fase la necesite.
+
+## Entidades previstas por fase
+
+- Fase 1: users
+- Fase 2: cars
+- Fase 3: projects, modifications
+- Fase 4: (sin tablas nuevas; cálculos sobre modifications)
+- Fase 5: part_brands, parts, user_parts (o parts con propietario opcional)
+- Fase 6: photos
+- Fase 9: tablas sociales (por definir)
+
+## Reglas
+
+- Cada coche pertenece a un usuario; proyectos, modificaciones y fotos se acceden siempre a través de su coche y su usuario.
+- Importes en `DECIMAL`.
+- Una modificación creada desde una pieza del catálogo guarda snapshot del precio aplicado.
+- Piezas del catálogo oficial: sin propietario y de solo lectura para usuarios. Piezas personales: con propietario.
+- Estados de una modificación: PLANNED, PURCHASED, INSTALLED.
+- Índices solo cuando estén justificados.
+- No borrar migraciones ya aplicadas: crear una migración correctiva nueva.

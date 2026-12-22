@@ -1,0 +1,33 @@
+# Fases de BuildMyCar
+
+Cada fase termina con algo que funciona, con pruebas, y requiere aprobación para pasar a la siguiente.
+
+## Fase 1 — Base y usuarios
+Proyecto backend, Docker, Flyway. Registro, login y logout con JWT. Aislamiento de datos por usuario.
+
+## Fase 2 — Garaje
+Varios coches por usuario: marca, modelo, año, motor, matrícula opcional, notas. Ficha del coche.
+
+## Fase 3 — Proyectos y modificaciones
+Proyectos por coche (por ejemplo "Stage 1", "Estética"). Modificaciones con nombre, categoría, estado (PLANNED, PURCHASED, INSTALLED) y coste. Pantallas Android de gestión.
+
+## Fase 4 — Presupuestos
+Coste previsto frente a coste real por modificación, por categoría y por proyecto. Totales, restante y porcentaje usado. Reglas en `budget-rules.md`.
+
+## Fase 5 — Catálogo de piezas
+Catálogo propio de marcas y piezas, con carga inicial desde archivos. Buscador. Añadir una pieza a un proyecto con snapshot de precio. Piezas personales del usuario. Detalle en `catalog.md`.
+
+## Fase 6 — Fotos y progreso
+Subida de fotos por coche y proyecto, antes y después, cronología del progreso. Diseño visual cuidado.
+
+## Fase 7 — Aplicación web
+Cliente web sobre la misma API. Tecnología a decidir con el propietario al empezar la fase.
+
+## Fase 8 — IA
+Ayudas para planificar un build, resumir proyectos y sugerir modificaciones. Alcance a definir al llegar.
+
+## Fase 9 — Parte social
+Perfil público opcional y compartir builds. Moderación y privacidad a definir al llegar.
+
+## Fase posterior opcional
+Integraciones con catálogos externos, tras comprobar disponibilidad y licencia.
