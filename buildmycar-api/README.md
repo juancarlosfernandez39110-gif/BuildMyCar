@@ -108,6 +108,24 @@ La respuesta trae `total` y `categories`: una entrada, con `category` y su propi
 
 Se calculan en cada petición con las reglas de [`budget-rules.md`](../documentation/budget-rules.md). Si el proyecto o el coche no existe o es de otro usuario, responde 404.
 
+## Catálogo de piezas
+
+| Petición | Datos | Respuesta |
+|---|---|---|
+| `GET /api/parts` | `search`, `category` y `own`, opcionales | 200 con `parts` y `hasMore` |
+| `POST /api/parts` | datos de la pieza | 201 con la pieza personal creada |
+| `GET /api/parts/{id}` | — | 200 con la pieza |
+| `PUT /api/parts/{id}` | datos de la pieza, completos | 200 con la pieza actualizada; 403 si es del catálogo |
+| `DELETE /api/parts/{id}` | — | 204; 403 si es del catálogo |
+| `POST /api/projects/{projectId}/parts` | `partId`; `quantity` vale 1 si no se envía | 201 con la modificación creada |
+
+- El buscador devuelve las piezas del catálogo y las personales del usuario; con `own=true`, solo las personales. Todas las palabras de `search` deben aparecer en la marca o en el nombre, sin distinguir mayúsculas ni tildes.
+- Devuelve 100 piezas como máximo; `hasMore` indica que hay más.
+- Datos de una pieza: `name`, `category` y `price` son obligatorios; `brand` y `url`, opcionales. Las respuestas añaden `id`, `own` (si es personal) y `priceCheckedOn` (día en que se comprobó el precio; `null` si no se ha comprobado).
+- Añadir una pieza a un proyecto crea una modificación `PLANNED` con una copia de su nombre, categoría y precio. Cambiar o borrar después la pieza no altera el proyecto.
+
+El catálogo se carga desde un archivo al arrancar: ver [`catalog.md`](../documentation/catalog.md).
+
 ## Pruebas
 
 Con Docker abierto: `.\mvnw.cmd test` en Windows o `./mvnw test` en macOS y Linux. Usan un MySQL temporal propio (Testcontainers), así que no tocan tus datos y no necesitan `.env`.

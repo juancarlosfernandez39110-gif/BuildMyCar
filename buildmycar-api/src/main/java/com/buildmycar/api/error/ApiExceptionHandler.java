@@ -21,6 +21,7 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import com.buildmycar.api.auth.EmailAlreadyRegisteredException;
+import com.buildmycar.api.part.ReadOnlyPartException;
 
 /** Convierte los errores en respuestas "problem+json" con textos en español y sin detalles internos. */
 @RestControllerAdvice
@@ -36,6 +37,11 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler
 	ProblemDetail handleNotFound(NotFoundException ex) {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+	}
+
+	@ExceptionHandler
+	ProblemDetail handleReadOnlyPart(ReadOnlyPartException ex) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());
 	}
 
 	@ExceptionHandler

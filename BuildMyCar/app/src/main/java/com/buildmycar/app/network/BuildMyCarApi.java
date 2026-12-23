@@ -5,6 +5,10 @@ import com.buildmycar.app.auth.Session;
 import com.buildmycar.app.budget.Budget;
 import com.buildmycar.app.garage.Car;
 import com.buildmycar.app.modification.Modification;
+import com.buildmycar.app.modification.ModificationCategory;
+import com.buildmycar.app.part.Part;
+import com.buildmycar.app.part.PartSearch;
+import com.buildmycar.app.part.PartToAdd;
 import com.buildmycar.app.project.Project;
 
 import java.util.List;
@@ -16,6 +20,7 @@ import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
 
 public interface BuildMyCarApi {
 
@@ -72,6 +77,26 @@ public interface BuildMyCarApi {
 
     @DELETE("api/modifications/{id}")
     Call<Void> deleteModification(@Path("id") long id);
+
+    /** Los filtros en null no se envían. */
+    @GET("api/parts")
+    Call<PartSearch> parts(@Query("search") String search, @Query("category") ModificationCategory category,
+            @Query("own") boolean onlyOwn);
+
+    @POST("api/parts")
+    Call<Part> createPart(@Body Part part);
+
+    @GET("api/parts/{id}")
+    Call<Part> part(@Path("id") long id);
+
+    @PUT("api/parts/{id}")
+    Call<Part> updatePart(@Path("id") long id, @Body Part part);
+
+    @DELETE("api/parts/{id}")
+    Call<Void> deletePart(@Path("id") long id);
+
+    @POST("api/projects/{projectId}/parts")
+    Call<Modification> addPart(@Path("projectId") long projectId, @Body PartToAdd part);
 
     @GET("api/cars/{id}/budget")
     Call<Budget> carBudget(@Path("id") long id);

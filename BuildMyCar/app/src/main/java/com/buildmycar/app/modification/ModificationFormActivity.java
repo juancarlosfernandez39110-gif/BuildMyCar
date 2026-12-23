@@ -1,8 +1,6 @@
 package com.buildmycar.app.modification;
 
-import android.text.method.DigitsKeyListener;
 import android.view.View;
-import android.widget.EditText;
 
 import com.buildmycar.app.R;
 import com.buildmycar.app.databinding.ActivityModificationFormBinding;
@@ -10,7 +8,6 @@ import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.FormActivity;
 import com.buildmycar.app.ui.Numbers;
 import com.buildmycar.app.ui.Screens;
-import com.google.android.material.textfield.TextInputLayout;
 
 import java.math.BigDecimal;
 import java.util.Map;
@@ -31,9 +28,8 @@ public class ModificationFormActivity extends FormActivity<Modification> {
                         "actualCost", binding.actualCostLayout),
                 model, R.string.add_modification, R.string.edit_modification);
 
-        // El teclado numérico solo acepta el punto; en España los decimales se escriben con coma.
-        binding.plannedCost.setKeyListener(DigitsKeyListener.getInstance("0123456789.,"));
-        binding.actualCost.setKeyListener(DigitsKeyListener.getInstance("0123456789.,"));
+        acceptCosts(binding.plannedCost);
+        acceptCosts(binding.actualCost);
 
         binding.category.setSimpleItems(Stream.of(ModificationCategory.values())
                 .map(category -> getString(category.label)).toArray(String[]::new));
@@ -88,16 +84,6 @@ public class ModificationFormActivity extends FormActivity<Modification> {
         BigDecimal actualCost = planned ? null : Numbers.parseCost(text(binding.actualCost));
         return new Modification(text(binding.name), model.category, model.status, quantity,
                 Numbers.parseCost(text(binding.plannedCost)), actualCost);
-    }
-
-    /** Un importe vacío es legible: si es obligatorio, lo dice la API. */
-    private boolean checkCost(EditText view, TextInputLayout layout) {
-        String text = text(view);
-        if (text == null || Numbers.parseCost(text) != null) {
-            return true;
-        }
-        layout.setError(getString(R.string.invalid_cost));
-        return false;
     }
 
     private void showSelection() {
