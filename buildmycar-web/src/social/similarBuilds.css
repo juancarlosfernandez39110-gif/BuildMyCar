@@ -1,0 +1,29 @@
+/* Builds de otros con el mismo coche, en la ficha del coche. */
+.similar {
+  margin-top: 3rem;
+}
+
+.similar > h2 {
+  margin-bottom: 1rem;
+}
+
+.similar-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1.25rem;
+}
+
+.similar-build {
+  height: 100%;
+}
+
+.similar-build .photo {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.similar-build .card-body {
+  display: grid;
+  gap: 0.35rem;
+  overflow-wrap: anywhere;
+}

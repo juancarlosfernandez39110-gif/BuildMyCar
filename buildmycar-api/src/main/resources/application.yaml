@@ -36,6 +36,8 @@ app:
     secret: ${JWT_SECRET:}
     # Tiempo hasta que el usuario tiene que volver a iniciar sesión.
     expiration: ${JWT_EXPIRATION:7d}
+  # Dirección de la web, la que llevan dentro los códigos QR.
+  web-url: ${WEB_URL:http://localhost:5173}
   moderation:
     # Correos de las cuentas que ven las denuncias y pueden retirar contenido, separados por comas.
     emails: ${MODERATOR_EMAILS:}

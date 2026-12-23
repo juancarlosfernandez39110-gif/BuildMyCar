@@ -25,8 +25,9 @@ public class Moderators {
 		this.users = users;
 	}
 
+	/** Con null, quien pregunta no ha iniciado sesión. */
 	boolean includes(Long userId) {
-		return !emails.isEmpty() && users.findById(userId).filter(user -> emails.contains(user.getEmail())).isPresent();
+		return userId != null && !emails.isEmpty() && users.findById(userId).filter(user -> emails.contains(user.getEmail())).isPresent();
 	}
 
 	void require(Long userId) {
