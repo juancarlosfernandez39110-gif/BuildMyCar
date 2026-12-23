@@ -64,6 +64,7 @@ Salvo registro, login y `/actuator/health`, todo exige la cabecera `Authorizatio
 | `GET /api/cars/{id}` | — | 200 con la ficha del coche |
 | `PUT /api/cars/{id}` | datos del coche, completos | 200 con el coche actualizado; un campo opcional que no se envía queda vacío |
 | `DELETE /api/cars/{id}` | — | 204; el borrado es definitivo e incluye sus proyectos, modificaciones y fotos |
+| `GET /api/car-models` | — | 200 con las marcas (`brand`) y sus `models`, cada uno con `name` y `body`, para sugerirlos al añadir un coche: ver [`car-models.md`](../documentation/car-models.md) |
 
 Datos del coche: `brand`, `model`, `year` y `engine` son obligatorios; `licensePlate` y `notes`, opcionales. Las respuestas añaden `id`, `createdAt` y `coverPhotoId` (su foto más reciente, o `null`). Si el coche no existe o es de otro usuario, responde 404.
 

@@ -12,6 +12,8 @@ beforeEach(() => {
       disconnect() {}
     },
   );
+  // Como en los navegadores recientes, devuelve una promesa.
+  Element.prototype.scrollIntoView ??= (() => Promise.resolve()) as unknown as Element['scrollIntoView'];
   HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
     this.open = true;
   };

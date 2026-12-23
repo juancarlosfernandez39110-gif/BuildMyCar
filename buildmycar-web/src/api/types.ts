@@ -40,6 +40,12 @@ export interface Car {
   coverPhotoId: number | null;
 }
 
+/** Una marca y sus modelos, para sugerirlos al añadir un coche. */
+export interface CarBrand {
+  brand: string;
+  models: { name: string; body: string }[];
+}
+
 export interface Project {
   id: number;
   carId: number;
