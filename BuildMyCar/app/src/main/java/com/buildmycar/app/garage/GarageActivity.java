@@ -3,6 +3,7 @@ package com.buildmycar.app.garage;
 import android.content.Intent;
 
 import com.buildmycar.app.R;
+import com.buildmycar.app.homologation.HomologationActivity;
 import com.buildmycar.app.maintenance.CarReminder;
 import com.buildmycar.app.maintenance.MaintenanceActivity;
 import com.buildmycar.app.maintenance.MaintenanceNotices;
@@ -82,6 +83,8 @@ public class GarageActivity extends ListActivity {
     protected void onMenuItem(int itemId) {
         if (itemId == R.id.catalog) {
             startActivity(new Intent(this, CatalogActivity.class));
+        } else if (itemId == R.id.homologation) {
+            startActivity(HomologationActivity.guide(this));
         } else if (itemId == R.id.wishlist) {
             startActivity(new Intent(this, WishlistActivity.class));
         } else if (itemId == R.id.explore) {

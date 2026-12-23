@@ -6,6 +6,7 @@ import com.buildmycar.app.R;
 import com.buildmycar.app.ai.SuggestionsActivity;
 import com.buildmycar.app.ai.SummaryActivity;
 import com.buildmycar.app.budget.BudgetActivity;
+import com.buildmycar.app.homologation.HomologationActivity;
 import com.buildmycar.app.modification.CostText;
 import com.buildmycar.app.modification.Modification;
 import com.buildmycar.app.modification.ModificationFormActivity;
@@ -94,6 +95,8 @@ public class ProjectActivity extends ListActivity {
             startActivity(new Intent(this, SharingFormActivity.class).putExtra(SharingFormActivity.EXTRA_ID, id));
         } else if (itemId == R.id.ai_summary) {
             startActivity(SummaryActivity.of(this, id));
+        } else if (itemId == R.id.homologation) {
+            startActivity(HomologationActivity.ofProject(this, id));
         } else {
             Screens.confirmDelete(this, R.string.delete_project_title, R.string.delete_project_message, this::delete);
         }

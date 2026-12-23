@@ -25,6 +25,7 @@ Lee `context.md` solo si necesitas contexto general. Lee la documentación espec
 | Catálogo de piezas | `documentation/catalog.md` |
 | Marcas y modelos sugeridos | `documentation/car-models.md` |
 | Coche en 3D | `documentation/car-3d.md` |
+| Guía de ITV y homologación | `documentation/homologation.md` |
 | Mantenimiento, avisos y su gasto | `documentation/maintenance.md` |
 | Vídeo del antes y el después | `documentation/video.md` |
 | Perfiles, builds compartidos y denuncias | `documentation/social.md` |

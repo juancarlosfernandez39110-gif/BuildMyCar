@@ -7,6 +7,9 @@
         android:id="@+id/ai_summary"
         android:title="@string/ai_summary" />
     <item
+        android:id="@+id/homologation"
+        android:title="@string/homologation" />
+    <item
         android:id="@+id/edit"
         android:title="@string/edit_project" />
     <item

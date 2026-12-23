@@ -6,6 +6,8 @@ import { BudgetPage } from './budget/BudgetPage';
 import { CarFormPage } from './garage/CarFormPage';
 import { CarPage } from './garage/CarPage';
 import { GaragePage } from './garage/GaragePage';
+import { GuidePage } from './homologation/GuidePage';
+import { ProjectHomologationPage } from './homologation/ProjectHomologationPage';
 import { MaintenancePage } from './maintenance/MaintenancePage';
 import { RecordFormPage } from './maintenance/RecordFormPage';
 import { ReminderFormPage } from './maintenance/ReminderFormPage';
@@ -77,11 +79,13 @@ export function App() {
         <Route path="/proyectos/:id/piezas" element={<CatalogPage choosing />} />
         <Route path="/proyectos/:id/ideas" element={<SuggestionsPage />} />
         <Route path="/proyectos/:id/resumen" element={<SummaryPage />} />
+        <Route path="/proyectos/:id/homologacion" element={<ProjectHomologationPage />} />
         <Route path="/modificaciones/:id" element={<ModificationFormPage editing />} />
         <Route path="/fotos/:id" element={<PhotoFormPage />} />
         <Route path="/catalogo" element={<CatalogPage />} />
         <Route path="/catalogo/nueva" element={<PartFormPage />} />
         <Route path="/catalogo/:id" element={<PartFormPage editing />} />
+        <Route path="/homologacion" element={<GuidePage />} />
         <Route path="/deseos" element={<WishlistPage />} />
         <Route path="/explorar" element={<ExplorePage />} />
         <Route path="/builds/:id" element={<BuildPage />} />

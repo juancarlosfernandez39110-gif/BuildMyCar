@@ -1,0 +1,586 @@
+{
+  "checkedOn": "2026-12-23",
+  "sources": [
+    {
+      "title": "Manual de Reformas de Vehículos, revisión 7ª, corrección 2ª (en vigor desde el 6 de febrero de 2026)",
+      "url": "https://www.aeca-itv.com/wp-content/uploads/2026/02/Manual-de-Reformas-de-Vehiculos-Revision-7-Correcion-2.pdf"
+    },
+    {
+      "title": "Real Decreto 866/2010, que regula la tramitación de las reformas de vehículos",
+      "url": "https://www.boe.es/eli/es/rd/2010/07/02/866/con"
+    },
+    {
+      "title": "Resolución de 27 de enero de 2026, que aprueba la última corrección del Manual",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-2709"
+    }
+  ],
+  "papers": [
+    {
+      "id": "PROJECT",
+      "name": "Proyecto técnico",
+      "help": "Lo redacta un técnico competente, normalmente un ingeniero, antes de hacer el montaje."
+    },
+    {
+      "id": "WORKSHOP_CERTIFICATE",
+      "name": "Certificado del taller",
+      "help": "Lo firma el taller que monta la pieza. Pregúntale antes de empezar si lo hace."
+    },
+    {
+      "id": "FINAL_CERTIFICATE",
+      "name": "Certificado final de obra",
+      "help": "Lo firma un técnico competente cuando la reforma está terminada, con fotos del coche."
+    },
+    {
+      "id": "CONFORMITY_REPORT",
+      "name": "Informe de conformidad",
+      "help": "Lo emite un servicio técnico de reformas o el fabricante del coche. Dice que el coche sigue cumpliendo las normas."
+    }
+  ],
+  "topics": [
+    {
+      "id": "admision",
+      "title": "Turbo, intercooler y admisión",
+      "category": "ENGINE",
+      "level": "REFORM",
+      "codes": ["2.1", "2.9"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Montar un turbo, un intercooler o una toma de admisión elevada (snorkel) es una reforma.",
+      "notes": ["Si además cambia la potencia máxima, se tramita también la reforma 2.9."],
+      "words": ["turbo", "turbocompresor", "intercooler", "snorkel", "admisión", "colector de admisión", "compresor"]
+    },
+    {
+      "id": "filtro-admision",
+      "title": "Filtros de aire, válvulas de descarga y otras piezas de admisión",
+      "category": "ENGINE",
+      "level": "DEPENDS",
+      "codes": ["2.1"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Es reforma si cambia las características de la admisión del coche.",
+      "notes": [
+        "El Manual no nombra estas piezas una a una. Un filtro de recambio, con la forma del original y en su misma caja, no debería cambiar nada; uno abierto o cónico, sí.",
+        "Con una válvula de descarga o un recuperador de aceite, pregunta antes en tu ITV."
+      ],
+      "words": ["filtro de aire", "filtro cónico", "filtro", "válvula de descarga", "blow off", "dump valve", "recuperador de aceite", "catch can", "decantador"]
+    },
+    {
+      "id": "combustible",
+      "title": "Bomba, inyectores y alimentación de combustible",
+      "category": "ENGINE",
+      "level": "DEPENDS",
+      "codes": ["2.2", "2.9"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Es reforma si la pieza nueva cambia las características de la alimentación de combustible.",
+      "notes": [
+        "Un recambio equivalente al original no cambia las características del coche.",
+        "Si además cambia la potencia máxima, se tramita también la reforma 2.9."
+      ],
+      "words": ["bomba de combustible", "bomba de gasolina", "inyector", "regulador de presión de combustible", "rampa de inyección"]
+    },
+    {
+      "id": "potencia",
+      "title": "Reprogramación y centralitas",
+      "category": "ELECTRONICS",
+      "level": "REFORM",
+      "codes": ["2.9"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Cambiar un sistema o su programación de forma que pueda variar la potencia máxima es una reforma.",
+      "notes": [
+        "Si sube la velocidad máxima, los neumáticos deben tener un código de velocidad adecuado.",
+        "Las emisiones tienen que cumplir lo exigido cuando se matriculó el coche."
+      ],
+      "words": ["reprogramación", "repro", "centralita", "chip", "chiptuning", "mapa motor", "ecu", "unidad de potencia"]
+    },
+    {
+      "id": "motor",
+      "title": "Cambio de motor",
+      "category": "ENGINE",
+      "level": "REFORM",
+      "codes": ["2.3", "2.9"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Montar un motor de distintas características es una reforma.",
+      "notes": [
+        "Si cambia la potencia máxima, se tramita también la reforma 2.9.",
+        "Pasar el coche a eléctrico o híbrido va por otra reforma, la 2.11, que además pide proyecto técnico."
+      ],
+      "words": ["swap", "cambio de motor", "motor completo", "engine swap"]
+    },
+    {
+      "id": "refrigeracion",
+      "title": "Radiador, manguitos y refrigeración",
+      "category": "ENGINE",
+      "level": "DEPENDS",
+      "codes": [],
+      "papers": [],
+      "summary": "El Manual no nombra estas piezas. Un recambio equivalente no cambia las características del coche.",
+      "notes": ["Si el radiador obliga a cortar o cambiar el paragolpes o la carrocería, eso sí puede ser reforma. Consulta con tu ITV."],
+      "words": ["radiador", "manguito", "termostato", "electroventilador"]
+    },
+    {
+      "id": "escape",
+      "title": "Escape, silencioso y catalizador",
+      "category": "EXHAUST",
+      "level": "DEPENDS",
+      "codes": ["2.6", "2.9"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Cambiar las características del escape es reforma, pero hay excepciones para piezas homologadas.",
+      "notes": [
+        "No es reforma cambiar el silencioso por otro que cumpla la Directiva 96/20/CE, ni el catalizador por otro que cumpla la Directiva 98/77/CE. Pide a la tienda el certificado que lo diga.",
+        "Pasar de una salida a dos, o cambiar el recorrido o el volumen del escape, sí es reforma.",
+        "Las emisiones tienen que cumplir lo exigido cuando se matriculó el coche: ten cuidado con quitar el catalizador o el filtro de partículas.",
+        "Si cambia la potencia máxima, se tramita también la reforma 2.9."
+      ],
+      "words": ["escape", "silencioso", "catalizador", "downpipe", "línea de escape", "cat-back", "catback", "colector de escape", "colector", "filtro de partículas"]
+    },
+    {
+      "id": "embrague",
+      "title": "Embrague y volante motor",
+      "category": "TRANSMISSION",
+      "level": "REFORM",
+      "codes": ["3.1"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Cambiar el embrague por otro de distintas características, como uno reforzado, es una reforma.",
+      "notes": [
+        "Un recambio equivalente al original no cambia las características del coche.",
+        "El proyecto técnico y el certificado final de obra no se piden si se cambian a la vez el motor y su caja de cambios.",
+        "El Manual no nombra el volante motor: pregunta en tu ITV."
+      ],
+      "words": ["embrague", "convertidor de par", "volante motor", "volante bimasa", "volante de inercia"]
+    },
+    {
+      "id": "caja-cambios",
+      "title": "Caja de cambios",
+      "category": "TRANSMISSION",
+      "level": "REFORM",
+      "codes": ["3.3"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Modificar la caja de cambios o montar otra de distintas características es una reforma.",
+      "notes": [],
+      "words": ["caja de cambios", "caja secuencial", "cambio secuencial"]
+    },
+    {
+      "id": "diferencial",
+      "title": "Diferencial autoblocante",
+      "category": "TRANSMISSION",
+      "level": "REFORM",
+      "codes": ["3.4"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Montar un autoblocante o cambiar la relación final del diferencial es una reforma.",
+      "notes": ["Cambiar solo la longitud de los árboles de transmisión o sus juntas no lo es."],
+      "words": ["diferencial", "autoblocante", "lsd", "grupo corto", "grupo final"]
+    },
+    {
+      "id": "palanca",
+      "title": "Palanca y pomo del cambio",
+      "category": "TRANSMISSION",
+      "level": "NOT_REFORM",
+      "codes": ["3.6", "8.20"],
+      "papers": [],
+      "summary": "El Manual dice que cambiar una palanca de cambio por otra, o poner otro pomo, no es reforma.",
+      "notes": ["Cambiar el sistema de selección de marchas por otro distinto, por ejemplo de palanca a levas, sí lo es."],
+      "words": ["palanca", "palanca de cambios", "pomo", "short shifter"]
+    },
+    {
+      "id": "suspension",
+      "title": "Muelles, amortiguadores y suspensión roscada",
+      "category": "SUSPENSION",
+      "level": "REFORM",
+      "codes": ["5.1"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Rebajar o elevar el coche, o cambiar las características de la suspensión, es una reforma.",
+      "notes": [
+        "Un recambio equivalente al original no cambia las características del coche.",
+        "Que la pieza traiga un certificado alemán (TÜV o ABE) no sustituye a este trámite. Guárdalo: puede ayudar a quien haga el informe."
+      ],
+      "words": ["suspensión", "muelle", "amortiguador", "coilover", "roscada", "cuerpo roscado", "rebaje", "suspensión neumática"]
+    },
+    {
+      "id": "estabilizadoras",
+      "title": "Barras estabilizadoras y silentblocks",
+      "category": "SUSPENSION",
+      "level": "DEPENDS",
+      "codes": ["5.1"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "El Manual no las nombra. Es reforma si cambian las características de la suspensión.",
+      "notes": ["Una estabilizadora más gruesa o unos silentblocks más duros cambian el comportamiento del coche: pregunta antes en tu ITV."],
+      "words": ["barra estabilizadora", "estabilizadora", "silentblock", "bieleta"]
+    },
+    {
+      "id": "torretas",
+      "title": "Barra de torretas",
+      "category": "SUSPENSION",
+      "level": "NOT_REFORM",
+      "codes": ["5.1"],
+      "papers": [],
+      "summary": "El Manual dice que instalar barras de unión en las torretas de la suspensión no es reforma.",
+      "notes": [],
+      "words": ["barra de torretas", "barra de refuerzo", "barra de unión", "barra entre torretas"]
+    },
+    {
+      "id": "frenos",
+      "title": "Kit de frenos y pinzas",
+      "category": "BRAKES",
+      "level": "REFORM",
+      "codes": ["7.1"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Cambiar las características de los frenos, por ejemplo con pinzas o discos más grandes, es una reforma.",
+      "notes": ["Si el coche lleva control de estabilidad (ESC) de serie y hay que reprogramarlo, la reforma solo se puede hacer si esa reprogramación es posible."],
+      "words": ["kit de frenos", "pinza", "big brake", "freno", "servofreno", "bomba de freno"]
+    },
+    {
+      "id": "recambios-freno",
+      "title": "Discos, pastillas y latiguillos",
+      "category": "BRAKES",
+      "level": "DEPENDS",
+      "codes": ["7.1"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Un recambio homologado de la misma medida no cambia las características del coche. Otra medida o tipo, sí puede ser reforma.",
+      "notes": [
+        "Comprueba que los discos y las pastillas están homologados para tu coche: hay modelos pensados solo para circuito.",
+        "El Manual no nombra los latiguillos metálicos: pregunta en tu ITV."
+      ],
+      "words": ["disco", "disco de freno", "pastilla", "pastilla de freno", "latiguillo", "kit de latiguillos"]
+    },
+    {
+      "id": "neumaticos",
+      "title": "Neumáticos",
+      "category": "WHEELS",
+      "level": "DEPENDS",
+      "codes": ["4.5"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "No es reforma si son equivalentes a los de tu ficha técnica. Si no lo son, sí.",
+      "notes": [
+        "Son equivalentes si el índice de carga y el código de velocidad son iguales o superiores, el diámetro exterior no varía más de un 3 % y la llanta es la adecuada para ellos.",
+        "Ese 3 % se mide con los neumáticos de la homologación del coche, no con otros que se añadieran después en una reforma.",
+        "Si no son equivalentes pero están en la homologación de tu coche, basta con que la ITV lo anote en la ficha.",
+        "No se admiten si pueden rozar con otras partes del coche."
+      ],
+      "words": ["neumático", "rueda", "cubierta", "semislick"]
+    },
+    {
+      "id": "llantas",
+      "title": "Llantas",
+      "category": "WHEELS",
+      "level": "DEPENDS",
+      "codes": ["4.4", "4.5"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Es reforma si cambia el ancho de vía, es decir, si las ruedas quedan más hacia fuera o hacia dentro.",
+      "notes": [
+        "Mira la anchura y el ET (bombeo) de la llanta: si no son como los de origen, el ancho de vía suele cambiar.",
+        "En turismos, el proyecto técnico y el certificado final de obra solo se piden si el cambio supera los 60 mm.",
+        "Si con la llanta cambia la medida del neumático, mira también el apartado «Neumáticos».",
+        "No se admiten si pueden rozar con otras partes del coche."
+      ],
+      "words": ["llanta", "juego de llantas"]
+    },
+    {
+      "id": "separadores",
+      "title": "Separadores de rueda",
+      "category": "WHEELS",
+      "level": "REFORM",
+      "codes": ["4.4"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Los separadores cambian el ancho de vía, así que son una reforma.",
+      "notes": [
+        "En turismos, el proyecto técnico y el certificado final de obra solo se piden si el cambio supera los 60 mm.",
+        "Quitarlos y volver al ancho original no es reforma si el cambio era de menos de 60 mm, pero la ITV debe anotarlo."
+      ],
+      "words": ["separador", "pro-spacer", "espaciador"]
+    },
+    {
+      "id": "aleron",
+      "title": "Alerón",
+      "category": "EXTERIOR",
+      "level": "REFORM",
+      "codes": ["8.52"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "El Manual nombra los alerones entre los elementos exteriores que son reforma.",
+      "notes": [
+        "Las molduras no metálicas pegadas con adhesivo no son reforma. Si lo tuyo es una extensión pequeña de ese tipo, pregunta en tu ITV si la consideran moldura.",
+        "Quitar un alerón no es reforma, pero la ITV debe anotarlo."
+      ],
+      "words": ["alerón", "spoiler", "extensión de alerón"]
+    },
+    {
+      "id": "aerodinamica",
+      "title": "Splitter, difusor y añadidos de paragolpes",
+      "category": "EXTERIOR",
+      "level": "DEPENDS",
+      "codes": ["8.52", "8.50"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Suele ser reforma, salvo las molduras no metálicas pegadas con adhesivo.",
+      "notes": [
+        "La forma de montaje importa: si va atornillado o es de metal, cuenta con que es reforma.",
+        "Si alarga el coche por delante o por detrás, entra también la reforma 8.50."
+      ],
+      "words": ["splitter", "difusor", "lip", "labio", "faldón", "canard", "kit de carrocería"]
+    },
+    {
+      "id": "taloneras",
+      "title": "Taloneras y estribos",
+      "category": "EXTERIOR",
+      "level": "REFORM",
+      "codes": ["8.52"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "El Manual nombra las taloneras y los estribos entre los elementos que son reforma.",
+      "notes": [
+        "El proyecto técnico y el certificado final de obra no se piden si no superan el 3 % de la masa en orden de marcha del coche.",
+        "Las molduras no metálicas pegadas con adhesivo no son reforma. Si tu extensión es de ese tipo, pregunta en tu ITV."
+      ],
+      "words": ["talonera", "estribo", "extensión de taloneras"]
+    },
+    {
+      "id": "paragolpes",
+      "title": "Paragolpes, aletines y capó",
+      "category": "EXTERIOR",
+      "level": "REFORM",
+      "codes": ["8.52", "8.51"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Cambiar los paragolpes por otros distintos, ensanchar los pasos de rueda o montar otro capó es una reforma.",
+      "notes": ["Un recambio igual al original no cambia las características del coche."],
+      "words": ["paragolpes", "parachoques", "aletín", "aletines", "aleta", "paso de rueda", "capó", "capot", "widebody", "defensa"]
+    },
+    {
+      "id": "vinilo",
+      "title": "Vinilo y pintura",
+      "category": "EXTERIOR",
+      "level": "NOT_REFORM",
+      "codes": [],
+      "papers": [],
+      "summary": "El Manual dice que cambiar el color del coche no es reforma.",
+      "notes": ["Si el color figura en tu ficha técnica, la ITV anotará el cambio cuando pases la inspección periódica."],
+      "words": ["vinilo", "wrap", "pintura", "pintura para pinzas de freno"]
+    },
+    {
+      "id": "retrovisores",
+      "title": "Retrovisores",
+      "category": "EXTERIOR",
+      "level": "REFORM",
+      "codes": ["8.52"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Cambiar los espejos por otros distintos es una reforma.",
+      "notes": [
+        "Poner embellecedores en las carcasas no lo es, si no tapan nada de la zona de visión.",
+        "Los papeles indicados valen si el cambio no afecta a la estructura del coche. Si afecta, se piden además proyecto técnico y certificado final de obra."
+      ],
+      "words": ["retrovisor", "espejo"]
+    },
+    {
+      "id": "accesorios-exteriores",
+      "title": "Accesorios exteriores pequeños",
+      "category": "EXTERIOR",
+      "level": "NOT_REFORM",
+      "codes": ["8.52"],
+      "papers": [],
+      "summary": "El Manual deja fuera, entre otros, los embellecedores de escape, los deflectores de ventanilla, las faldillas de rueda, los cubrecárter y los sensores y cámaras de aparcamiento.",
+      "notes": ["El embellecedor de escape no debe afectar al silencioso ni cambiar de una salida a dos."],
+      "words": ["embellecedor", "cola de escape", "deflector", "derivabrisas", "faldilla", "cubrecárter", "sensor de aparcamiento", "cámara de aparcamiento", "moldura", "antena"]
+    },
+    {
+      "id": "portaequipajes",
+      "title": "Bacas, cofres y portabicicletas",
+      "category": "OTHER",
+      "level": "DEPENDS",
+      "codes": ["8.52"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "No es reforma si va en los anclajes previstos por el fabricante. Si se ancla en otro sitio, sí.",
+      "notes": ["Un portabicicletas no es reforma, pero instalar en el coche anclajes fijos para llevarlo sí lo es."],
+      "words": ["portaequipajes", "baca", "barras de techo", "cofre", "portabicicletas", "portabicis"]
+    },
+    {
+      "id": "bola-remolque",
+      "title": "Bola de remolque",
+      "category": "OTHER",
+      "level": "REFORM",
+      "codes": ["10.1"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Instalar un enganche para remolque es una reforma.",
+      "notes": [
+        "No se piden el proyecto técnico ni el certificado final de obra si el enganche y su instalación en tu modelo están homologados.",
+        "También se pide el manual de montaje y funcionamiento del enganche.",
+        "El coche tiene que estar homologado con capacidad de arrastre."
+      ],
+      "words": ["bola de remolque", "enganche", "gancho de remolque"]
+    },
+    {
+      "id": "matricula",
+      "title": "Cambiar la matrícula de sitio",
+      "category": "EXTERIOR",
+      "level": "REFORM",
+      "codes": ["1.3"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Mover la placa de matrícula a otro lugar es una reforma.",
+      "notes": ["La placa tiene que quedar fija: no se admite si se puede mover o inclinar."],
+      "words": ["matrícula", "placa de matrícula", "portamatrículas"]
+    },
+    {
+      "id": "bombillas",
+      "title": "Bombillas, también LED",
+      "category": "ELECTRONICS",
+      "level": "DEPENDS",
+      "codes": ["9.2"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Una bombilla de recambio homologada no es reforma. Una LED en un faro halógeno, solo si cumple unas condiciones.",
+      "notes": [
+        "La LED no es reforma si está homologada según el Reglamento 37 de la ONU, o por la normativa de un país del Espacio Económico Europeo.",
+        "En este segundo caso necesitas el certificado de recambio equivalente. Pídelo antes de comprar y comprueba que sirve para tu faro."
+      ],
+      "words": ["bombilla", "lámpara", "led", "xenon", "xenón"]
+    },
+    {
+      "id": "faros",
+      "title": "Faros y pilotos",
+      "category": "ELECTRONICS",
+      "level": "DEPENDS",
+      "codes": ["9.2"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Cambiarlos por otros de distintas características es reforma, con algunas excepciones.",
+      "notes": [
+        "No es reforma montar un recambio.",
+        "Tampoco cambiar pilotos traseros o laterales de bombilla por otros LED homologados y en el mismo sitio."
+      ],
+      "words": ["faro", "piloto", "óptica", "intermitente", "luz trasera", "luces traseras"]
+    },
+    {
+      "id": "luces-adicionales",
+      "title": "Luces añadidas",
+      "category": "ELECTRONICS",
+      "level": "REFORM",
+      "codes": ["9.1"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Añadir faros o luces que el coche no llevaba es una reforma.",
+      "notes": ["Quitar faros de largo alcance o antiniebla opcionales no lo es, pero la ITV debe anotarlo."],
+      "words": ["faro adicional", "faros adicionales", "faro de largo alcance", "faros de largo alcance", "faro antiniebla", "faros antiniebla", "antiniebla", "barra led", "barra de led", "luz diurna", "luces diurnas"]
+    },
+    {
+      "id": "volante",
+      "title": "Volante",
+      "category": "INTERIOR",
+      "level": "DEPENDS",
+      "codes": ["6.3"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Si tu coche tiene airbag en el volante, no se puede poner uno sin airbag.",
+      "notes": [
+        "Si tu coche no lleva airbag, no es reforma mientras el diámetro no varíe más de un 10 % respecto al original.",
+        "En el resto de casos es reforma, y el informe debe garantizar que el airbag y los pretensores siguen funcionando bien."
+      ],
+      "words": ["volante", "piña de volante", "piña"]
+    },
+    {
+      "id": "asientos",
+      "title": "Asientos",
+      "category": "INTERIOR",
+      "level": "REFORM",
+      "codes": ["8.10"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Cambiar un asiento por otro distinto es una reforma.",
+      "notes": [
+        "Si el asiento lleva airbag lateral, solo se puede quitar si en tu coche era un equipamiento opcional.",
+        "Que el asiento tenga homologación FIA, que es para competición, no sustituye a este trámite.",
+        "Si cambia el número de plazas, se tramitan también las reformas 8.1 u 8.2."
+      ],
+      "words": ["asiento", "baquet", "backet", "bucket"]
+    },
+    {
+      "id": "plazas",
+      "title": "Quitar los asientos traseros",
+      "category": "INTERIOR",
+      "level": "REFORM",
+      "codes": ["8.1"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Eliminar plazas de forma permanente es una reforma.",
+      "notes": ["El Manual indica además documentación adicional sobre la nueva distribución de asientos: pregunta en tu ITV qué necesitan en tu caso."],
+      "words": ["quitar asientos", "eliminar asientos", "eliminar plazas", "vaciado interior", "homologación de plazas"]
+    },
+    {
+      "id": "arneses",
+      "title": "Arneses y cinturones",
+      "category": "INTERIOR",
+      "level": "REFORM",
+      "codes": ["8.11", "8.12"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Cambiar un cinturón por otro de distinto tipo, o con otros puntos de anclaje, es una reforma.",
+      "notes": [
+        "El Manual no nombra los arneses. Si quieres montar uno sin quitar el cinturón original, pregunta en tu ITV.",
+        "Que el arnés tenga homologación FIA, que es para competición, no sustituye a este trámite."
+      ],
+      "words": ["arnés", "arneses", "cinturón", "cinturones"]
+    },
+    {
+      "id": "antivuelco",
+      "title": "Jaula o arco antivuelco",
+      "category": "INTERIOR",
+      "level": "REFORM",
+      "codes": ["8.33"],
+      "papers": ["PROJECT", "FINAL_CERTIFICATE", "CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Instalar o quitar un arco interior de seguridad contra vuelco es una reforma.",
+      "notes": [],
+      "words": ["jaula", "antivuelco", "arco de seguridad", "barra antivuelco", "roll cage"]
+    },
+    {
+      "id": "pedales",
+      "title": "Pedales",
+      "category": "INTERIOR",
+      "level": "DEPENDS",
+      "codes": ["2.8", "7.3"],
+      "papers": [],
+      "summary": "El Manual no nombra las fundas ni los pedales deportivos. Modificar los mandos del acelerador o del freno sí es reforma.",
+      "notes": ["Si solo son fundas sobre los pedales originales, pregunta en tu ITV: deben quedar bien fijadas y no resbalar."],
+      "words": ["pedal", "pedales", "pedalier", "juego de pedales"]
+    },
+    {
+      "id": "modulo-acelerador",
+      "title": "Módulo de acelerador",
+      "category": "ELECTRONICS",
+      "level": "DEPENDS",
+      "codes": ["2.8", "2.9"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "El Manual no nombra estos módulos, pero modificar el accionamiento del acelerador es una reforma.",
+      "notes": ["Pregunta en tu ITV antes de montarlo."],
+      "words": ["módulo de acelerador", "pedalbox", "acelerador"]
+    },
+    {
+      "id": "multimedia",
+      "title": "Radio, pantalla y navegador",
+      "category": "ELECTRONICS",
+      "level": "NOT_REFORM",
+      "codes": ["8.20"],
+      "papers": [],
+      "summary": "No es reforma cambiar la radio, ni montar una pantalla o un navegador en el hueco de origen del salpicadero.",
+      "notes": ["Una pantalla fija en otro lugar del salpicadero sí es reforma. Pide informe de conformidad y certificado del taller."],
+      "words": ["radio", "pantalla", "navegador", "gps", "manos libres", "carplay", "android auto"]
+    },
+    {
+      "id": "sonido",
+      "title": "Altavoces y equipo de sonido",
+      "category": "ELECTRONICS",
+      "level": "DEPENDS",
+      "codes": ["8.22"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Un equipo de sonido en el maletero es reforma si supera la altura de los respaldos traseros.",
+      "notes": ["El Manual no nombra el cambio de unos altavoces por otros en su sitio original, que en principio no cambia las características del coche."],
+      "words": ["altavoz", "altavoces", "subwoofer", "etapa de potencia", "amplificador", "equipo de sonido"]
+    },
+    {
+      "id": "relojes",
+      "title": "Relojes e indicadores añadidos",
+      "category": "ELECTRONICS",
+      "level": "DEPENDS",
+      "codes": ["8.20"],
+      "papers": ["CONFORMITY_REPORT", "WORKSHOP_CERTIFICATE"],
+      "summary": "Instalar elementos fijos en la zona frontal del interior es reforma. El Manual no nombra los relojes de presión o temperatura.",
+      "notes": ["No deben estorbar al airbag. Pregunta en tu ITV según dónde vayan a ir."],
+      "words": ["reloj", "manómetro", "indicador", "controlador de mezcla", "sonda lambda", "vacuómetro"]
+    },
+    {
+      "id": "mantenimiento",
+      "title": "Mantenimiento y consumibles",
+      "category": "OTHER",
+      "level": "NOT_REFORM",
+      "codes": [],
+      "papers": [],
+      "summary": "Aceites, líquidos, bujías, tornillos, extintores o productos de limpieza no cambian las características del coche.",
+      "notes": ["El Manual no los nombra: es su criterio general. Usa siempre lo que indique el fabricante de tu coche."],
+      "words": ["aceite", "filtro de aceite", "filtro de habitáculo", "filtro de polen", "filtro de combustible", "líquido", "líquido de frenos", "bujía", "tornillo", "tornillos antirrobo", "limpieza", "kit de limpieza", "extintor", "anticongelante", "batería"]
+    }
+  ]
+}

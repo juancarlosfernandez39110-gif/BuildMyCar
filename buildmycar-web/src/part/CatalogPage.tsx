@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { api } from '../api/client';
 import { CATEGORIES, type Category, type Part, type PartSearch } from '../api/types';
+import { PartHomologation } from '../homologation/PartHomologation';
 import { CategoryIcon } from '../ui/CategoryIcon';
 import { Dialog } from '../ui/Dialog';
 import { Select, TextField } from '../ui/Form';
@@ -68,9 +69,14 @@ export function CatalogPage({ choosing }: { choosing?: boolean }) {
       title={choosing ? 'Elegir pieza' : 'Catálogo de piezas'}
       back={choosing ? { to: `/proyectos/${projectId}`, label: 'Volver al proyecto' } : undefined}
       actions={
-        <Link className="button" to={createPart}>
-          Crear pieza
-        </Link>
+        <>
+          <Link className="button button-quiet" to="/homologacion">
+            ITV y homologación
+          </Link>
+          <Link className="button" to={createPart}>
+            Crear pieza
+          </Link>
+        </>
       }
     >
       <div className="filters">
@@ -177,6 +183,7 @@ export function PartDetails({ part }: { part: Part }) {
           </a>
         </p>
       )}
+      <PartHomologation name={partName(part)} />
     </>
   );
 }
