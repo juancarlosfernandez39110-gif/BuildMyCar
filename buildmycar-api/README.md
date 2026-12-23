@@ -13,17 +13,18 @@ Maven no hay que instalarlo: lo descarga el wrapper (`mvnw`) la primera vez.
 
 Ejecuta los comandos desde la carpeta `buildmycar-api`.
 
-1. Crea tu configuración local, solo la primera vez, y cambia las dos contraseñas en `.env`:
+1. Crea tu configuración local, `.env`, solo la primera vez. Necesita dos contraseñas para la base de datos y una clave, `JWT_SECRET`, sin la que la API no arranca.
 
-   | Windows (PowerShell) | macOS / Linux |
-   |---|---|
-   | `copy .env.example .env` | `cp .env.example .env` |
+   En Windows (PowerShell), este bloque crea el archivo con las tres generadas al azar. Si `.env` ya existe, no lo toca:
 
-   Genera también una clave para `JWT_SECRET` y pégala en `.env`. Sin ella la API no arranca:
+   ```powershell
+   function clave { $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [BitConverter]::ToString($b) -replace '-' }
+   $t = Get-Content .env.example -Raw -Encoding UTF8
+   $t = $t.Replace('cambia-esta-clave', (clave)).Replace('cambia-esta-otra-clave', (clave)).Replace("`nJWT_SECRET=", "`nJWT_SECRET=" + (clave))
+   if (Test-Path .env) { 'Ya existe .env' } else { [IO.File]::WriteAllText("$PWD\.env", $t); 'Archivo .env creado' }
+   ```
 
-   | Windows (PowerShell) | macOS / Linux |
-   |---|---|
-   | `$b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)` | `openssl rand -base64 32` |
+   En macOS y Linux, ejecuta `cp .env.example .env`, cambia las dos contraseñas y pega en `JWT_SECRET` lo que devuelva `openssl rand -base64 32`.
 
 2. Arranca MySQL y espera a que esté listo:
 
@@ -36,6 +37,8 @@ Ejecuta los comandos desde la carpeta `buildmycar-api`.
    | Windows (PowerShell) | macOS / Linux |
    |---|---|
    | `.\mvnw.cmd spring-boot:run` | `./mvnw spring-boot:run` |
+
+   Está lista cuando sale `Catálogo cargado`. Después parece que se queda parada, pero está en marcha: deja esa ventana abierta.
 
 4. Abre <http://localhost:8080/actuator/health>. Debe responder con `"status":"UP"`, que confirma que la API funciona y está conectada a MySQL.
 
@@ -223,8 +226,9 @@ Con Docker abierto: `.\mvnw.cmd test` en Windows o `./mvnw test` en macOS y Linu
 
 ## Si algo falla
 
-- **`Falta JWT_SECRET o tiene menos de 32 caracteres`:** genera la clave como en el paso 1. Si la cambias más adelante, todos tendrán que volver a iniciar sesión.
-- **El puerto 3306 u 8080 está ocupado:** cambia `DB_PORT` o `SERVER_PORT` en `.env` y repite los pasos 2 y 3.
+- **`Falta JWT_SECRET o tiene menos de 32 caracteres`:** escribe en `.env`, detrás de `JWT_SECRET=`, al menos 32 caracteres al azar. Si la cambias más adelante, todos tendrán que volver a iniciar sesión.
+- **`docker` se queda esperando sin responder:** Docker Desktop no ha terminado de arrancar. Pulsa `Ctrl+C`, reinícialo y espera a que ponga «Engine running».
+- **`ports are not available` o el puerto 3306 u 8080 está ocupado:** quizá ya tienes otro MySQL. Cambia `DB_PORT` (por ejemplo, a `13306`) o `SERVER_PORT` en `.env` y repite los pasos 2 y 3.
 - **`Access denied` después de cambiar una contraseña en `.env`:** MySQL solo lee las contraseñas al crear la base de datos. `docker compose down -v` la borra **con todos sus datos** y el paso 2 la crea de nuevo.
 
 ## Normas
