@@ -52,6 +52,9 @@ export function ProjectPage() {
           <Link className="button button-quiet" to={`/proyectos/${id}/resumen`}>
             Resumen del proyecto
           </Link>
+          <Link className="button button-quiet" to={`/proyectos/${id}/homologacion`}>
+            ITV y homologación
+          </Link>
           <Link className="button button-quiet" to={`/proyectos/${id}/editar`}>
             Cambiar nombre
           </Link>

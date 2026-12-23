@@ -9,6 +9,9 @@ import com.buildmycar.app.auth.Session;
 import com.buildmycar.app.budget.Budget;
 import com.buildmycar.app.garage.Car;
 import com.buildmycar.app.garage.CarBrand;
+import com.buildmycar.app.homologation.Guide;
+import com.buildmycar.app.homologation.PartHomologation;
+import com.buildmycar.app.homologation.ProjectHomologation;
 import com.buildmycar.app.modification.Modification;
 import com.buildmycar.app.modification.ModificationCategory;
 import com.buildmycar.app.part.Part;
@@ -141,6 +144,16 @@ public interface BuildMyCarApi {
 
     @POST("api/projects/{projectId}/parts")
     Call<Modification> addPart(@Path("projectId") long projectId, @Body PartToAdd part);
+
+    /** Guía de ITV y homologación. */
+    @GET("api/homologation")
+    Call<Guide> homologation();
+
+    @GET("api/homologation/part")
+    Call<PartHomologation> partHomologation(@Query("name") String name);
+
+    @GET("api/projects/{id}/homologation")
+    Call<ProjectHomologation> projectHomologation(@Path("id") long projectId);
 
     @GET("api/ai")
     Call<AiStatus> aiStatus();

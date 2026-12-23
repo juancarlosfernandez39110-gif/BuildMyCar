@@ -6,9 +6,15 @@ import android.content.Intent;
 import android.net.Uri;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+
 import com.buildmycar.app.R;
 import com.buildmycar.app.databinding.ViewPartFiltersBinding;
+import com.buildmycar.app.homologation.PartHomologation;
+import com.buildmycar.app.homologation.TopicText;
 import com.buildmycar.app.modification.ModificationCategory;
+import com.buildmycar.app.network.ApiResult;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.ListActivity;
 import com.buildmycar.app.ui.Numbers;
@@ -31,6 +37,9 @@ public class CatalogActivity extends ListActivity {
     private ViewPartFiltersBinding filters;
     private CatalogViewModel model;
     private List<Part> parts = List.of();
+    @Nullable
+    private AlertDialog openPart;
+    private String openPartText;
 
     public static Intent toAddTo(Context context, long projectId) {
         return new Intent(context, CatalogActivity.class).putExtra(EXTRA_PROJECT_ID, projectId);
@@ -44,6 +53,7 @@ public class CatalogActivity extends ListActivity {
         createFilters();
         observe(model.parts, this::load, this::showParts);
         observe(model.adding, () -> model.retryAdd(projectId()), modification -> finish());
+        model.homologation.observe(this, this::showHomologation);
     }
 
     private void createFilters() {
@@ -130,7 +140,18 @@ public class CatalogActivity extends ListActivity {
             dialog.setPositiveButton(R.string.add_to_project,
                     (view, which) -> model.add(projectId(), part.id()));
         }
-        dialog.show();
+        openPartText = describe(part);
+        openPart = dialog.show();
+        model.loadHomologation(part);
+    }
+
+    /** Completa la ficha abierta. Es una ayuda: si no se puede cargar, la ficha se queda como está. */
+    private void showHomologation(ApiResult<PartHomologation> result) {
+        if (result.isSuccess() && openPart != null && openPart.isShowing()) {
+            openPart.setMessage(openPartText + "\n\n" + TopicText.brief(this, result.data().topic()));
+        } else if (result.error() != null) {
+            closedByServer(result.error());
+        }
     }
 
     private String describe(Part part) {

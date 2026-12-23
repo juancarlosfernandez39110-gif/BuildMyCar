@@ -111,6 +111,27 @@
     <string name="delete_part_title">¿Borrar esta pieza?</string>
     <string name="delete_part_message">Los proyectos donde ya la has añadido no cambian.</string>
 
+    <!-- ITV y homologación -->
+    <string name="homologation">ITV y homologación</string>
+    <string name="homologation_guide">Ver la guía completa</string>
+    <string name="homologation_reform">Suele ser reforma</string>
+    <string name="homologation_depends">Depende</string>
+    <string name="homologation_not_reform">No suele ser reforma</string>
+    <string name="homologation_ask">Consulta con tu ITV</string>
+    <string name="homologation_unknown">La guía no reconoce esta pieza. Pregunta en tu ITV antes de montarla.</string>
+    <string name="homologation_notice">Es una orientación, no un consejo legal. Vale para turismos matriculados en España. Quien decide es la ITV: pregunta en la tuya antes de comprar o montar la pieza.</string>
+    <string name="homologation_project_help">La guía busca cada pieza por su nombre. Si alguna no encaja, cambia el nombre de la modificación. Las descartadas no aparecen.</string>
+    <string name="homologation_project_empty">Este proyecto todavía no tiene modificaciones que revisar.</string>
+    <string name="homologation_papers">Papeles que suele pedir la ITV:</string>
+    <string name="homologation_papers_if">Papeles si es reforma:</string>
+    <string name="homologation_paper">%1$s. %2$s</string>
+    <string name="homologation_codes">En el Manual de Reformas: %1$s</string>
+    <string name="homologation_brief">ITV y homologación: %1$s.\n%2$s</string>
+    <string name="homologation_brief_papers">Papeles habituales: %1$s.</string>
+    <string name="homologation_brief_papers_if">Papeles si es reforma, según el caso: %1$s.</string>
+    <string name="homologation_brief_notice">Es una orientación: confírmalo en tu ITV antes de comprar.</string>
+    <string name="homologation_steps">Cómo se tramita una reforma\n\n1. Antes de comprar, pregunta en tu ITV si es reforma y qué papeles piden.\n\n2. Si hace falta proyecto técnico, encárgalo antes del montaje.\n\n3. Monta la pieza en un taller que te dé el certificado, y consigue el informe de conformidad.\n\n4. Lleva el coche a la ITV con los papeles. Una vez hecha la reforma, la ley da un máximo de quince días para presentarlo. Si todo está bien, la ITV la anota en tu ficha técnica.\n\nFuentes consultadas el %1$s. Pueden haber cambiado desde entonces.</string>
+
     <!-- Fotos -->
     <string name="photos">Fotos y progreso</string>
     <string name="add_first_photo">Añadir la primera foto</string>

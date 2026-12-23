@@ -132,6 +132,16 @@ Se calculan en cada petición con las reglas de [`budget-rules.md`](../documenta
 
 El catálogo se carga desde un archivo al arrancar: ver [`catalog.md`](../documentation/catalog.md).
 
+## ITV y homologación
+
+| Petición | Respuesta |
+|---|---|
+| `GET /api/homologation` | 200 con la guía: `checkedOn` (día en que se consultaron las fuentes), `sources` y `topics` |
+| `GET /api/homologation/part?name=…` | 200 con `topic`, el apartado de esa pieza según su nombre; `null` si no la reconoce |
+| `GET /api/projects/{id}/homologation` | 200 con `modifications`: `modificationId`, `name`, `category` y `topic` de cada una, sin las descartadas; 404 si el proyecto no existe o es de otro usuario |
+
+Un apartado trae `id`, `title`, `category`, `level` (`REFORM`, `DEPENDS` o `NOT_REFORM`), `codes`, `summary`, `notes` y `papers`. Es orientativo: criterio, fuentes y formato del archivo, en [`homologation.md`](../documentation/homologation.md).
+
 ## Fotos
 
 | Petición | Datos | Respuesta |
