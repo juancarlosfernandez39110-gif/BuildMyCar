@@ -14,6 +14,7 @@ El modelo evolucionará por fases: crear cada tabla solo cuando su fase la neces
 - Fase 8: ai_usage (número de peticiones a la IA por usuario y día; no guarda su contenido), ai_subscriptions (plan de cada usuario, hasta cuándo está pagado y peticiones gastadas; sin datos de pago)
 - Lista de deseos: wishlist_items (piezas que quiere cada usuario; reglas en `catalog.md`)
 - Fase 9: profiles, shared_builds, reports (reglas en `social.md`)
+- Después de la fase 9: power_gains (CV de un coche antes y después), power_gain_modifications (a qué modificaciones se debe cada mejora); reglas en `power-rules.md`
 
 ## Reglas
 
