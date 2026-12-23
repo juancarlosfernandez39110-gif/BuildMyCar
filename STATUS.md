@@ -8,6 +8,7 @@ Fase 0 — Preparación (sin código todavía).
 ## Terminado
 - [x] Definición de contexto y reglas (`AGENTS.md`, `context.md`).
 - [x] Documentación inicial en `documentation/`.
+- [x] Decisión: descartar una modificación es un estado (DISCARDED); lo ya pagado sigue en el total gastado.
 
 ## En curso
 - Nada.

@@ -19,6 +19,6 @@ El modelo evolucionará por fases: crear cada tabla solo cuando su fase la neces
 - Importes en `DECIMAL`.
 - Una modificación creada desde una pieza del catálogo guarda snapshot del precio aplicado.
 - Piezas del catálogo oficial: sin propietario y de solo lectura para usuarios. Piezas personales: con propietario.
-- Estados de una modificación: PLANNED, PURCHASED, INSTALLED.
+- Estados de una modificación: PLANNED, PURCHASED, INSTALLED, DISCARDED. Al descartar se conserva el coste real, pero no el estado anterior.
 - Índices solo cuando estén justificados.
 - No borrar migraciones ya aplicadas: crear una migración correctiva nueva.

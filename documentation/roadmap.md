@@ -9,7 +9,7 @@ Proyecto backend, Docker, Flyway. Registro, login y logout con JWT. Aislamiento 
 Varios coches por usuario: marca, modelo, año, motor, matrícula opcional, notas. Ficha del coche.
 
 ## Fase 3 — Proyectos y modificaciones
-Proyectos por coche (por ejemplo "Stage 1", "Estética"). Modificaciones con nombre, categoría, estado (PLANNED, PURCHASED, INSTALLED) y coste. Pantallas Android de gestión.
+Proyectos por coche (por ejemplo "Stage 1", "Estética"). Modificaciones con nombre, categoría, estado (PLANNED, PURCHASED, INSTALLED, DISCARDED) y coste. Pantallas Android de gestión.
 
 ## Fase 4 — Presupuestos
 Coste previsto frente a coste real por modificación, por categoría y por proyecto. Totales, restante y porcentaje usado. Reglas en `budget-rules.md`.
