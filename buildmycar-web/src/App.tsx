@@ -13,6 +13,8 @@ import { CatalogPage } from './part/CatalogPage';
 import { PartFormPage } from './part/PartFormPage';
 import { PhotoFormPage } from './photo/PhotoFormPage';
 import { PhotosPage } from './photo/PhotosPage';
+import { PowerFormPage } from './power/PowerFormPage';
+import { PowerPage } from './power/PowerPage';
 import { ProjectFormPage } from './project/ProjectFormPage';
 import { ProjectPage } from './project/ProjectPage';
 import { useToken } from './session/session';
@@ -46,6 +48,9 @@ export function App() {
         <Route path="/coches/:id/fotos" element={<PhotosPage of="car" />} />
         <Route path="/coches/:id/fotos/nueva" element={<PhotoFormPage of="car" />} />
         <Route path="/coches/:id/proyectos/nuevo" element={<ProjectFormPage />} />
+        <Route path="/coches/:id/potencia" element={<PowerPage />} />
+        <Route path="/coches/:id/potencia/nueva" element={<PowerFormPage />} />
+        <Route path="/potencia/:id" element={<PowerFormPage editing />} />
         <Route path="/proyectos/:id" element={<ProjectPage />} />
         <Route path="/proyectos/:id/editar" element={<ProjectFormPage editing />} />
         <Route path="/proyectos/:id/presupuesto" element={<BudgetPage of="project" />} />

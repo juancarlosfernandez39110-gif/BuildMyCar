@@ -21,6 +21,7 @@ Lee `context.md` solo si necesitas contexto general. Lee la documentación espec
 | Fases y alcance de cada una | `documentation/roadmap.md` |
 | Tablas, relaciones y migraciones | `documentation/data-model.md` |
 | Presupuestos, costes y totales | `documentation/budget-rules.md` |
+| Potencia y CV por euro | `documentation/power-rules.md` |
 | Catálogo de piezas | `documentation/catalog.md` |
 | Marcas y modelos sugeridos | `documentation/car-models.md` |
 | Coche en 3D | `documentation/car-3d.md` |

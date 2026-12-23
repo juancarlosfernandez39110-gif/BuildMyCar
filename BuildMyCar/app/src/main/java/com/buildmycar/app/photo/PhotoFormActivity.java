@@ -3,29 +3,21 @@ package com.buildmycar.app.photo;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
-import android.view.View;
 
 import com.buildmycar.app.R;
 import com.buildmycar.app.databinding.ActivityPhotoFormBinding;
 import com.buildmycar.app.ui.ApiViewModel;
-import com.buildmycar.app.ui.Dates;
+import com.buildmycar.app.ui.DateField;
 import com.buildmycar.app.ui.FormActivity;
 import com.buildmycar.app.ui.Screens;
 import com.bumptech.glide.Glide;
-import com.google.android.material.datepicker.CalendarConstraints;
-import com.google.android.material.datepicker.DateValidatorPointBackward;
-import com.google.android.material.datepicker.MaterialDatePicker;
 
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.ZoneOffset;
 import java.util.Map;
 
 /** Alta de una foto elegida del dispositivo, o edición de una ya subida. */
 public class PhotoFormActivity extends FormActivity<Photo> {
 
     private static final String EXTRA_OF_CAR = "ofCar";
-    private static final String DATE_PICKER = "date";
 
     private ActivityPhotoFormBinding binding;
     private PhotoFormViewModel model;
@@ -45,17 +37,12 @@ public class PhotoFormActivity extends FormActivity<Photo> {
         createForm(binding.getRoot(), binding.toolbar, binding.progress, binding.save, binding.error,
                 Map.of("takenOn", binding.dateLayout), model, R.string.add_photo, R.string.edit_photo);
         model.stage.observe(this, stage -> binding.stage.check(buttonOf(stage)));
-        model.takenOn.observe(this, date -> binding.date.setText(Dates.format(date)));
+        DateField.bind(this, binding.date, R.string.photo_date, model.takenOn);
         binding.stage.addOnButtonCheckedListener((group, button, checked) -> {
             if (checked) {
                 model.stage.setValue(stageOf(button));
             }
         });
-        binding.date.setOnClickListener(this::chooseDate);
-        // Al girar la pantalla, Android vuelve a crear el calendario, pero sin su respuesta.
-        if (getSupportFragmentManager().findFragmentByTag(DATE_PICKER) instanceof MaterialDatePicker<?> open) {
-            open.addOnPositiveButtonClickListener(date -> onDateChosen((Long) date));
-        }
 
         if (isEditing()) {
             PhotoLoader.of(binding.image).show(binding.image, id(), PhotoLoader.IMAGE);
@@ -80,24 +67,6 @@ public class PhotoFormActivity extends FormActivity<Photo> {
     @Override
     protected Photo read() {
         return new Photo(model.stage.getValue(), model.takenOn.getValue());
-    }
-
-    /** El calendario trabaja con días en UTC. */
-    private void chooseDate(View view) {
-        LocalDate date = model.takenOn.getValue();
-        MaterialDatePicker<Long> picker = MaterialDatePicker.Builder.datePicker()
-                .setTitleText(R.string.photo_date)
-                .setSelection(date == null ? null : date.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
-                .setCalendarConstraints(new CalendarConstraints.Builder()
-                        .setValidator(DateValidatorPointBackward.now())
-                        .build())
-                .build();
-        picker.addOnPositiveButtonClickListener(this::onDateChosen);
-        picker.show(getSupportFragmentManager(), DATE_PICKER);
-    }
-
-    private void onDateChosen(Long date) {
-        model.takenOn.setValue(Instant.ofEpochMilli(date).atZone(ZoneOffset.UTC).toLocalDate());
     }
 
     private static int buttonOf(PhotoStage stage) {

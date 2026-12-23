@@ -20,6 +20,9 @@ import com.buildmycar.app.part.PartSearch;
 import com.buildmycar.app.part.PartToAdd;
 import com.buildmycar.app.part.TargetProject;
 import com.buildmycar.app.photo.Photo;
+import com.buildmycar.app.power.CarPower;
+import com.buildmycar.app.power.PowerGain;
+import com.buildmycar.app.power.PowerPart;
 import com.buildmycar.app.project.Project;
 import com.buildmycar.app.project.ProjectOption;
 import com.buildmycar.app.social.Build;
@@ -198,6 +201,25 @@ public interface BuildMyCarApi {
 
     @GET("api/projects/{id}/budget")
     Call<Budget> projectBudget(@Path("id") long id);
+
+    @GET("api/cars/{carId}/power-gains")
+    Call<CarPower> carPower(@Path("carId") long carId);
+
+    /** Las modificaciones del coche, para elegir a cuáles se debe una mejora. */
+    @GET("api/cars/{carId}/power-gains/parts")
+    Call<List<PowerPart>> powerParts(@Path("carId") long carId);
+
+    @POST("api/cars/{carId}/power-gains")
+    Call<PowerGain> createPowerGain(@Path("carId") long carId, @Body PowerGain gain);
+
+    @GET("api/power-gains/{id}")
+    Call<PowerGain> powerGain(@Path("id") long id);
+
+    @PUT("api/power-gains/{id}")
+    Call<PowerGain> updatePowerGain(@Path("id") long id, @Body PowerGain gain);
+
+    @DELETE("api/power-gains/{id}")
+    Call<Void> deletePowerGain(@Path("id") long id);
 
     @GET("api/profile")
     Call<OwnProfileStatus> ownProfile();
