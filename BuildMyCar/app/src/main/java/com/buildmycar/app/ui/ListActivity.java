@@ -54,7 +54,7 @@ public abstract class ListActivity extends LoadingActivity {
         cover.show(photoId);
     }
 
-    protected final void setHeader(String text) {
+    protected final void setHeader(@Nullable String text) {
         header.setText(text);
     }
 

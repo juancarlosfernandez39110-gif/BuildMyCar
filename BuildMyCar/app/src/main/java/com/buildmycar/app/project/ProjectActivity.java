@@ -3,6 +3,8 @@ package com.buildmycar.app.project;
 import android.content.Intent;
 
 import com.buildmycar.app.R;
+import com.buildmycar.app.ai.SuggestionsActivity;
+import com.buildmycar.app.ai.SummaryActivity;
 import com.buildmycar.app.budget.BudgetActivity;
 import com.buildmycar.app.modification.CostText;
 import com.buildmycar.app.modification.Modification;
@@ -71,13 +73,16 @@ public class ProjectActivity extends ListActivity {
 
     @Override
     protected void addItem() {
-        String[] options = {getString(R.string.from_catalog), getString(R.string.by_hand)};
+        String[] options = {getString(R.string.from_catalog), getString(R.string.by_hand),
+                getString(R.string.ask_ai)};
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.add_modification)
-                .setItems(options, (dialog, option) -> startActivity(option == 0
-                        ? CatalogActivity.toAddTo(this, id)
-                        : new Intent(this, ModificationFormActivity.class)
-                                .putExtra(ModificationFormActivity.EXTRA_PARENT_ID, id)))
+                .setItems(options, (dialog, option) -> startActivity(switch (option) {
+                    case 0 -> CatalogActivity.toAddTo(this, id);
+                    case 1 -> new Intent(this, ModificationFormActivity.class)
+                            .putExtra(ModificationFormActivity.EXTRA_PARENT_ID, id);
+                    default -> SuggestionsActivity.of(this, id);
+                }))
                 .show();
     }
 
@@ -87,6 +92,8 @@ public class ProjectActivity extends ListActivity {
             startActivity(new Intent(this, ProjectFormActivity.class).putExtra(ProjectFormActivity.EXTRA_ID, id));
         } else if (itemId == R.id.share) {
             startActivity(new Intent(this, SharingFormActivity.class).putExtra(SharingFormActivity.EXTRA_ID, id));
+        } else if (itemId == R.id.ai_summary) {
+            startActivity(SummaryActivity.of(this, id));
         } else {
             Screens.confirmDelete(this, R.string.delete_project_title, R.string.delete_project_message, this::delete);
         }

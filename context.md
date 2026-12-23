@@ -28,7 +28,7 @@ Stack completo y normas: ver `AGENTS.md`.
 - Catálogo de piezas propio, cargado por el propietario y ofrecido a los usuarios. Los usuarios también pueden añadir piezas personales.
 - Integraciones con catálogos o APIs externas: solo tras comprobar disponibilidad y licencia, en una fase posterior.
 - La parte social (compartir builds) va al final.
-- IA: fase posterior, cuando la base esté sólida.
+- IA: Claude Opus 5.6, opcional. De momento sin activar, porque el propietario no quiere gastos. Nunca inventa piezas ni precios, y no cambia nada sin que el usuario lo pida.
 
 ## Fases
 

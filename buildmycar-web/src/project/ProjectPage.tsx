@@ -41,6 +41,9 @@ export function ProjectPage() {
           <Link className="button button-quiet" to={`/proyectos/${id}/compartir`}>
             Compartir
           </Link>
+          <Link className="button button-quiet" to={`/proyectos/${id}/resumen`}>
+            Resumen con IA
+          </Link>
           <Link className="button button-quiet" to={`/proyectos/${id}/editar`}>
             Cambiar nombre
           </Link>
@@ -92,6 +95,9 @@ export function ProjectPage() {
             </Link>
             <Link className="button button-quiet" to={`/proyectos/${id}/modificaciones/nueva`}>
               Escribirla a mano
+            </Link>
+            <Link className="button button-quiet" to={`/proyectos/${id}/ideas`}>
+              Pedir ideas a la IA
             </Link>
             <button className="link link-center" onClick={() => setAdding(false)}>
               Cancelar

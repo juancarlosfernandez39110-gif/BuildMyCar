@@ -60,6 +60,10 @@ public abstract class LoadingActivity extends SessionActivity {
         binding.add.setOnClickListener(view -> onClick.run());
     }
 
+    protected final void setAddButtonVisible(boolean visible) {
+        binding.add.setVisibility(visible ? View.VISIBLE : View.GONE);
+    }
+
     @Override
     protected void onStart() {
         super.onStart();

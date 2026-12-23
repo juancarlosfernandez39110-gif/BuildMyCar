@@ -759,3 +759,15 @@ dialog p + p {
   padding-left: 0.75rem;
   border-left: 2px solid var(--accent);
 }
+
+/* Ayudas de IA */
+.ai-result {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.ai-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

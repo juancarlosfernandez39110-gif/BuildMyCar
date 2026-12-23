@@ -193,4 +193,25 @@
     <string name="remove">Retirar</string>
     <string name="keep_visible">Dejar visible</string>
     <string name="restore">Volver a mostrar</string>
+
+    <!-- Ayudas de IA -->
+    <string name="ai_summary">Resumen con IA</string>
+    <string name="ai_summary_help">Un texto corto con lo que llevas hecho, lo que falta y cómo va el dinero.</string>
+    <string name="create_summary">Crear resumen</string>
+    <string name="ask_ai">Pedir ideas a la IA</string>
+    <string name="ai_suggestions">Ideas con IA</string>
+    <string name="goal">¿Qué quieres conseguir?</string>
+    <string name="goal_help">Por ejemplo: que frene mejor y sea más bajo, sin perder comodidad.</string>
+    <string name="goal_missing">Cuenta qué quieres conseguir</string>
+    <string name="suggestions_budget">Presupuesto en euros (opcional)</string>
+    <string name="ask_suggestions">Pedir ideas</string>
+    <string name="change_goal">Cambiar objetivo</string>
+    <string name="suggestion_added">%1$s · Añadida al proyecto</string>
+    <string name="suggestions_empty">Ninguna pieza del catálogo encaja con lo que buscas.</string>
+    <string name="suggestions_total">Total de las ideas: %1$s</string>
+    <string name="suggestions_over_budget">Supera tu presupuesto en %1$s.</string>
+    <string name="ai_warning">Lo ha escrito una IA y puede equivocarse.</string>
+    <string name="check_part">Antes de comprar, comprueba el precio y que la pieza sirve para tu coche.</string>
+    <string name="ai_privacy">Se envían a Anthropic, la empresa de la IA, los datos del coche y del proyecto. No se envían tu correo, la matrícula, las notas ni las fotos. Puede tardar un minuto.</string>
+    <string name="ai_unavailable">Las ayudas de IA todavía no están disponibles. El resto de la app funciona con normalidad.</string>
 </resources>

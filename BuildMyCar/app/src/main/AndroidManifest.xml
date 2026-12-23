@@ -37,5 +37,7 @@
         <activity android:name=".social.ProfileFormActivity" />
         <activity android:name=".social.SharingFormActivity" />
         <activity android:name=".social.ModerationActivity" />
+        <activity android:name=".ai.SuggestionsActivity" />
+        <activity android:name=".ai.SummaryActivity" />
     </application>
 </manifest>

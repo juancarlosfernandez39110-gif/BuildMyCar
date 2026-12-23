@@ -11,6 +11,7 @@ El modelo evolucionará por fases: crear cada tabla solo cuando su fase la neces
 - Fase 4: (sin tablas nuevas; cálculos sobre modifications)
 - Fase 5: parts (con propietario opcional; la marca es un texto de la pieza)
 - Fase 6: photos, photo_files (las imágenes, aparte para que listar fotos no las lea)
+- Fase 8: ai_usage (número de peticiones a la IA por usuario y día; no guarda su contenido)
 - Fase 9: profiles, shared_builds, reports (reglas en `social.md`)
 
 ## Reglas

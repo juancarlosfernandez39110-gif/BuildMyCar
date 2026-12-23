@@ -69,14 +69,14 @@ public abstract class FormActivity<T> extends SessionActivity {
 
     /** Texto sin espacios en los extremos, o null si está vacío. */
     @Nullable
-    protected static String text(EditText view) {
+    public static String text(EditText view) {
         Editable value = view.getText();
         String text = value == null ? "" : value.toString().trim();
         return text.isEmpty() ? null : text;
     }
 
     /** El teclado numérico solo acepta el punto; en España los decimales se escriben con coma. */
-    protected static void acceptCosts(EditText view) {
+    public static void acceptCosts(EditText view) {
         view.setKeyListener(DigitsKeyListener.getInstance("0123456789.,"));
     }
 

@@ -175,6 +175,22 @@ El catálogo se carga desde un archivo al arrancar: ver [`catalog.md`](../docume
 
 Para ser moderador, regístrate en la app o la web, pon tu correo en `MODERATOR_EMAILS` dentro de `.env` y reinicia la API. Las denuncias aparecen entonces en «Mi perfil».
 
+## Ayudas de IA
+
+| Petición | Datos | Respuesta |
+|---|---|---|
+| `GET /api/ai` | — | 200 con `available`: si este servidor tiene la IA activada |
+| `POST /api/projects/{id}/ai/suggestions` | `goal`; `budget`, opcional | 200 con `advice`, `suggestions`, `total` y `overBudget` |
+| `POST /api/projects/{id}/ai/summary` | — | 200 con `summary` |
+
+- **Son opcionales y están apagadas** mientras `ANTHROPIC_API_KEY` esté vacía en `.env`. Así no se gasta nada: responden 503, la app y la web avisan, y el resto funciona igual.
+- **Para activarlas**, crea una cuenta y una clave en <https://platform.claude.com>, pégala en `ANTHROPIC_API_KEY` y reinicia la API. Desde entonces **cada petición cuesta dinero** (cálculo sin medir: unos 5 céntimos con Claude Opus 5.6). Si tu ordenador ya tiene una variable de entorno con ese nombre, también las activa.
+- Cada usuario puede hacer 20 peticiones al día (`AI_DAILY_LIMIT`); después responde 429. Cuentan también las que fallan. `AI_MODEL` cambia el modelo.
+- Las ideas solo contienen piezas del catálogo o personales del usuario. La IA elige cuáles, cuántas y por qué; nombres, precios y totales salen de la base de datos. No se añade nada al proyecto: para eso está `POST /api/projects/{projectId}/parts`.
+- `overBudget` es lo que el total supera a `budget`; 0 si no lo supera o no se indicó.
+- Se envían a Anthropic la marca, el modelo, el año y el motor del coche, el proyecto con sus modificaciones y costes, el objetivo y las piezas disponibles. No se envían el correo, la matrícula, las notas ni las fotos. Con este modelo, Anthropic conserva los datos 30 días.
+- Si el proyecto no existe o es de otro usuario, responde 404. No se guardan ni las preguntas ni las respuestas.
+
 ## Pruebas
 
 Con Docker abierto: `.\mvnw.cmd test` en Windows o `./mvnw test` en macOS y Linux. Usan un MySQL temporal propio (Testcontainers), así que no tocan tus datos y no necesitan `.env`.
