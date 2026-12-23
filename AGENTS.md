@@ -25,6 +25,7 @@ Lee `context.md` solo si necesitas contexto general. Lee la documentación espec
 | Catálogo de piezas | `documentation/catalog.md` |
 | Marcas y modelos sugeridos | `documentation/car-models.md` |
 | Coche en 3D | `documentation/car-3d.md` |
+| Vídeo del antes y el después | `documentation/video.md` |
 | Perfiles, builds compartidos y denuncias | `documentation/social.md` |
 
 Inspecciona solo los archivos que vayas a modificar y sus dependencias directas. No supongas que algo está implementado por aparecer en la documentación: el código y las pruebas determinan el estado real.
@@ -60,7 +61,7 @@ Si encuentras un problema importante fuera del alcance, comunícalo y espera ins
 **Backend:** Java, Spring Boot, Maven (con Maven Wrapper), Spring Web, Spring Data JPA, Hibernate, Spring Security, JWT, Bean Validation, JUnit 5.
 **IA:** Claude, con el SDK oficial de Anthropic para Java, solo en el backend y opcional. Suscripción con Google Play Billing; el backend comprueba cada compra con Google. En los textos para el usuario, la IA se llama «Preparador virtual» y sus peticiones, «consultas»; siempre se avisa de que es una IA.
 **Base de datos:** MySQL 8, Flyway.
-**Web:** React, TypeScript, Vite, React Router, Vitest. Three.js para el coche en 3D, que la app Android abre en un WebView.
+**Web:** React, TypeScript, Vite, React Router, Vitest. Three.js para el coche en 3D, que la app Android abre en un WebView. Mediabunny para crear los vídeos MP4 en el navegador.
 
 No introduzcas tecnologías nuevas sin explicar su utilidad y obtener autorización si afectan a la arquitectura.
 

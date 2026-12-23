@@ -10,6 +10,7 @@ Suscripción al Preparador virtual (terminada, pendiente de la revisión del pro
 - [x] Fases 5 a 7: catálogo, fotos, diseño negro y ámbar (#FFB300) y web en `buildmycar-web/`.
 - [x] Fase 8: ideas de piezas y resumen de proyecto con IA, en servidor, app y web. Apagadas sin clave.
 - [x] Fase 9: perfil público opcional, compartir proyectos, «Explorar» y denuncias, en servidor, app y web.
+- [x] Vídeo del antes y el después de un proyecto, en la web y en la app. Ver `documentation/video.md`.
 - [x] Suscripción a la IA: planes Básico (4,99 €) y Premium (9,99 €) con Google Play. Falta conectarla con una cuenta de Google Play Console.
 - [x] Sugerencias de marca y modelo al añadir un coche, en servidor, app y web, con una lista propia.
 - [x] Potencia por euro: CV antes y después de cada mejora y lo que costó cada uno, en servidor, app y web. Ver `documentation/power-rules.md`.

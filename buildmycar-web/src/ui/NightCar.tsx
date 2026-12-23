@@ -93,7 +93,7 @@ export function NightCar({ label }: { label?: string }) {
 }
 
 /** Rejilla de luces hexagonales, como la de los talleres de detallado. */
-const CEILING = Array.from({ length: 18 }, (_, i) => {
+export const CEILING = Array.from({ length: 18 }, (_, i) => {
   const column = Math.floor(i / 2) - 1;
   const [x, y] = [column * 174 - 40, (i % 2) * 87 + (column % 2 ? 44 : 0) - 10];
   const corners = Array.from({ length: 6 }, (_, corner) => {

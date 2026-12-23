@@ -10,6 +10,8 @@ public final class Photo {
     @Nullable
     private Long id;
     @Nullable
+    private Long projectId;
+    @Nullable
     private String projectName;
     private final PhotoStage stage;
     private final String takenOn;
@@ -25,6 +27,12 @@ public final class Photo {
     @Nullable
     public Long id() {
         return id;
+    }
+
+    /** Null si la foto es del coche en general. */
+    @Nullable
+    public Long projectId() {
+        return projectId;
     }
 
     /** Null si la foto es del coche en general. */

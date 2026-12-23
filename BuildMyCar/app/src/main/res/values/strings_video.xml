@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vídeo del antes y el después: la pantalla -->
+    <string name="create_video">Crear vídeo</string>
+    <string name="video">Vídeo del antes y el después</string>
+    <string name="video_preview">Vista previa del vídeo</string>
+    <string name="video_play">Reproducir</string>
+    <string name="video_pause">Pausar</string>
+    <string name="video_before_photo">Foto del antes</string>
+    <string name="video_after_photo">Foto del después</string>
+    <string name="video_shows">Qué se enseña</string>
+    <plurals name="video_process">
+        <item quantity="one">Una foto del proceso</item>
+        <item quantity="many">%1$d fotos del proceso</item>
+        <item quantity="other">%1$d fotos del proceso</item>
+    </plurals>
+    <string name="video_modifications">Modificaciones instaladas</string>
+    <string name="video_costs">Total gastado: %1$s</string>
+    <string name="video_privacy">Ni la matrícula de la ficha ni las notas salen en el vídeo. Revisa las fotos: si en alguna se lee la matrícula, también se leerá en el vídeo.</string>
+    <string name="video_save">Crear y guardar vídeo</string>
+    <string name="video_saving">Creando el vídeo… %1$d %%</string>
+    <string name="video_wait">No salgas de la app hasta que termine.</string>
+    <string name="video_saved">Vídeo guardado en la galería. No lleva sonido: puedes ponerle música al publicarlo en Instagram o TikTok.</string>
+    <string name="video_failed">No se ha podido crear el vídeo. Comprueba que el móvil tiene espacio libre e inténtalo de nuevo.</string>
+    <string name="video_photos_failed">No se han podido cargar las fotos. Comprueba tu conexión.</string>
+    <string name="video_needs_permission">Sin permiso para guardar archivos no se puede dejar el vídeo en la galería.</string>
+    <string name="video_needs_before">Para crear el vídeo falta una foto marcada como «Antes». Añádela desde la pantalla de fotos.</string>
+    <string name="video_needs_after">Para crear el vídeo falta una foto marcada como «Después». Añádela desde la pantalla de fotos.</string>
+    <string name="video_needs_both">Para crear el vídeo hacen falta una foto marcada como «Antes» y otra como «Después». Añádelas desde la pantalla de fotos.</string>
+
+    <!-- Vídeo del antes y el después: lo que se lee en el vídeo -->
+    <string name="video_car">%1$s %2$s · %3$d</string>
+    <plurals name="video_installed">
+        <item quantity="one">modificación instalada</item>
+        <item quantity="many">modificaciones instaladas</item>
+        <item quantity="other">modificaciones instaladas</item>
+    </plurals>
+    <plurals name="video_days">
+        <item quantity="one">día del antes al después</item>
+        <item quantity="many">días del antes al después</item>
+        <item quantity="other">días del antes al después</item>
+    </plurals>
+    <string name="video_spent">total gastado</string>
+    <string name="video_more">y %1$d más</string>
+    <string name="video_made_with">Hecho con BuildMyCar</string>
+</resources>
