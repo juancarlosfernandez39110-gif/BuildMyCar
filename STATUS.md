@@ -20,6 +20,7 @@ Fase 6 — Fotos y progreso (servidor y app Android terminados).
 - [x] Catálogo de piezas: tabla `parts`, carga desde CSV, buscador, piezas personales y añadir a un proyecto. Formato en `documentation/catalog.md`.
 - [x] Fotos por coche y proyecto: tablas `photos` y `photo_files`, antes y después, y cronología. Rutas en `buildmycar-api/README.md`.
 - [x] Decisión: fondo negro con ámbar (#FFB300) como color de marca. Colores en `BuildMyCar/app/src/main/res/values/colors.xml`.
+- [x] Skills para los agentes en `.claude/skills/`: cerrar fase, nueva pantalla y actualizar catálogo.
 
 ## En curso
 - Nada.
