@@ -4,6 +4,7 @@ import android.content.Intent;
 
 import com.buildmycar.app.R;
 import com.buildmycar.app.budget.BudgetActivity;
+import com.buildmycar.app.car3d.Car3dActivity;
 import com.buildmycar.app.photo.PhotosActivity;
 import com.buildmycar.app.project.ProjectActivity;
 import com.buildmycar.app.project.ProjectFormActivity;
@@ -38,6 +39,7 @@ public class CarActivity extends ListActivity {
     }
 
     private void showCar(Car car) {
+        show3dButton(() -> startActivity(Car3dActivity.of(this, id, car)));
         setCover(car.coverPhotoId());
         setTitle(getString(R.string.car_title, car.brand(), car.model()));
         setHeader(Stream.of(getString(R.string.car_subtitle, car.year(), car.engine()), car.licensePlate(), car.notes())

@@ -37,6 +37,7 @@
     <string name="license_plate">Matrícula (opcional)</string>
     <string name="notes">Notas (opcional)</string>
     <string name="invalid_year">Escribe el año con números</string>
+    <string name="car_3d">Ver en 3D</string>
     <string name="delete_car_title">¿Borrar este coche?</string>
     <string name="delete_car_message">También se borrarán sus proyectos, modificaciones y fotos. No se pueden recuperar.</string>
 

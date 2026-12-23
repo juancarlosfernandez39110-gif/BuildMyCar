@@ -1,0 +1,39 @@
+/* Página del visor dentro de la app Android: ocupa toda la pantalla. */
+:root {
+  --accent: #ffb300;
+  --background: #000;
+  --surface-high: #1e1e21;
+  --outline: #6f6f76;
+  --text: #f4f4f5;
+  --text-soft: #a9a9b0;
+  --radius: 0;
+
+  color-scheme: dark;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.5 Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.car3d {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.car3d .car3d-stage {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+.car3d-controls {
+  padding: 0 1rem 1rem;
+}

@@ -21,6 +21,8 @@ public final class CoverAdapter extends RecyclerView.Adapter<CoverAdapter.Holder
     private final Runnable onClick;
     @Nullable
     private final Long buildId;
+    @Nullable
+    private Runnable on3dClick;
     private boolean visible;
     @Nullable
     private Long photoId;
@@ -36,6 +38,11 @@ public final class CoverAdapter extends RecyclerView.Adapter<CoverAdapter.Holder
 
     public static CoverAdapter ofBuild(long buildId) {
         return new CoverAdapter(null, buildId);
+    }
+
+    /** Añade el botón que abre el coche en 3D. Se llama antes de mostrar la portada. */
+    void set3dButton(Runnable onClick) {
+        on3dClick = onClick;
     }
 
     public void show(@Nullable Long newPhotoId) {
@@ -63,6 +70,10 @@ public final class CoverAdapter extends RecyclerView.Adapter<CoverAdapter.Holder
             holder.binding.openPhotos.setOnClickListener(view -> onClick.run());
         }
         holder.binding.openPhotos.setVisibility(onClick == null ? View.GONE : View.VISIBLE);
+        if (on3dClick != null) {
+            holder.binding.open3d.setVisibility(View.VISIBLE);
+            holder.binding.open3d.setOnClickListener(view -> on3dClick.run());
+        }
         return holder;
     }
 

@@ -16,6 +16,7 @@ import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.Looper;
 import android.view.View;
+import android.webkit.WebView;
 import android.widget.AutoCompleteTextView;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -32,6 +33,8 @@ import com.buildmycar.app.ai.SuggestionsActivity;
 import com.buildmycar.app.ai.SummaryActivity;
 import com.buildmycar.app.auth.AuthActivity;
 import com.buildmycar.app.budget.BudgetActivity;
+import com.buildmycar.app.car3d.Car3dActivity;
+import com.buildmycar.app.garage.Car;
 import com.buildmycar.app.garage.CarActivity;
 import com.buildmycar.app.garage.CarFormActivity;
 import com.buildmycar.app.garage.GarageActivity;
@@ -1029,6 +1032,37 @@ public class ScreensTest {
         summary.findViewById(R.id.add).performClick();
         assertOpened(summary, SubscriptionActivity.class);
         assertNull(findRequest("POST"));
+    }
+
+    @Test
+    public void theCarOpensIn3dWithItsBody() {
+        respond("GET /api/car-models", 200,
+                "[{\"brand\":\"SEAT\",\"models\":[{\"name\":\"Ibiza\",\"body\":\"HATCHBACK\"}]}]");
+        Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
+        waitUntilListContains(car, "Stage 1");
+        car.findViewById(R.id.open_3d).performClick();
+
+        Activity screen = open(Car3dActivity.class, assertOpened(car, Car3dActivity.class));
+        assertEquals("openCar({\"id\":7,\"brand\":\"SEAT\",\"model\":\"Ibiza\"},"
+                        + "[{\"brand\":\"SEAT\",\"models\":[{\"name\":\"Ibiza\",\"body\":\"HATCHBACK\"}]}])",
+                scriptOnceLoaded(screen));
+    }
+
+    @Test
+    public void withoutTheListOfModelsTheCarStillOpensIn3d() {
+        Activity screen = open(Car3dActivity.class,
+                Car3dActivity.of(app, 7, new Car("SEAT", "Ibiza", 2004, "1.9 TDI", null, null)));
+
+        assertEquals("openCar({\"id\":7,\"brand\":\"SEAT\",\"model\":\"Ibiza\"},[])", scriptOnceLoaded(screen));
+    }
+
+    /** Robolectric no abre páginas: se avisa a la pantalla de que ya está cargada. */
+    private static String scriptOnceLoaded(Activity screen) {
+        WebView page = screen.findViewById(R.id.page);
+        assertEquals("file:///android_asset/car3d/index.html", page.getUrl());
+        page.getWebViewClient().onPageFinished(page, page.getUrl());
+        waitUntil(() -> shadowOf(page).getLastEvaluatedJavascript() != null);
+        return shadowOf(page).getLastEvaluatedJavascript();
     }
 
     @Test
