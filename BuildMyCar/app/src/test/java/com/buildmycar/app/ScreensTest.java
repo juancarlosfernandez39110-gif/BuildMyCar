@@ -1,0 +1,395 @@
+package com.buildmycar.app;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+import static org.robolectric.Shadows.shadowOf;
+
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Intent;
+import android.os.Looper;
+import android.view.View;
+import android.widget.AutoCompleteTextView;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.appcompat.widget.Toolbar;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.buildmycar.app.auth.AuthActivity;
+import com.buildmycar.app.garage.CarActivity;
+import com.buildmycar.app.garage.CarFormActivity;
+import com.buildmycar.app.garage.GarageActivity;
+import com.buildmycar.app.modification.ModificationFormActivity;
+import com.buildmycar.app.project.ProjectActivity;
+import com.google.android.material.textfield.TextInputLayout;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.android.controller.ActivityController;
+import org.robolectric.shadows.ShadowDialog;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
+import java.util.function.BooleanSupplier;
+
+import mockwebserver3.Dispatcher;
+import mockwebserver3.MockResponse;
+import mockwebserver3.RecordedRequest;
+
+/** Recorre las pantallas contra un servidor simulado. */
+@RunWith(RobolectricTestRunner.class)
+public class ScreensTest {
+
+    private static final String CAR = "{\"id\":7,\"brand\":\"SEAT\",\"model\":\"Ibiza\",\"year\":2004,"
+            + "\"engine\":\"1.9 TDI\",\"licensePlate\":\"1234 BCD\",\"notes\":null,\"createdAt\":\"2026-12-23T10:00:00Z\"}";
+    private static final String PROJECT = "{\"id\":3,\"carId\":7,\"name\":\"Stage 1\"}";
+    private static final String MODIFICATION = "{\"id\":5,\"projectId\":3,\"name\":\"Coilovers\","
+            + "\"category\":\"SUSPENSION\",\"status\":\"PURCHASED\",\"quantity\":2,\"plannedCost\":450.50,"
+            + "\"actualCost\":1399.99}";
+
+    private TestApp app;
+    private final Map<String, MockResponse> responses = new HashMap<>();
+    private final BlockingQueue<RecordedRequest> requests = new LinkedBlockingQueue<>();
+
+    @Before
+    public void prepareServer() {
+        app = (TestApp) RuntimeEnvironment.getApplication();
+        app.session().open("token-1");
+        app.server.setDispatcher(new Dispatcher() {
+            @Override
+            public MockResponse dispatch(RecordedRequest request) {
+                requests.add(request);
+                MockResponse response = responses.get(request.getMethod() + " " + request.getUrl().encodedPath());
+                return response == null ? new MockResponse(404) : response;
+            }
+        });
+        respond("GET /api/cars", 200, "[" + CAR + "]");
+        respond("GET /api/cars/7", 200, CAR);
+        respond("GET /api/cars/7/projects", 200, "[" + PROJECT + "]");
+        respond("GET /api/projects/3", 200, PROJECT);
+        respond("GET /api/projects/3/modifications", 200, "[" + MODIFICATION + "]");
+        respond("GET /api/modifications/5", 200, MODIFICATION);
+    }
+
+    @After
+    public void closeServer() {
+        app.server.close();
+    }
+
+    @Test
+    public void withoutSessionTheAppAsksToLogIn() {
+        app.session().close();
+
+        Activity garage = open(GarageActivity.class, null);
+
+        assertTrue(garage.isFinishing());
+        assertOpened(garage, AuthActivity.class);
+    }
+
+    @Test
+    public void loginStoresTheTokenAndOpensTheGarage() {
+        app.session().close();
+        respond("POST /api/auth/login", 200, "{\"accessToken\":\"token-2\",\"tokenType\":\"Bearer\"}");
+        Activity screen = open(AuthActivity.class, null);
+
+        type(screen, R.id.email, " ana@example.com ");
+        type(screen, R.id.password, "secreta-123");
+        screen.findViewById(R.id.save).performClick();
+        waitUntil(screen::isFinishing);
+
+        assertEquals("token-2", app.session().token());
+        assertOpened(screen, GarageActivity.class);
+        JsonObject body = bodyOf(nextRequest("POST"));
+        assertEquals("ana@example.com", body.get("email").getAsString());
+        assertEquals("secreta-123", body.get("password").getAsString());
+    }
+
+    @Test
+    public void registrationLogsInWithTheSameData() {
+        app.session().close();
+        respond("POST /api/auth/register", 201, "{\"id\":1}");
+        respond("POST /api/auth/login", 200, "{\"accessToken\":\"token-2\"}");
+        Activity screen = open(AuthActivity.class, null);
+
+        screen.findViewById(R.id.switch_mode).performClick();
+        type(screen, R.id.email, "ana@example.com");
+        type(screen, R.id.password, "secreta-123");
+        screen.findViewById(R.id.save).performClick();
+        waitUntil(screen::isFinishing);
+
+        assertEquals("token-2", app.session().token());
+    }
+
+    @Test
+    public void wrongPasswordShowsTheServerMessage() {
+        app.session().close();
+        respond("POST /api/auth/login", 401, "{\"detail\":\"Correo o contraseña incorrectos\"}");
+        Activity screen = open(AuthActivity.class, null);
+
+        screen.findViewById(R.id.save).performClick();
+        waitUntil(() -> isVisible(screen, R.id.error));
+
+        assertEquals("Correo o contraseña incorrectos", textOf(screen, R.id.error));
+        assertFalse(app.session().isOpen());
+    }
+
+    @Test
+    public void garageShowsCarsAndSendsTheToken() {
+        Activity garage = open(GarageActivity.class, null);
+
+        waitUntilListContains(garage, "SEAT Ibiza");
+
+        assertEquals("Bearer token-1", nextRequest("GET").getHeaders().get("Authorization"));
+        row(garage, 0).performClick();
+        assertEquals(7, assertOpened(garage, CarActivity.class).getLongExtra(CarActivity.EXTRA_ID, 0));
+    }
+
+    @Test
+    public void emptyGarageInvitesToAddACar() {
+        respond("GET /api/cars", 200, "[]");
+
+        Activity garage = open(GarageActivity.class, null);
+
+        waitUntilListContains(garage, app.getString(R.string.garage_empty));
+    }
+
+    @Test
+    public void rejectedSessionReturnsToLogin() {
+        respond("GET /api/cars", 401, "{\"detail\":\"Inicia sesión para continuar\"}");
+
+        Activity garage = open(GarageActivity.class, null);
+        waitUntil(garage::isFinishing);
+
+        assertFalse(app.session().isOpen());
+        assertTrue(assertOpened(garage, AuthActivity.class).getBooleanExtra(AuthActivity.EXTRA_EXPIRED, false));
+    }
+
+    @Test
+    public void logoutClosesTheSessionOnTheServerToo() {
+        respond("POST /api/auth/logout", 204, "");
+        Activity garage = open(GarageActivity.class, null);
+
+        chooseMenu(garage, R.id.logout);
+        waitUntil(garage::isFinishing);
+
+        assertEquals("/api/auth/logout", nextRequest("POST").getUrl().encodedPath());
+        assertFalse(app.session().isOpen());
+    }
+
+    @Test
+    public void carShowsItsProjects() {
+        Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
+
+        waitUntilListContains(car, "Stage 1");
+        waitUntilListContains(car, "1234 BCD");
+    }
+
+    @Test
+    public void deletingACarWarnsFirst() {
+        respond("DELETE /api/cars/7", 204, "");
+        Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
+
+        chooseMenu(car, R.id.delete);
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        TextView message = dialog.findViewById(android.R.id.message);
+        assertEquals(app.getString(R.string.delete_car_message), message.getText().toString());
+        assertNull("No se borra nada antes de confirmar", findRequest("DELETE"));
+
+        dialog.findViewById(android.R.id.button1).performClick();
+        waitUntil(car::isFinishing);
+        assertNotNull(findRequest("DELETE"));
+    }
+
+    @Test
+    public void invalidFieldsAreMarked() {
+        respond("POST /api/cars", 400, "{\"detail\":\"Revisa los datos enviados\","
+                + "\"errors\":{\"brand\":\"La marca es obligatoria\"}}");
+        Activity form = open(CarFormActivity.class, null);
+
+        form.findViewById(R.id.save).performClick();
+        waitUntil(() -> errorOf(form, R.id.brand_layout) != null);
+
+        assertEquals("La marca es obligatoria", errorOf(form, R.id.brand_layout));
+        assertFalse(isVisible(form, R.id.error));
+        assertFalse(form.isFinishing());
+    }
+
+    @Test
+    public void projectShowsModificationsWithTheirCosts() {
+        Activity project = open(ProjectActivity.class, new Intent().putExtra(ProjectActivity.EXTRA_ID, 3L));
+
+        waitUntilListContains(project, "Coilovers");
+        waitUntilListContains(project, "Comprada · Suspensión");
+        waitUntilListContains(project, "Real: 2 × 1.399,99\u00a0€");
+    }
+
+    @Test
+    public void newModificationIsSentWithExactAmounts() {
+        respond("POST /api/projects/3/modifications", 201, MODIFICATION);
+        Activity form = open(ModificationFormActivity.class,
+                new Intent().putExtra(ModificationFormActivity.EXTRA_PARENT_ID, 3L));
+
+        assertFalse("Una pieza planificada no pide coste real", isVisible(form, R.id.actual_cost_layout));
+        type(form, R.id.name, "Coilovers");
+        choose(form, R.id.category, 3);
+        choose(form, R.id.status, 1);
+        assertTrue(isVisible(form, R.id.actual_cost_layout));
+        type(form, R.id.planned_cost, "450,5");
+        type(form, R.id.actual_cost, "0");
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+
+        JsonObject body = bodyOf(nextRequest("POST"));
+        assertEquals("SUSPENSION", body.get("category").getAsString());
+        assertEquals("PURCHASED", body.get("status").getAsString());
+        assertEquals("450.5", body.get("plannedCost").getAsString());
+        assertEquals("0", body.get("actualCost").getAsString());
+        assertFalse(body.has("quantity"));
+    }
+
+    @Test
+    public void unreadableAmountIsNotSent() {
+        Activity form = open(ModificationFormActivity.class,
+                new Intent().putExtra(ModificationFormActivity.EXTRA_PARENT_ID, 3L));
+
+        type(form, R.id.planned_cost, "1.200,50");
+        form.findViewById(R.id.save).performClick();
+
+        assertEquals(app.getString(R.string.invalid_cost), errorOf(form, R.id.planned_cost_layout));
+        assertNull(findRequest("POST"));
+    }
+
+    @Test
+    public void rotatingKeepsWhatWasBeingEdited() {
+        ActivityController<ModificationFormActivity> controller = Robolectric.buildActivity(
+                ModificationFormActivity.class, new Intent().putExtra(ModificationFormActivity.EXTRA_ID, 5L)).setup();
+        Activity before = controller.get();
+        waitUntil(() -> textOf(before, R.id.name).equals("Coilovers"));
+        type(before, R.id.name, "Amortiguadores");
+        choose(before, R.id.status, 2);
+
+        controller.recreate();
+        Activity after = controller.get();
+        shadowOf(Looper.getMainLooper()).idle();
+
+        assertEquals("Amortiguadores", textOf(after, R.id.name));
+        assertEquals("Instalada", textOf(after, R.id.status));
+        assertEquals("Suspensión", textOf(after, R.id.category));
+        assertEquals("1399,99", textOf(after, R.id.actual_cost));
+        AutoCompleteTextView status = after.findViewById(R.id.status);
+        assertEquals("El desplegable conserva todas las opciones", 4, status.getAdapter().getCount());
+    }
+
+    @Test
+    public void failedLoadNeverOverwritesTheSavedData() {
+        respond("GET /api/modifications/5", 500, "{}");
+        Activity form = open(ModificationFormActivity.class,
+                new Intent().putExtra(ModificationFormActivity.EXTRA_ID, 5L));
+        waitUntil(() -> isVisible(form, R.id.error));
+
+        respond("GET /api/modifications/5", 200, MODIFICATION);
+        form.findViewById(R.id.save).performClick();
+        waitUntil(() -> textOf(form, R.id.name).equals("Coilovers"));
+
+        assertNull(findRequest("PUT"));
+    }
+
+    private void respond(String request, int status, String body) {
+        responses.put(request, new MockResponse.Builder().code(status).body(body).build());
+    }
+
+    private static Activity open(Class<? extends Activity> screen, Intent intent) {
+        return Robolectric.buildActivity(screen, intent).setup().get();
+    }
+
+    private static Intent assertOpened(Activity from, Class<? extends Activity> expected) {
+        Intent intent = shadowOf(from).getNextStartedActivity();
+        assertNotNull(intent);
+        assertEquals(expected.getName(), intent.getComponent().getClassName());
+        return intent;
+    }
+
+    private static void type(Activity screen, int id, String text) {
+        ((EditText) screen.findViewById(id)).setText(text);
+    }
+
+    private static void choose(Activity screen, int id, int position) {
+        AutoCompleteTextView view = screen.findViewById(id);
+        view.setText(view.getAdapter().getItem(position).toString(), false);
+        view.getOnItemClickListener().onItemClick(null, null, position, position);
+    }
+
+    private static void chooseMenu(Activity screen, int item) {
+        Toolbar toolbar = screen.findViewById(R.id.toolbar);
+        toolbar.getMenu().performIdentifierAction(item, 0);
+    }
+
+    private static String textOf(Activity screen, int id) {
+        return ((TextView) screen.findViewById(id)).getText().toString();
+    }
+
+    private static CharSequence errorOf(Activity screen, int id) {
+        return ((TextInputLayout) screen.findViewById(id)).getError();
+    }
+
+    private static boolean isVisible(Activity screen, int id) {
+        return screen.findViewById(id).getVisibility() == View.VISIBLE;
+    }
+
+    private static View row(Activity screen, int position) {
+        return ((RecyclerView) screen.findViewById(R.id.list)).getChildAt(position);
+    }
+
+    private static void waitUntilListContains(Activity screen, String text) {
+        RecyclerView list = screen.findViewById(R.id.list);
+        waitUntil(() -> {
+            for (int i = 0; i < list.getChildCount(); i++) {
+                ArrayList<View> found = new ArrayList<>();
+                list.getChildAt(i).findViewsWithText(found, text, View.FIND_VIEWS_WITH_TEXT);
+                if (!found.isEmpty()) {
+                    return true;
+                }
+            }
+            return false;
+        });
+    }
+
+    /** Las respuestas llegan por otro hilo: deja trabajar a la pantalla hasta que se cumpla la condición. */
+    private static void waitUntil(BooleanSupplier condition) {
+        long limit = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+        while (!condition.getAsBoolean()) {
+            assertTrue("La pantalla no ha llegado al estado esperado", System.nanoTime() < limit);
+            shadowOf(Looper.getMainLooper()).idleFor(20, TimeUnit.MILLISECONDS);
+            Thread.yield();
+        }
+    }
+
+    private RecordedRequest findRequest(String method) {
+        return requests.stream().filter(request -> request.getMethod().equals(method)).findFirst().orElse(null);
+    }
+
+    private RecordedRequest nextRequest(String method) {
+        RecordedRequest request = findRequest(method);
+        assertNotNull(request);
+        return request;
+    }
+
+    private static JsonObject bodyOf(RecordedRequest request) {
+        return JsonParser.parseString(request.getBody().utf8()).getAsJsonObject();
+    }
+}
