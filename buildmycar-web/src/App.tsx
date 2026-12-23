@@ -1,4 +1,4 @@
-import { Route, Routes, useLocation } from 'react-router';
+import { Route, Routes, useLocation, useMatch } from 'react-router';
 import { SuggestionsPage } from './ai/SuggestionsPage';
 import { SummaryPage } from './ai/SummaryPage';
 import { AuthPage } from './auth/AuthPage';
@@ -14,6 +14,8 @@ import { CatalogPage } from './part/CatalogPage';
 import { PartFormPage } from './part/PartFormPage';
 import { PhotoFormPage } from './photo/PhotoFormPage';
 import { PhotosPage } from './photo/PhotosPage';
+import { PowerFormPage } from './power/PowerFormPage';
+import { PowerPage } from './power/PowerPage';
 import { ProjectFormPage } from './project/ProjectFormPage';
 import { ProjectPage } from './project/ProjectPage';
 import { useToken } from './session/session';
@@ -22,14 +24,22 @@ import { ExplorePage } from './social/ExplorePage';
 import { ModerationPage } from './social/ModerationPage';
 import { OwnProfilePage } from './social/OwnProfilePage';
 import { ProfilePage } from './social/ProfilePage';
+import { QrPage } from './social/QrPage';
+import { ScannedBuildPage } from './social/ScannedBuildPage';
 import { SharingPage } from './social/SharingPage';
 import { Header } from './ui/Header';
 import { Page } from './ui/Page';
+import { WishlistPage } from './wishlist/WishlistPage';
 
 export function App() {
   const token = useToken();
   const { pathname } = useLocation();
+  const scanned = useMatch('/qr/:code')?.params.code;
 
+  // Lo que abre un QR se ve también sin cuenta.
+  if (scanned) {
+    return <ScannedBuildPage key={scanned} code={scanned} />;
+  }
   if (!token) {
     return <AuthPage />;
   }
@@ -52,6 +62,9 @@ export function App() {
         <Route path="/avisos/:id/hecho" element={<RecordFormPage of="reminder" />} />
         <Route path="/mantenimiento/:id" element={<RecordFormPage of="record" />} />
         <Route path="/coches/:id/proyectos/nuevo" element={<ProjectFormPage />} />
+        <Route path="/coches/:id/potencia" element={<PowerPage />} />
+        <Route path="/coches/:id/potencia/nueva" element={<PowerFormPage />} />
+        <Route path="/potencia/:id" element={<PowerFormPage editing />} />
         <Route path="/proyectos/:id" element={<ProjectPage />} />
         <Route path="/proyectos/:id/editar" element={<ProjectFormPage editing />} />
         <Route path="/proyectos/:id/presupuesto" element={<BudgetPage of="project" />} />
@@ -67,8 +80,10 @@ export function App() {
         <Route path="/catalogo" element={<CatalogPage />} />
         <Route path="/catalogo/nueva" element={<PartFormPage />} />
         <Route path="/catalogo/:id" element={<PartFormPage editing />} />
+        <Route path="/deseos" element={<WishlistPage />} />
         <Route path="/explorar" element={<ExplorePage />} />
         <Route path="/builds/:id" element={<BuildPage />} />
+        <Route path="/builds/:id/qr" element={<QrPage />} />
         <Route path="/perfiles/:username" element={<ProfilePage />} />
         <Route path="/perfil" element={<OwnProfilePage />} />
         <Route path="/moderacion" element={<ModerationPage />} />

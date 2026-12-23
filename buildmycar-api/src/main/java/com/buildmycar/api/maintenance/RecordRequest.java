@@ -3,7 +3,7 @@ package com.buildmycar.api.maintenance;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-import com.buildmycar.api.date.PastDay;
+import com.buildmycar.api.photo.PhotoDate;
 
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Max;
@@ -21,7 +21,7 @@ public record RecordRequest(
 		String name,
 
 		@NotNull(message = "La fecha es obligatoria")
-		@PastDay(message = "La fecha no puede ser futura ni anterior a 1886")
+		@PhotoDate(message = "La fecha no puede ser futura ni anterior a 1886")
 		LocalDate doneOn,
 
 		@PositiveOrZero(message = "Los kilómetros no pueden ser negativos")

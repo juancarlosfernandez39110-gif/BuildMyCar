@@ -7,8 +7,7 @@ import android.net.Uri;
 import com.buildmycar.app.R;
 import com.buildmycar.app.databinding.ActivityPhotoFormBinding;
 import com.buildmycar.app.ui.ApiViewModel;
-import com.buildmycar.app.ui.Dates;
-import com.buildmycar.app.ui.DayPicker;
+import com.buildmycar.app.ui.DateField;
 import com.buildmycar.app.ui.FormActivity;
 import com.buildmycar.app.ui.Screens;
 import com.bumptech.glide.Glide;
@@ -38,14 +37,12 @@ public class PhotoFormActivity extends FormActivity<Photo> {
         createForm(binding.getRoot(), binding.toolbar, binding.progress, binding.save, binding.error,
                 Map.of("takenOn", binding.dateLayout), model, R.string.add_photo, R.string.edit_photo);
         model.stage.observe(this, stage -> binding.stage.check(buttonOf(stage)));
-        model.takenOn.observe(this, date -> binding.date.setText(Dates.format(date)));
+        DateField.bind(this, binding.date, R.string.photo_date, model.takenOn);
         binding.stage.addOnButtonCheckedListener((group, button, checked) -> {
             if (checked) {
                 model.stage.setValue(stageOf(button));
             }
         });
-        DayPicker picker = new DayPicker(this, model.takenOn, R.string.photo_date, false);
-        binding.date.setOnClickListener(view -> picker.open());
 
         if (isEditing()) {
             PhotoLoader.of(binding.image).show(binding.image, id(), PhotoLoader.IMAGE);

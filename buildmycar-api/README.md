@@ -53,7 +53,7 @@ Para parar la API, pulsa `Ctrl+C`. Para parar MySQL sin perder los datos, `docke
 | `POST /api/auth/logout` | — | 204; ese token deja de servir, las demás sesiones siguen abiertas |
 | `GET /api/users/me` | — | 200 con el usuario del token |
 
-Salvo registro, login y `/actuator/health`, todo exige la cabecera `Authorization: Bearer <accessToken>`; si falta o no vale, responde 401. Los errores llegan como `application/problem+json`, con el texto en `detail` y, si fallan los datos, un mensaje por campo en `errors`.
+Salvo registro, login, `/actuator/health` y los builds abiertos con un QR (`/api/public/builds`), todo exige la cabecera `Authorization: Bearer <accessToken>`; si falta o no vale, responde 401. Los errores llegan como `application/problem+json`, con el texto en `detail` y, si fallan los datos, un mensaje por campo en `errors`.
 
 ## Garaje
 
@@ -75,6 +75,7 @@ Datos del coche: `brand`, `model`, `year` y `engine` son obligatorios; `licenseP
 |---|---|---|
 | `GET /api/cars/{carId}/projects` | — | 200 con los proyectos del coche |
 | `POST /api/cars/{carId}/projects` | `name` | 201 con el proyecto creado |
+| `GET /api/projects` | — | 200 con todos los proyectos del usuario: `id`, `name`, `carBrand` y `carModel`, para elegir uno |
 | `GET /api/projects/{id}` | — | 200 con el proyecto |
 | `PUT /api/projects/{id}` | `name` | 200 con el proyecto actualizado |
 | `DELETE /api/projects/{id}` | — | 204; borra también sus modificaciones, y sus fotos se quedan en el coche |
@@ -135,6 +136,23 @@ Se calculan en cada petición con las reglas de [`budget-rules.md`](../documenta
 - `spending` trae `maintenance`, `modifications` y `total`. El presupuesto del coche y de los proyectos no cambia.
 - Lo que no existe o es de otro usuario responde 404. Reglas en [`maintenance.md`](../documentation/maintenance.md).
 
+## Potencia por euro
+
+| Petición | Datos | Respuesta |
+|---|---|---|
+| `GET /api/cars/{carId}/power-gains` | — | 200 con `total`, `bestId` y `gains`, de la más reciente a la más antigua |
+| `GET /api/cars/{carId}/power-gains/parts` | — | 200 con las modificaciones del coche, para elegir a cuáles se debe una mejora |
+| `POST /api/cars/{carId}/power-gains` | datos de la mejora | 201 con la mejora creada |
+| `GET /api/power-gains/{id}` | — | 200 con la mejora |
+| `PUT /api/power-gains/{id}` | datos de la mejora, completos | 200 con la mejora actualizada |
+| `DELETE /api/power-gains/{id}` | — | 204; las modificaciones no se borran |
+
+- Datos de una mejora: `powerBefore`, `source` (`DYNO`, `MANUFACTURER` o `ESTIMATE`) y `measuredOn` son obligatorios; `powerAfter` y `modificationIds`, opcionales. La potencia va en CV, con un decimal como máximo.
+- Cada mejora trae sus piezas en `parts` y sus cuentas en `result`: `powerBefore`, `powerAfter`, `gain`, `cost`, `costPerHp` y `hpPer100Euros`. Lo que no se puede calcular es `null`. `total` tiene la misma forma, y es `null` si no hay ninguna mejora completa.
+- `bestId` es la mejora con el CV más barato, o `null` si no hay al menos dos que comparar.
+
+Se calculan en cada petición con las reglas de [`power-rules.md`](../documentation/power-rules.md). Lo que no existe o es de otro usuario responde 404.
+
 ## Catálogo de piezas
 
 | Petición | Datos | Respuesta |
@@ -152,6 +170,18 @@ Se calculan en cada petición con las reglas de [`budget-rules.md`](../documenta
 - Añadir una pieza a un proyecto crea una modificación `PLANNED` con una copia de su nombre, categoría y precio. Cambiar o borrar después la pieza no altera el proyecto.
 
 El catálogo se carga desde un archivo al arrancar: ver [`catalog.md`](../documentation/catalog.md).
+
+## Lista de deseos
+
+| Petición | Datos | Respuesta |
+|---|---|---|
+| `GET /api/wishlist` | — | 200 con las piezas guardadas, de la última a la primera |
+| `PUT /api/wishlist/{partId}` | — | 204; guarda la pieza. Si ya estaba, no cambia nada |
+| `DELETE /api/wishlist/{partId}` | — | 204; la quita de la lista, no del catálogo |
+| `POST /api/wishlist/{partId}/move` | `projectId` | 201 con la modificación creada, como al añadir una pieza a un proyecto; la pieza sale de la lista |
+
+- Admite piezas del catálogo y personales. Las reglas están en [`catalog.md`](../documentation/catalog.md).
+- La pieza que no existe, es personal de otro usuario o, al moverla, no está en la lista responde 404. Si el proyecto no vale, la pieza sigue en la lista.
 
 ## Fotos
 
@@ -186,6 +216,11 @@ El catálogo se carga desde un archivo al arrancar: ver [`catalog.md`](../docume
 | `DELETE /api/projects/{id}/sharing` | — | 204; deja de compartirlo |
 | `GET /api/builds` | `search`, opcional | 200 con `builds` (100 como máximo, del último al primero) y `hasMore` |
 | `GET /api/builds/{id}` | — | 200 con el build; su `id` es el del proyecto |
+| `GET /api/cars/{id}/similar-builds` | — | 200 con `builds` de otros usuarios con el mismo modelo (50 como máximo), cada uno con los nombres de sus `modifications` y su `budget`, y `hasMore` |
+| `GET /api/projects/{id}/qr` | — | 200 con `active`, `url`, `local` y `modules` (el dibujo, fila a fila) |
+| `PUT /api/projects/{id}/qr` | — | 200 con el QR creado, o el que ya tuviera; 409 si el proyecto no está compartido |
+| `DELETE /api/projects/{id}/qr` | — | 204; anula el QR para siempre |
+| `GET /api/public/builds/{code}` | — | 200 con el build del QR, **sin necesidad de cuenta**; sus fotos, en `/photos/{photoId}/image` y `/thumbnail` |
 | `GET /api/builds/{id}/photos/{photoId}/image` | — | 200 con la imagen; también `/thumbnail` |
 | `GET /api/profiles/{username}` | — | 200 con el perfil y sus builds |
 | `POST /api/builds/{id}/reports` | `reason`; `details`, opcional | 204 |
@@ -197,6 +232,8 @@ El catálogo se carga desde un archivo al arrancar: ver [`catalog.md`](../docume
 - `reason`: `OFFENSIVE`, `PERSONAL_DATA`, `STOLEN_PHOTOS`, `SPAM` u `OTHER`.
 - Lo que no se comparte responde 404. Lo que el usuario intenta cambiar después de una retirada responde 403.
 - Qué se enseña y qué no: ver [`social.md`](../documentation/social.md).
+
+Los QR llevan dentro la dirección de la web, `WEB_URL` en `.env` (por defecto, `http://localhost:5173`). `local` indica que esa dirección solo funciona en tu ordenador o en tu red. Al publicar la web, pon la suya: los QR impresos antes no servirán.
 
 Para ser moderador, regístrate en la app o la web, pon tu correo en `MODERATOR_EMAILS` dentro de `.env` y reinicia la API. Las denuncias aparecen entonces en «Mi perfil».
 

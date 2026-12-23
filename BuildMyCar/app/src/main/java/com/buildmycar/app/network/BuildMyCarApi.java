@@ -20,17 +20,24 @@ import com.buildmycar.app.modification.ModificationCategory;
 import com.buildmycar.app.part.Part;
 import com.buildmycar.app.part.PartSearch;
 import com.buildmycar.app.part.PartToAdd;
+import com.buildmycar.app.part.TargetProject;
 import com.buildmycar.app.photo.Photo;
+import com.buildmycar.app.power.CarPower;
+import com.buildmycar.app.power.PowerGain;
+import com.buildmycar.app.power.PowerPart;
 import com.buildmycar.app.project.Project;
+import com.buildmycar.app.project.ProjectOption;
 import com.buildmycar.app.social.Build;
 import com.buildmycar.app.social.BuildSearch;
 import com.buildmycar.app.social.ModerationDecision;
 import com.buildmycar.app.social.OwnProfile;
 import com.buildmycar.app.social.OwnProfileStatus;
 import com.buildmycar.app.social.Profile;
+import com.buildmycar.app.social.Qr;
 import com.buildmycar.app.social.Report;
 import com.buildmycar.app.social.ReportedItem;
 import com.buildmycar.app.social.Sharing;
+import com.buildmycar.app.social.SimilarBuilds;
 import com.buildmycar.app.subscription.PurchaseToSend;
 import com.buildmycar.app.subscription.Subscription;
 
@@ -84,6 +91,10 @@ public interface BuildMyCarApi {
 
     @POST("api/cars/{carId}/projects")
     Call<Project> createProject(@Path("carId") long carId, @Body Project project);
+
+    /** Todos los del usuario, para elegir uno. */
+    @GET("api/projects")
+    Call<List<ProjectOption>> allProjects();
 
     @GET("api/projects/{id}")
     Call<Project> project(@Path("id") long id);
@@ -151,6 +162,21 @@ public interface BuildMyCarApi {
     @POST("api/projects/{projectId}/parts")
     Call<Modification> addPart(@Path("projectId") long projectId, @Body PartToAdd part);
 
+    /** De la última guardada a la primera. */
+    @GET("api/wishlist")
+    Call<List<Part>> wishlist();
+
+    /** Se puede repetir con la misma pieza. */
+    @PUT("api/wishlist/{partId}")
+    Call<Void> saveWish(@Path("partId") long partId);
+
+    @DELETE("api/wishlist/{partId}")
+    Call<Void> removeWish(@Path("partId") long partId);
+
+    /** La pieza sale de la lista y entra en el proyecto. */
+    @POST("api/wishlist/{partId}/move")
+    Call<Modification> moveWish(@Path("partId") long partId, @Body TargetProject project);
+
     @GET("api/ai")
     Call<AiStatus> aiStatus();
 
@@ -211,6 +237,25 @@ public interface BuildMyCarApi {
     @DELETE("api/maintenance/records/{id}")
     Call<Void> deleteRecord(@Path("id") long id);
 
+    @GET("api/cars/{carId}/power-gains")
+    Call<CarPower> carPower(@Path("carId") long carId);
+
+    /** Las modificaciones del coche, para elegir a cuáles se debe una mejora. */
+    @GET("api/cars/{carId}/power-gains/parts")
+    Call<List<PowerPart>> powerParts(@Path("carId") long carId);
+
+    @POST("api/cars/{carId}/power-gains")
+    Call<PowerGain> createPowerGain(@Path("carId") long carId, @Body PowerGain gain);
+
+    @GET("api/power-gains/{id}")
+    Call<PowerGain> powerGain(@Path("id") long id);
+
+    @PUT("api/power-gains/{id}")
+    Call<PowerGain> updatePowerGain(@Path("id") long id, @Body PowerGain gain);
+
+    @DELETE("api/power-gains/{id}")
+    Call<Void> deletePowerGain(@Path("id") long id);
+
     @GET("api/profile")
     Call<OwnProfileStatus> ownProfile();
 
@@ -235,6 +280,20 @@ public interface BuildMyCarApi {
 
     @GET("api/builds/{id}")
     Call<Build> build(@Path("id") long id);
+
+    /** Builds de otros usuarios con el mismo modelo que un coche propio. */
+    @GET("api/cars/{id}/similar-builds")
+    Call<SimilarBuilds> similarBuilds(@Path("id") long carId);
+
+    @GET("api/projects/{id}/qr")
+    Call<Qr> qr(@Path("id") long projectId);
+
+    /** Si ya existe, devuelve el mismo. */
+    @PUT("api/projects/{id}/qr")
+    Call<Qr> createQr(@Path("id") long projectId);
+
+    @DELETE("api/projects/{id}/qr")
+    Call<Void> deleteQr(@Path("id") long projectId);
 
     @GET("api/profiles/{username}")
     Call<Profile> profile(@Path("username") String username);

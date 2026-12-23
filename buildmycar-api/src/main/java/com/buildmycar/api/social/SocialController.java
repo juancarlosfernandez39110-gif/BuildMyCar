@@ -137,7 +137,7 @@ public class SocialController {
 	}
 
 	/** Copia corta, a diferencia de las fotos propias: el dueño puede dejar de compartirlas en cualquier momento. */
-	private static ResponseEntity<byte[]> jpeg(byte[] image) {
+	static ResponseEntity<byte[]> jpeg(byte[] image) {
 		return ResponseEntity.ok()
 				.contentType(MediaType.IMAGE_JPEG)
 				.cacheControl(CacheControl.maxAge(Duration.ofMinutes(10)).cachePrivate())

@@ -9,6 +9,7 @@ import { Page, Pending } from '../ui/Page';
 import { useLoad } from '../ui/useLoad';
 import { useRouteId } from '../ui/useRouteId';
 import { useSubmit } from '../ui/useSubmit';
+import { SaveWish } from '../wishlist/SaveWish';
 
 /** Alta y edición de una pieza personal. */
 export function PartFormPage({ editing }: { editing?: boolean }) {
@@ -67,14 +68,17 @@ function PartForm({ part }: { part?: Part }) {
       back={{ to: list, label: 'Volver a las piezas' }}
       actions={
         part && (
-          <DeleteButton
-            title="¿Borrar esta pieza?"
-            message="Los proyectos donde ya la has añadido no cambian."
-            onDelete={async () => {
-              await api.delete(`/parts/${part.id}`);
-              leave();
-            }}
-          />
+          <>
+            <SaveWish partId={part.id} />
+            <DeleteButton
+              title="¿Borrar esta pieza?"
+              message="También saldrá de tu lista de deseos. Los proyectos donde ya la has añadido no cambian."
+              onDelete={async () => {
+                await api.delete(`/parts/${part.id}`);
+                leave();
+              }}
+            />
+          </>
         )
       }
       narrow

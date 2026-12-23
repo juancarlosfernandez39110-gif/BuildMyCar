@@ -25,7 +25,8 @@ public class SecurityConfig {
 		return stateless(http)
 				.securityMatchers(matchers -> matchers
 						.requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login")
-						.requestMatchers(HttpMethod.GET, "/actuator/health"))
+						// Builds abiertos con su código QR, sin cuenta: ver documentation/social.md.
+						.requestMatchers(HttpMethod.GET, "/actuator/health", "/api/public/builds/**"))
 				.authorizeHttpRequests(requests -> requests.anyRequest().permitAll())
 				.build();
 	}

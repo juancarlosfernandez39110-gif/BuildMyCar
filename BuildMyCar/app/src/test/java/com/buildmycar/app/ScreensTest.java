@@ -16,6 +16,7 @@ import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.Looper;
 import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.WebView;
 import android.widget.AutoCompleteTextView;
 import android.widget.CheckBox;
@@ -45,8 +46,11 @@ import com.buildmycar.app.maintenance.ReminderFormActivity;
 import com.buildmycar.app.modification.ModificationFormActivity;
 import com.buildmycar.app.part.CatalogActivity;
 import com.buildmycar.app.part.PartFormActivity;
+import com.buildmycar.app.part.WishlistActivity;
 import com.buildmycar.app.photo.PhotoFormActivity;
 import com.buildmycar.app.photo.PhotosActivity;
+import com.buildmycar.app.power.PowerActivity;
+import com.buildmycar.app.power.PowerFormActivity;
 import com.buildmycar.app.project.ProjectActivity;
 import com.buildmycar.app.social.BuildActivity;
 import com.buildmycar.app.social.ExploreActivity;
@@ -54,6 +58,7 @@ import com.buildmycar.app.social.ModerationActivity;
 import com.buildmycar.app.social.OwnProfileActivity;
 import com.buildmycar.app.social.ProfileActivity;
 import com.buildmycar.app.social.ProfileFormActivity;
+import com.buildmycar.app.social.QrActivity;
 import com.buildmycar.app.social.SharingFormActivity;
 import com.buildmycar.app.subscription.Shop;
 import com.buildmycar.app.subscription.SubscriptionActivity;
@@ -71,8 +76,10 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.android.controller.ActivityController;
+import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
 import org.robolectric.shadows.ShadowDialog;
+import org.robolectric.shadows.ShadowToast;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -112,6 +119,13 @@ public class ScreensTest {
             + "\"total\":" + TOTALS + "}]}";
     private static final String NO_TOTALS = "{\"plannedTotal\":0.00,\"spentTotal\":0.00,\"margin\":0.00,"
             + "\"remainingToBuy\":0.00,\"usedPercent\":null}";
+    private static final String POWER_PARTS = "{\"id\":5,\"name\":\"Coilovers\",\"projectName\":\"Stage 1\","
+            + "\"status\":\"INSTALLED\",\"actualTotal\":300.00},{\"id\":6,\"name\":\"Escape\","
+            + "\"projectName\":\"Stage 1\",\"status\":\"PLANNED\",\"actualTotal\":null}";
+    private static final String POWER_RESULT = "{\"powerBefore\":150.5,\"powerAfter\":180.5,\"gain\":30.0,"
+            + "\"cost\":300.00,\"costPerHp\":10.00,\"hpPer100Euros\":10.0}";
+    private static final String POWER_GAIN = "{\"id\":9,\"carId\":7,\"source\":\"DYNO\","
+            + "\"measuredOn\":\"2026-03-14\",\"result\":" + POWER_RESULT + ",\"parts\":[" + POWER_PARTS + "]}";
     private static final String CATALOG_PART = "{\"id\":11,\"brand\":\"Brembo\",\"name\":\"Disco Xtra\","
             + "\"category\":\"BRAKES\",\"price\":64.37,\"priceCheckedOn\":\"2026-12-23\","
             + "\"url\":\"https://example.com/disco\",\"own\":false}";
@@ -386,6 +400,106 @@ public class ScreensTest {
     }
 
     @Test
+    public void carOpensItsPowerPerEuro() {
+        Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
+
+        chooseMenu(car, R.id.power);
+
+        assertOpened(car, PowerActivity.class);
+    }
+
+    @Test
+    public void powerShowsWhatEachHorsepowerCost() {
+        respond("GET /api/cars/7/power-gains", 200, "{\"total\":" + POWER_RESULT + ",\"bestId\":9,\"gains\":["
+                + "{\"id\":10,\"carId\":7,\"source\":\"ESTIMATE\",\"measuredOn\":\"2026-05-01\",\"parts\":[],"
+                + "\"result\":{\"powerBefore\":180.5}}," + POWER_GAIN + "]}");
+        Activity power = open(PowerActivity.class, PowerActivity.ofCar(app, 7));
+
+        waitUntilListContains(power, "Coilovers + Escape");
+        waitUntilListContains(power, "En total");
+        waitUntilListContains(power, "Tus CV más baratos");
+        waitUntilListContains(power, "Banco de potencia · 14 de marzo de 2026");
+        waitUntilListContains(power, "150,5 CV → 180,5 CV");
+        waitUntilListContains(power, "+30 CV");
+        waitUntilListContains(power, "10,00\u00a0€");
+        waitUntilListContains(power, "Falta la potencia de después.");
+        row(power, 2).performClick();
+        assertEquals(9, assertOpened(power, PowerFormActivity.class).getLongExtra(PowerFormActivity.EXTRA_ID, 0));
+    }
+
+    @Test
+    public void withoutPowerTheScreenExplainsWhatItIsFor() {
+        respond("GET /api/cars/7/power-gains", 200, "{\"total\":null,\"bestId\":null,\"gains\":[]}");
+        Activity power = open(PowerActivity.class, PowerActivity.ofCar(app, 7));
+
+        waitUntilListContains(power, app.getString(R.string.power_empty));
+    }
+
+    @Test
+    public void powerGainIsSentWithItsParts() {
+        respond("GET /api/cars/7/power-gains/parts", 200, "[" + POWER_PARTS + "]");
+        respond("POST /api/cars/7/power-gains", 201, POWER_GAIN);
+        Activity form = open(PowerFormActivity.class, new Intent().putExtra(PowerFormActivity.EXTRA_PARENT_ID, 7L));
+        ViewGroup parts = form.findViewById(R.id.parts);
+        waitUntil(() -> parts.getChildCount() == 2);
+        assertEquals("Escape\nStage 1 · Planificada · sin coste real",
+                ((CheckBox) parts.getChildAt(1)).getText().toString());
+
+        type(form, R.id.power_before, "150,55");
+        form.findViewById(R.id.save).performClick();
+        assertEquals(app.getString(R.string.invalid_power), errorOf(form, R.id.power_before_layout));
+        assertNull(findRequest("POST"));
+
+        type(form, R.id.power_before, "150,5");
+        parts.getChildAt(0).performClick();
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+
+        JsonObject body = bodyOf(nextRequest("POST"));
+        assertEquals("150.5", body.get("powerBefore").getAsString());
+        assertNull("La de después se puede dejar para más tarde", body.get("powerAfter"));
+        assertEquals("DYNO", body.get("source").getAsString());
+        assertEquals("[5]", body.get("modificationIds").toString());
+    }
+
+    @Test
+    public void rotatingKeepsThePowerAndTheChosenParts() {
+        respond("GET /api/power-gains/9", 200, POWER_GAIN);
+        respond("GET /api/cars/7/power-gains/parts", 200, "[" + POWER_PARTS + "]");
+        ActivityController<PowerFormActivity> controller = Robolectric.buildActivity(PowerFormActivity.class,
+                new Intent().putExtra(PowerFormActivity.EXTRA_ID, 9L)).setup();
+        Activity before = controller.get();
+        waitUntil(() -> ((ViewGroup) before.findViewById(R.id.parts)).getChildCount() == 2);
+        type(before, R.id.power_after, "190");
+        ((ViewGroup) before.findViewById(R.id.parts)).getChildAt(1).performClick();
+
+        controller.recreate();
+        Activity after = controller.get();
+        shadowOf(Looper.getMainLooper()).idle();
+
+        ViewGroup parts = after.findViewById(R.id.parts);
+        assertEquals("150,5", textOf(after, R.id.power_before));
+        assertEquals("190", textOf(after, R.id.power_after));
+        assertEquals("14 de marzo de 2026", textOf(after, R.id.date));
+        assertTrue(((CheckBox) parts.getChildAt(0)).isChecked());
+        assertFalse(((CheckBox) parts.getChildAt(1)).isChecked());
+    }
+
+    @Test
+    public void deletingAPowerGainWarnsFirst() {
+        respond("GET /api/power-gains/9", 200, POWER_GAIN);
+        respond("DELETE /api/power-gains/9", 204, "");
+        Activity form = open(PowerFormActivity.class, new Intent().putExtra(PowerFormActivity.EXTRA_ID, 9L));
+
+        chooseMenu(form, R.id.delete);
+        assertNull("No se borra nada antes de confirmar", findRequest("DELETE"));
+        ShadowDialog.getLatestDialog().findViewById(android.R.id.button1).performClick();
+        waitUntil(form::isFinishing);
+
+        assertNotNull(findRequest("DELETE"));
+    }
+
+    @Test
     public void projectWithoutModificationsShowsNoBudget() {
         respond("GET /api/projects/3/modifications", 200, "[]");
         respond("GET /api/projects/3/budget", 200, "{\"total\":" + NO_TOTALS + ",\"categories\":[]}");
@@ -490,7 +604,8 @@ public class ScreensTest {
         row(catalog, 0).performClick();
         Dialog dialog = ShadowDialog.getLatestDialog();
         assertTrue(messageOf(dialog).contains("23/12/2026"));
-        assertFalse("Fuera de un proyecto no se añade nada", isShown(dialog, android.R.id.button1));
+        assertEquals("Fuera de un proyecto solo se guarda en la lista de deseos", app.getString(R.string.save_wish),
+                ((TextView) dialog.findViewById(android.R.id.button1)).getText().toString());
         dialog.findViewById(android.R.id.button3).performClick();
         shadowOf(Looper.getMainLooper()).idle();
         assertEquals("https://example.com/disco", shadowOf(catalog).getNextStartedActivity().getDataString());
@@ -605,6 +720,91 @@ public class ScreensTest {
         JsonObject body = bodyOf(nextRequest("POST"));
         assertEquals("20.50", body.get("price").getAsString());
         assertFalse(body.has("brand"));
+    }
+
+    @Test
+    public void catalogPartIsSavedInTheWishlist() {
+        respond("PUT /api/wishlist/11", 204, "");
+        Activity catalog = open(CatalogActivity.class, null);
+        waitUntilListContains(catalog, "Brembo Disco Xtra");
+
+        row(catalog, 0).performClick();
+        press(android.R.id.button1);
+
+        waitUntil(() -> app.getString(R.string.wish_saved).equals(ShadowToast.getTextOfLatestToast()));
+        assertNotNull(findPath("/api/wishlist/11"));
+    }
+
+    @Test
+    public void ownPartIsSavedInTheWishlistFromItsForm() {
+        respond("PUT /api/wishlist/13", 204, "");
+        Activity form = open(PartFormActivity.class, new Intent().putExtra(PartFormActivity.EXTRA_ID, 13L));
+
+        chooseMenu(form, R.id.save_wish);
+
+        waitUntil(() -> app.getString(R.string.wish_saved).equals(ShadowToast.getTextOfLatestToast()));
+        assertFalse(form.isFinishing());
+    }
+
+    @Test
+    public void wishMovesToTheChosenProjectAndOpensItOnce() {
+        respond("GET /api/wishlist", 200, "[" + CATALOG_PART + "," + OWN_PART + "]");
+        respond("GET /api/projects", 200,
+                "[{\"id\":2,\"name\":\"Otro\",\"carBrand\":\"BMW\",\"carModel\":\"325i\"},"
+                        + "{\"id\":3,\"name\":\"Stage 1\",\"carBrand\":\"SEAT\",\"carModel\":\"Ibiza\"}]");
+        respond("POST /api/wishlist/11/move", 201, MODIFICATION);
+        ActivityController<WishlistActivity> controller = Robolectric.buildActivity(WishlistActivity.class).setup();
+        Activity wishlist = controller.get();
+        waitUntilListContains(wishlist, "Soporte casero");
+
+        // La primera fila es la explicación de la lista.
+        row(wishlist, 1).performClick();
+        Dialog details = ShadowDialog.getLatestDialog();
+        press(android.R.id.button1);
+        waitUntil(() -> ShadowDialog.getLatestDialog() != details);
+        ListView projects = ((AlertDialog) ShadowDialog.getLatestDialog()).getListView();
+        assertEquals("SEAT Ibiza · Stage 1", projects.getAdapter().getItem(1));
+        assertNull("No se mueve nada antes de elegir", findRequest("POST"));
+        projects.performItemClick(null, 1, 1);
+
+        waitUntil(() -> shadowOf(wishlist).peekNextStartedActivity() != null);
+        assertEquals(3, bodyOf(nextRequest("POST")).get("projectId").getAsLong());
+        assertEquals(3, assertOpened(wishlist, ProjectActivity.class).getLongExtra(ProjectActivity.EXTRA_ID, 0));
+        controller.recreate();
+        shadowOf(Looper.getMainLooper()).idle();
+        assertNull("Al girar no se abre otra vez", shadowOf(controller.get()).getNextStartedActivity());
+    }
+
+    @Test
+    public void withoutProjectsAWishCannotMove() {
+        respond("GET /api/wishlist", 200, "[" + CATALOG_PART + "]");
+        respond("GET /api/projects", 200, "[]");
+        Activity wishlist = open(WishlistActivity.class, null);
+        waitUntilListContains(wishlist, "Brembo Disco Xtra");
+
+        row(wishlist, 1).performClick();
+        Dialog details = ShadowDialog.getLatestDialog();
+        press(android.R.id.button1);
+        waitUntil(() -> ShadowDialog.getLatestDialog() != details);
+
+        assertEquals(app.getString(R.string.no_projects_message), messageOf(ShadowDialog.getLatestDialog()));
+    }
+
+    @Test
+    public void removedWishLeavesTheList() {
+        respond("GET /api/wishlist", 200, "[" + CATALOG_PART + "]");
+        respond("DELETE /api/wishlist/11", 204, "");
+        Activity garage = open(GarageActivity.class, null);
+        chooseMenu(garage, R.id.wishlist);
+        Activity wishlist = open(WishlistActivity.class, assertOpened(garage, WishlistActivity.class));
+        waitUntilListContains(wishlist, "Brembo Disco Xtra");
+
+        respond("GET /api/wishlist", 200, "[]");
+        row(wishlist, 1).performClick();
+        press(android.R.id.button2);
+
+        waitUntilListContains(wishlist, app.getString(R.string.wishlist_empty));
+        assertNotNull(findRequest("DELETE"));
     }
 
     @Test
@@ -786,6 +986,67 @@ public class ScreensTest {
         JsonObject body = bodyOf(nextRequest("POST"));
         assertEquals("PERSONAL_DATA", body.get("reason").getAsString());
         assertFalse(body.has("details"));
+    }
+
+    @Test
+    @Config(qualifiers = "w400dp-h2000dp")
+    public void carShowsWhatOthersDidWithTheSameModel() {
+        String similar = BUILD_SUMMARY.replace("}", ",\"modifications\":[\"Llantas\",\"Frenos\",\"Escape\",\"Faros\"],"
+                + "\"budget\":%s}");
+        respond("GET /api/cars/7/similar-builds", 200, "{\"builds\":[" + similar.formatted(TOTALS) + ","
+                + similar.replace("\"id\":40", "\"id\":41").formatted("null") + "],\"hasMore\":false}");
+        Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
+
+        waitUntilListContains(car, "Otros SEAT Ibiza");
+        waitUntilListContains(car, "Llantas, Frenos, Escape y 1 más");
+        waitUntilListContains(car, "2.799,98\u00a0€ gastados de 901,00\u00a0€ previstos");
+        waitUntilListContains(car, "No enseña los costes");
+        waitUntilListContains(car, "310,8\u00a0% usado");
+
+        RecyclerView list = car.findViewById(R.id.list);
+        list.getChildAt(list.getChildCount() - 1).performClick();
+        assertEquals(41, assertOpened(car, BuildActivity.class).getLongExtra("id", 0));
+    }
+
+    @Test
+    @Config(qualifiers = "w400dp-h2000dp")
+    public void carIsStillUsableWithoutTheBuildsOfOthers() {
+        Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
+        waitUntilListContains(car, app.getString(R.string.similar_failed));
+        waitUntilListContains(car, "Stage 1");
+
+        respond("GET /api/cars/7/similar-builds", 200, "{\"builds\":[],\"hasMore\":false}");
+        Activity again = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
+        waitUntilListContains(again, "Todavía nadie más ha compartido un build de un SEAT Ibiza.");
+    }
+
+    @Test
+    public void ownerCreatesAndCancelsTheQr() {
+        String own = build("null", "null").replace("\"own\":false", "\"own\":true");
+        respond("GET /api/builds/40", 200, own);
+        respond("GET /api/projects/40/qr", 200, "{\"active\":false,\"url\":null,\"local\":true,\"modules\":null}");
+        String active = "{\"active\":true,\"url\":\"http://localhost:5173/qr/abc\",\"local\":true,"
+                + "\"modules\":[\"10\",\"01\"]}";
+        Activity build = open(BuildActivity.class, BuildActivity.of(app, 40));
+        waitUntilListContains(build, "@ana_e30");
+        chooseMenu(build, R.id.qr);
+        Activity qr = open(QrActivity.class, assertOpened(build, QrActivity.class));
+        waitUntilListContains(qr, "todavía no funciona en el móvil de otra persona");
+        waitUntil(() -> "Crear QR".equals(textOf(qr, R.id.add)));
+        assertNull(qr.findViewById(R.id.poster));
+
+        respond("PUT /api/projects/40/qr", 200, active);
+        respond("GET /api/projects/40/qr", 200, active);
+        qr.findViewById(R.id.add).performClick();
+        waitUntil(() -> qr.findViewById(R.id.poster) != null && "Imprimir cartel".equals(textOf(qr, R.id.add)));
+
+        respond("DELETE /api/projects/40/qr", 204, "");
+        respond("GET /api/projects/40/qr", 200, "{\"active\":false,\"url\":null,\"local\":false,\"modules\":null}");
+        chooseMenu(qr, R.id.cancel_qr);
+        assertNull("No se anula nada antes de confirmar", findRequest("DELETE"));
+        ShadowDialog.getLatestDialog().findViewById(android.R.id.button1).performClick();
+        waitUntil(() -> "Crear QR".equals(textOf(qr, R.id.add)) && qr.findViewById(R.id.poster) == null);
+        assertFalse(listContains(qr, "todavía no funciona"));
     }
 
     @Test
@@ -1390,6 +1651,12 @@ public class ScreensTest {
         screen.findViewById(R.id.add).performClick();
         ListView options = ((AlertDialog) ShadowDialog.getLatestDialog()).getListView();
         options.performItemClick(null, option, option);
+    }
+
+    /** Pulsa un botón de la última ventana abierta. */
+    private static void press(int button) {
+        ShadowDialog.getLatestDialog().findViewById(button).performClick();
+        shadowOf(Looper.getMainLooper()).idle();
     }
 
     private static String messageOf(Dialog dialog) {

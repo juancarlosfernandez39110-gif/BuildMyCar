@@ -6,6 +6,8 @@ import { CoverWith3D } from '../car3d/CoverWith3D';
 import { MaintenanceSummary } from '../maintenance/MaintenanceSummary';
 import { Cover } from '../photo/Cover';
 import { PhotoImage } from '../photo/PhotoImage';
+import { PowerCard } from '../power/PowerCard';
+import { SimilarBuilds } from '../social/SimilarBuilds';
 import { DeleteButton } from '../ui/DeleteButton';
 import { Page, Pending } from '../ui/Page';
 import { useLoad } from '../ui/useLoad';
@@ -90,8 +92,10 @@ export function CarPage() {
           )}
           <BudgetSummary budget={budget} to={`/coches/${id}/presupuesto`} />
           <MaintenanceSummary carId={id} />
+          <PowerCard carId={id} />
         </aside>
       </div>
+      <SimilarBuilds car={car} />
     </Page>
   );
 }

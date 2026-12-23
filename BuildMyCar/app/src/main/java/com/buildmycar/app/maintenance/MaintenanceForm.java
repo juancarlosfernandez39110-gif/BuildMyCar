@@ -8,8 +8,7 @@ import androidx.annotation.StringRes;
 
 import com.buildmycar.app.R;
 import com.buildmycar.app.databinding.ActivityMaintenanceFormBinding;
-import com.buildmycar.app.ui.Dates;
-import com.buildmycar.app.ui.DayPicker;
+import com.buildmycar.app.ui.DateField;
 import com.buildmycar.app.ui.FormActivity;
 import com.buildmycar.app.ui.Screens;
 import com.google.android.material.textfield.TextInputLayout;
@@ -46,9 +45,7 @@ abstract class MaintenanceForm<T> extends FormActivity<T> {
     }
 
     final void createDay(boolean allowFuture) {
-        DayPicker picker = new DayPicker(this, model.day, R.string.maintenance_day, allowFuture);
-        binding.day.setOnClickListener(view -> picker.open());
-        model.day.observe(this, day -> binding.day.setText(day == null ? null : Dates.format(day)));
+        DateField.bind(this, binding.day, R.string.maintenance_day, model.day, allowFuture);
     }
 
     final void createDeleteMenu(@StringRes int title, @StringRes int message, Runnable delete) {
