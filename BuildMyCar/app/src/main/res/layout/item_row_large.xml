@@ -7,48 +7,46 @@
     android:layout_marginHorizontal="16dp"
     android:layout_marginVertical="8dp">
 
+    <com.buildmycar.app.ui.RatioImageView
+        android:id="@+id/cover"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/photo_background"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        app:ratio="1.5" />
+
+    <!-- El nombre va sobre la parte baja de la foto, oscurecida para que se lea. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <com.buildmycar.app.ui.RatioImageView
-            android:id="@+id/cover"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/photo_background"
-            android:importantForAccessibility="no"
-            android:scaleType="centerCrop"
-            app:ratio="1.78" />
+        android:layout_gravity="bottom"
+        android:background="@drawable/photo_scrim"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="56dp"
+        android:paddingBottom="14dp">
 
         <TextView
             android:id="@+id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="12dp"
             android:textAppearance="?attr/textAppearanceTitleLarge" />
 
         <TextView
             android:id="@+id/subtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
             android:layout_marginTop="2dp"
             android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="?attr/colorOnSurfaceVariant" />
+            android:textColor="?attr/colorOnSurface" />
 
         <TextView
             android:id="@+id/detail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
             android:layout_marginTop="2dp"
             android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="?attr/colorOnSurfaceVariant" />
-
-        <Space
-            android:layout_width="match_parent"
-            android:layout_height="16dp" />
+            android:textColor="?attr/colorOnSurface" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

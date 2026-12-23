@@ -102,10 +102,11 @@ public class BuildActivity extends LoadingActivity {
                 getString(modification.status().label), getString(modification.category().label));
         if (modification.plannedCost() == null) {
             return new Row(position, modification.name(), modification.quantity() == 1 ? subtitle
-                    : getString(R.string.build_units, subtitle, modification.quantity()), null);
+                    : getString(R.string.build_units, subtitle, modification.quantity()), null,
+                    modification.category().icon);
         }
         return new Row(position, modification.name(), subtitle, CostText.of(this, modification.quantity(),
                 modification.plannedCost(), modification.plannedTotal(), modification.actualCost(),
-                modification.actualTotal()));
+                modification.actualTotal()), modification.category().icon);
     }
 }

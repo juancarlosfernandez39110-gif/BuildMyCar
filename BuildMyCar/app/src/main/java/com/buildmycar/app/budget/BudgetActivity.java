@@ -48,7 +48,8 @@ public class BudgetActivity extends LoadingActivity {
         List<BudgetAdapter.Card> items = new ArrayList<>();
         items.add(new BudgetAdapter.Card(getString(R.string.budget_total), budget.total()));
         for (Budget.CategoryBudget category : budget.categories()) {
-            items.add(new BudgetAdapter.Card(getString(category.category().label), category.total()));
+            items.add(new BudgetAdapter.Card(getString(category.category().label), category.total(),
+                    category.category().icon));
         }
         cards.submitList(items);
     }

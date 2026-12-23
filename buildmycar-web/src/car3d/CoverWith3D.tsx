@@ -25,7 +25,7 @@ export function CoverWith3D({ car, children }: { car: Car; children: ReactNode }
 function LoadedViewer({ car }: { car: Car }) {
   const brands = useLoad('car-models', () => api.get<CarBrand[]>('/car-models'));
   if (brands.loading) {
-    return <div className="car3d-stage" />;
+    return <div className="car3d-stage cover" />;
   }
   // Si la lista falla, el coche se ve igual, con la carrocería por defecto.
   return <CarViewer car={car} brands={brands.data ?? []} scrolls />;

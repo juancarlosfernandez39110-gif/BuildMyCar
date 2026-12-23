@@ -12,7 +12,13 @@
         android:background="@drawable/photo_background"
         android:importantForAccessibility="no"
         android:scaleType="centerCrop"
-        app:ratio="1.6" />
+        app:ratio="1.4" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/cover_scrim" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/open_3d"

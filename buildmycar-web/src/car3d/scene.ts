@@ -71,6 +71,11 @@ export function showCar(canvas: HTMLCanvasElement, body: BodyType, { color, stil
     if (!clientWidth || !clientHeight) return;
     renderer.setSize(clientWidth, clientHeight, false);
     camera.aspect = clientWidth / clientHeight;
+    if (scrolls) {
+      // En la portada, el título ocupa la parte de abajo: el coche se dibuja algo más arriba.
+      const lift = clientHeight * (camera.aspect < 1.6 ? 0.12 : 0.07);
+      camera.setViewOffset(clientWidth, clientHeight, 0, lift, clientWidth, clientHeight);
+    }
     camera.updateProjectionMatrix();
     // En pantallas estrechas la cámara se aleja para que quepa el coche entero.
     const distance = Math.max(7.2, (2.45 * length) / camera.aspect);

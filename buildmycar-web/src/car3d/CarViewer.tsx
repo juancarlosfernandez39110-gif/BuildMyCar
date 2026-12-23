@@ -65,7 +65,7 @@ export function CarViewer({ car, brands, scrolls }: CarViewerProps) {
 
   return (
     <div className="car3d">
-      <div className="car3d-stage">
+      <div className={scrolls ? 'car3d-stage cover' : 'car3d-stage'}>
         <canvas
           key={body}
           ref={canvas}

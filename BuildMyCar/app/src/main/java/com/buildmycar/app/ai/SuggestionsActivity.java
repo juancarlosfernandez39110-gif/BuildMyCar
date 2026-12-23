@@ -99,7 +99,7 @@ public class SuggestionsActivity extends ListActivity {
         String category = getString(suggestion.part().category().label);
         return new Row(id, suggestion.part().fullName(),
                 model.added.contains(id) ? getString(R.string.suggestion_added, category) : category,
-                costOf(suggestion) + "\n" + suggestion.reason());
+                costOf(suggestion) + "\n" + suggestion.reason(), suggestion.part().category().icon);
     }
 
     private String costOf(Suggestions.Suggestion suggestion) {

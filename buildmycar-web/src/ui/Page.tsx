@@ -4,30 +4,46 @@ import type { Loaded } from './useLoad';
 
 interface PageProps {
   title: string;
+  /** Una línea de datos bajo el título. */
+  subtitle?: string;
+  /** Imagen a todo el ancho, con el título encima. */
+  cover?: ReactNode;
   back?: { to: string; label: string };
   actions?: ReactNode;
   narrow?: boolean;
   children: ReactNode;
 }
 
-export function Page({ title, back, actions, narrow, children }: PageProps) {
+export function Page({ title, subtitle, cover, back, actions, narrow, children }: PageProps) {
   useEffect(() => {
     document.title = title === 'BuildMyCar' ? title : `${title} · BuildMyCar`;
   }, [title]);
 
+  const head = (
+    <div className="page-head">
+      <div>
+        {back && (
+          <Link className="back" to={back.to}>
+            <span aria-hidden="true">←</span> {back.label}
+          </Link>
+        )}
+        <h1>{title}</h1>
+        {subtitle && <p className="subtitle">{subtitle}</p>}
+      </div>
+      {actions && <div className="actions">{actions}</div>}
+    </div>
+  );
+
   return (
     <main className={narrow ? 'page page-narrow' : 'page'}>
-      <div className="page-head">
-        <div>
-          {back && (
-            <Link className="back" to={back.to}>
-              <span aria-hidden="true">←</span> {back.label}
-            </Link>
-          )}
-          <h1>{title}</h1>
+      {cover ? (
+        <div className="hero">
+          {cover}
+          {head}
         </div>
-        {actions && <div className="actions">{actions}</div>}
-      </div>
+      ) : (
+        head
+      )}
       {children}
     </main>
   );

@@ -5,6 +5,7 @@ import { CATEGORIES, STATUSES, type Budget, type Car, type Modification, type Pr
 import { BudgetSummary } from '../budget/BudgetCard';
 import { carName } from '../garage/GaragePage';
 import { Cover } from '../photo/Cover';
+import { CategoryIcon } from '../ui/CategoryIcon';
 import { DeleteButton } from '../ui/DeleteButton';
 import { Dialog } from '../ui/Dialog';
 import { formatCost } from '../ui/format';
@@ -35,6 +36,13 @@ export function ProjectPage() {
   return (
     <Page
       title={project.name}
+      cover={
+        <Cover
+          photoId={project.coverPhotoId}
+          name={project.name}
+          to={project.coverPhotoId === null ? `/proyectos/${id}/fotos/nueva` : `/proyectos/${id}/fotos`}
+        />
+      }
       back={{ to: `/coches/${car.id}`, label: carName(car) }}
       actions={
         <>
@@ -58,11 +66,6 @@ export function ProjectPage() {
         </>
       }
     >
-      <Cover
-        photoId={project.coverPhotoId}
-        name={project.name}
-        to={project.coverPhotoId === null ? `/proyectos/${id}/fotos/nueva` : `/proyectos/${id}/fotos`}
-      />
       <div className="columns">
         <section>
           <div className="section-head">
@@ -113,9 +116,10 @@ function ModificationRow({ modification }: { modification: Modification }) {
   const { quantity, plannedCost, plannedTotal, actualCost, actualTotal } = modification;
   return (
     <Link className="card card-body modification" to={`/modificaciones/${modification.id}`}>
+      <CategoryIcon category={modification.category} />
       <div>
         <h3>{modification.name}</h3>
-        <p className="soft">
+        <p className={`soft status status-${modification.status}`}>
           {STATUSES[modification.status]} · {CATEGORIES[modification.category]}
         </p>
       </div>

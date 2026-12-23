@@ -19,15 +19,19 @@ export function BudgetSummary({ budget, to }: { budget: Budget; to: string }) {
 
 interface BudgetCardProps {
   title: string;
+  icon?: ReactNode;
   totals: BudgetTotals;
   children?: ReactNode;
 }
 
-export function BudgetCard({ title, totals, children }: BudgetCardProps) {
+export function BudgetCard({ title, icon, totals, children }: BudgetCardProps) {
   const { usedPercent } = totals;
   return (
     <section className="card card-body budget">
-      <h2>{title}</h2>
+      <h2>
+        {icon}
+        {title}
+      </h2>
       <dl>
         <Amount label="Total previsto" value={totals.plannedTotal} />
         <Amount label="Total gastado" value={totals.spentTotal} />
@@ -37,10 +41,10 @@ export function BudgetCard({ title, totals, children }: BudgetCardProps) {
       ) : (
         <>
           {/* La barra se queda llena al pasar del 100 %; el texto dice cuánto. */}
-          <div className="bar" aria-hidden="true">
+          <div className={usedPercent > 100 ? 'bar bar-over' : 'bar'} aria-hidden="true">
             <div style={{ width: `${Math.min(usedPercent, 100)}%` }} />
           </div>
-          <p className="soft">{formatPercent(usedPercent)} usado</p>
+          <p className="used">{formatPercent(usedPercent)} usado</p>
         </>
       )}
       <dl>

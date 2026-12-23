@@ -36,7 +36,9 @@ public class AuthActivity extends AppCompatActivity {
         errors = new FormErrors(Map.of("email", binding.emailLayout, "password", binding.passwordLayout),
                 binding.error);
 
-        binding.toolbar.setTitle(R.string.app_name);
+        if (savedInstanceState == null) {
+            turnOnLights();
+        }
         binding.save.setOnClickListener(view -> submit());
         binding.switchMode.setOnClickListener(view -> {
             model.registering = !model.registering;
@@ -65,6 +67,12 @@ public class AuthActivity extends AppCompatActivity {
             binding.error.setText(R.string.session_expired);
             binding.error.setVisibility(View.VISIBLE);
         }
+    }
+
+    /** Las luces del taller se encienden al llegar. */
+    private void turnOnLights() {
+        binding.studio.setAlpha(0.15f);
+        binding.studio.animate().alpha(1).setStartDelay(150).setDuration(700);
     }
 
     private void submit() {

@@ -5,6 +5,7 @@ import { BudgetCard } from '../budget/BudgetCard';
 import { PhotoImage } from '../photo/PhotoImage';
 import { Comparison, Timeline } from '../photo/Timeline';
 import { costs } from '../project/ProjectPage';
+import { CategoryIcon } from '../ui/CategoryIcon';
 import { Page, Pending } from '../ui/Page';
 import { useLoad } from '../ui/useLoad';
 import { useRouteId } from '../ui/useRouteId';
@@ -22,6 +23,14 @@ export function BuildPage() {
   return (
     <Page
       title={build.name}
+      subtitle={`${build.brand} ${build.model} · ${build.year} · ${build.engine}`}
+      cover={
+        build.coverPhotoId !== null && (
+          <div className="cover">
+            <PhotoImage id={build.coverPhotoId} alt={`Foto de ${build.name}`} full buildId={id} />
+          </div>
+        )
+      }
       back={{ to: '/explorar', label: 'Explorar' }}
       actions={
         build.own ? (
@@ -33,15 +42,7 @@ export function BuildPage() {
         )
       }
     >
-      {build.coverPhotoId !== null && (
-        <div className="cover">
-          <PhotoImage id={build.coverPhotoId} alt={`Foto de ${build.name}`} full buildId={id} />
-        </div>
-      )}
       <div className="build-facts">
-        <p>
-          {build.brand} {build.model} · {build.year} · {build.engine}
-        </p>
         <p>
           <Link className="link" to={`/perfiles/${build.username}`}>
             @{build.username}
@@ -88,9 +89,10 @@ function ModificationFacts({ modification }: { modification: BuildModification }
   const showsCosts = plannedCost !== null && plannedTotal !== null;
   return (
     <>
+      <CategoryIcon category={modification.category} />
       <div>
         <h3>{modification.name}</h3>
-        <p className="soft">
+        <p className={`soft status status-${modification.status}`}>
           {STATUSES[modification.status]} · {CATEGORIES[modification.category]}
           {!showsCosts && quantity > 1 && ` · ${quantity} unidades`}
         </p>

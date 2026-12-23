@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { api } from '../api/client';
 import { CATEGORIES, type Category, type Part, type PartSearch } from '../api/types';
+import { CategoryIcon } from '../ui/CategoryIcon';
 import { Dialog } from '../ui/Dialog';
 import { Select, TextField } from '../ui/Form';
 import { formatCost, formatDate } from '../ui/format';
@@ -142,12 +143,13 @@ export function CatalogPage({ choosing }: { choosing?: boolean }) {
 function PartSummary({ part }: { part: Part }) {
   return (
     <>
+      <CategoryIcon category={part.category} />
       <span className="part-name">{partName(part)}</span>
       <span className="soft">
         {CATEGORIES[part.category]}
         {part.own && ' · Tu pieza'}
       </span>
-      <span>{priceOf(part)}</span>
+      <span className="part-price">{priceOf(part)}</span>
     </>
   );
 }
