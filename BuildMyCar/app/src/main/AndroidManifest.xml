@@ -2,6 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Solo para guardar vídeos en la galería antes de Android 10; después ya no hace falta. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
 
     <application
         android:name=".BuildMyCarApp"
@@ -30,6 +34,7 @@
         <activity android:name=".photo.PhotosActivity" />
         <activity android:name=".photo.PhotoFormActivity" />
         <activity android:name=".homologation.HomologationActivity" />
+        <activity android:name=".video.VideoActivity" />
         <activity android:name=".power.PowerActivity" />
         <activity android:name=".power.PowerFormActivity" />
         <activity android:name=".part.CatalogActivity" />

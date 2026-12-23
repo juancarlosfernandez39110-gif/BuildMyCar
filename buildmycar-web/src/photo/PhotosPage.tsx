@@ -19,9 +19,16 @@ export function PhotosPage({ of }: { of: PhotoOwner }) {
       title="Fotos y progreso"
       back={{ to: owner.parentPath, label: owner.back }}
       actions={
-        <Link className="button" to={`${owner.path}/nueva`}>
-          Añadir foto
-        </Link>
+        <>
+          {of === 'project' && (
+            <Link className="button button-quiet" to={`${owner.parentPath}/video`}>
+              Crear vídeo
+            </Link>
+          )}
+          <Link className="button" to={`${owner.path}/nueva`}>
+            Añadir foto
+          </Link>
+        </>
       }
     >
       <Comparison photos={photos.data} />
