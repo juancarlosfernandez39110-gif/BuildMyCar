@@ -1,6 +1,7 @@
 package com.buildmycar.app.ui;
 
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -13,19 +14,31 @@ import com.buildmycar.app.photo.PhotoLoader;
 
 import java.util.Objects;
 
-/** Foto de portada que abre todas las fotos. No ocupa sitio hasta que se sabe si hay alguna. */
-final class CoverAdapter extends RecyclerView.Adapter<CoverAdapter.Holder> {
+/** Foto de portada que abre todas las fotos, salvo en un build compartido, donde solo se mira. No ocupa sitio hasta que se sabe si hay alguna. */
+public final class CoverAdapter extends RecyclerView.Adapter<CoverAdapter.Holder> {
 
+    @Nullable
     private final Runnable onClick;
+    @Nullable
+    private final Long buildId;
     private boolean visible;
     @Nullable
     private Long photoId;
 
     CoverAdapter(Runnable onClick) {
-        this.onClick = onClick;
+        this(onClick, null);
     }
 
-    void show(@Nullable Long newPhotoId) {
+    private CoverAdapter(@Nullable Runnable onClick, @Nullable Long buildId) {
+        this.onClick = onClick;
+        this.buildId = buildId;
+    }
+
+    public static CoverAdapter ofBuild(long buildId) {
+        return new CoverAdapter(null, buildId);
+    }
+
+    public void show(@Nullable Long newPhotoId) {
         if (!visible) {
             visible = true;
             photoId = newPhotoId;
@@ -45,18 +58,21 @@ final class CoverAdapter extends RecyclerView.Adapter<CoverAdapter.Holder> {
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         Holder holder = new Holder(ItemCoverBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
-        holder.itemView.setOnClickListener(view -> onClick.run());
-        holder.binding.openPhotos.setOnClickListener(view -> onClick.run());
+        if (onClick != null) {
+            holder.itemView.setOnClickListener(view -> onClick.run());
+            holder.binding.openPhotos.setOnClickListener(view -> onClick.run());
+        }
+        holder.binding.openPhotos.setVisibility(onClick == null ? View.GONE : View.VISIBLE);
         return holder;
     }
 
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         holder.binding.openPhotos.setText(photoId == null ? R.string.add_first_photo : R.string.photos);
-        PhotoLoader.of(holder.itemView).show(holder.binding.image, photoId, PhotoLoader.IMAGE);
+        PhotoLoader.of(holder.itemView).show(holder.binding.image, buildId, photoId, PhotoLoader.IMAGE);
     }
 
-    static final class Holder extends RecyclerView.ViewHolder {
+    public static final class Holder extends RecyclerView.ViewHolder {
 
         final ItemCoverBinding binding;
 

@@ -13,15 +13,26 @@ import com.buildmycar.app.ui.Dates;
 import java.util.List;
 
 /** El primer «antes» junto al último «después», o nada si falta alguno de los dos. */
-final class ComparisonAdapter extends RecyclerView.Adapter<ComparisonAdapter.Holder> {
+public final class ComparisonAdapter extends RecyclerView.Adapter<ComparisonAdapter.Holder> {
 
+    @Nullable
+    private final Long buildId;
     @Nullable
     private Photo before;
     @Nullable
     private Photo after;
 
+    ComparisonAdapter() {
+        this(null);
+    }
+
+    /** Con buildId, las fotos son de un build compartido. */
+    public ComparisonAdapter(@Nullable Long buildId) {
+        this.buildId = buildId;
+    }
+
     /** Recibe las fotos de la más reciente a la más antigua. */
-    void show(List<Photo> photos) {
+    public void show(List<Photo> photos) {
         int oldCount = getItemCount();
         before = photos.stream().filter(photo -> photo.stage() == PhotoStage.BEFORE)
                 .reduce((newer, older) -> older).orElse(null);
@@ -51,13 +62,13 @@ final class ComparisonAdapter extends RecyclerView.Adapter<ComparisonAdapter.Hol
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         ItemComparisonBinding binding = holder.binding;
         PhotoLoader loader = PhotoLoader.of(binding.getRoot());
-        loader.show(binding.before, before.id(), PhotoLoader.THUMBNAIL);
-        loader.show(binding.after, after.id(), PhotoLoader.THUMBNAIL);
+        loader.show(binding.before, buildId, before.id(), PhotoLoader.THUMBNAIL);
+        loader.show(binding.after, buildId, after.id(), PhotoLoader.THUMBNAIL);
         binding.beforeDate.setText(Dates.format(before.takenOn()));
         binding.afterDate.setText(Dates.format(after.takenOn()));
     }
 
-    static final class Holder extends RecyclerView.ViewHolder {
+    public static final class Holder extends RecyclerView.ViewHolder {
 
         final ItemComparisonBinding binding;
 

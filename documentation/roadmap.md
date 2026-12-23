@@ -27,7 +27,7 @@ Cliente web sobre la misma API. React con TypeScript, con lo mismo que ofrece la
 Ideas de piezas para un objetivo y un presupuesto, y resumen del proyecto, en la app y en la web. Solo propone piezas del catálogo o personales, con sus precios. Usa Claude (Anthropic) y es opcional: sin clave queda desactivada. Es solo para suscriptores, con dos planes mensuales que se pagan con Google Play: Básico (4,99 €) y Premium (9,99 €). Detalle en `buildmycar-api/README.md`.
 
 ## Fase 9 — Parte social
-Perfil público opcional y compartir builds. Moderación y privacidad a definir al llegar.
+Perfil público opcional y compartir builds con otros usuarios registrados. Denuncias que revisa un moderador. Sin comentarios ni mensajes. Reglas en `social.md`.
 
 ## Fase posterior opcional
 Integraciones con catálogos externos, tras comprobar disponibilidad y licencia.

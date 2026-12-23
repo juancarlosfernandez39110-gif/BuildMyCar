@@ -30,6 +30,13 @@
         <activity android:name=".photo.PhotoFormActivity" />
         <activity android:name=".part.CatalogActivity" />
         <activity android:name=".part.PartFormActivity" />
+        <activity android:name=".social.ExploreActivity" />
+        <activity android:name=".social.BuildActivity" />
+        <activity android:name=".social.ProfileActivity" />
+        <activity android:name=".social.OwnProfileActivity" />
+        <activity android:name=".social.ProfileFormActivity" />
+        <activity android:name=".social.SharingFormActivity" />
+        <activity android:name=".social.ModerationActivity" />
         <activity android:name=".ai.SuggestionsActivity" />
         <activity android:name=".ai.SummaryActivity" />
         <activity android:name=".subscription.SubscriptionActivity" />

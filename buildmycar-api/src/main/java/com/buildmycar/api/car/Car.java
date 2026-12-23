@@ -71,6 +71,10 @@ public class Car {
 		return id;
 	}
 
+	public Long getUserId() {
+		return userId;
+	}
+
 	public String getBrand() {
 		return brand;
 	}

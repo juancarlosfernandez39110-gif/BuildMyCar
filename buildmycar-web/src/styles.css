@@ -725,6 +725,41 @@ dialog p + p {
   gap: 0.75rem;
 }
 
+/* Perfiles y builds compartidos */
+.notice p + p {
+  margin-top: 0.6rem;
+}
+
+.text {
+  max-width: 70ch;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.build-facts {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.build-photos {
+  margin-top: 3rem;
+}
+
+.build-photos > h2 {
+  margin-bottom: 1.5rem;
+}
+
+.reported {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.reported li {
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--accent);
+}
+
 /* Ayudas de IA */
 .ai-result {
   display: grid;

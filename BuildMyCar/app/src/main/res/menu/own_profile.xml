@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/view_as_others"
+        android:title="@string/view_as_others"
+        android:visible="false" />
+    <item
+        android:id="@+id/reports"
+        android:title="@string/reports"
+        android:visible="false" />
+    <item
+        android:id="@+id/delete"
+        android:title="@string/delete"
+        android:visible="false" />
+</menu>

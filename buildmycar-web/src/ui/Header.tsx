@@ -31,6 +31,8 @@ export function Header() {
             Mi garaje
           </NavLink>
           <NavLink to="/catalogo">Catálogo de piezas</NavLink>
+          <NavLink to="/explorar">Explorar</NavLink>
+          <NavLink to="/perfil">Mi perfil</NavLink>
           <button className="link" onClick={() => run(logout)} disabled={busy}>
             Cerrar sesión
           </button>

@@ -27,6 +27,7 @@ import com.buildmycar.api.ai.AiUnavailableException;
 import com.buildmycar.api.auth.EmailAlreadyRegisteredException;
 import com.buildmycar.api.part.ReadOnlyPartException;
 import com.buildmycar.api.photo.InvalidImageException;
+import com.buildmycar.api.social.SocialRuleException;
 import com.buildmycar.api.subscription.MonthlyLimitReachedException;
 import com.buildmycar.api.subscription.PurchaseRejectedException;
 import com.buildmycar.api.subscription.StoreUnavailableException;
@@ -51,6 +52,11 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler
 	ProblemDetail handleReadOnlyPart(ReadOnlyPartException ex) {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());
+	}
+
+	@ExceptionHandler
+	ProblemDetail handleSocialRule(SocialRuleException ex) {
+		return ProblemDetail.forStatusAndDetail(ex.getStatus(), ex.getMessage());
 	}
 
 	@ExceptionHandler

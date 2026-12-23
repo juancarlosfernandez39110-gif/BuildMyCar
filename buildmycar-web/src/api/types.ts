@@ -100,6 +100,89 @@ export interface Photo {
   height: number;
 }
 
+/** Lo que otros pueden ver de una foto. */
+export type BuildPhoto = Pick<Photo, 'id' | 'stage' | 'takenOn' | 'width' | 'height'>;
+
+export interface OwnProfile {
+  username: string;
+  bio: string | null;
+  removed: boolean;
+}
+
+export interface OwnProfileStatus {
+  profile: OwnProfile | null;
+  moderator: boolean;
+}
+
+export interface Sharing {
+  shared: boolean;
+  description: string | null;
+  showCosts: boolean;
+  removed: boolean;
+}
+
+export interface BuildSummary {
+  id: number;
+  name: string;
+  brand: string;
+  model: string;
+  year: number;
+  username: string;
+  coverPhotoId: number | null;
+}
+
+export interface BuildSearch {
+  builds: BuildSummary[];
+  hasMore: boolean;
+}
+
+export interface Profile {
+  username: string;
+  bio: string | null;
+  own: boolean;
+  builds: BuildSummary[];
+}
+
+/** Los importes son null si el dueño no enseña los costes. */
+export interface BuildModification {
+  name: string;
+  category: Category;
+  status: Status;
+  quantity: number;
+  plannedCost: number | null;
+  actualCost: number | null;
+  plannedTotal: number | null;
+  actualTotal: number | null;
+}
+
+export interface Build extends BuildSummary {
+  description: string | null;
+  own: boolean;
+  engine: string;
+  budget: BudgetTotals | null;
+  modifications: BuildModification[];
+  photos: BuildPhoto[];
+}
+
+export const REPORT_REASONS = {
+  OFFENSIVE: 'Es ofensivo o inapropiado',
+  PERSONAL_DATA: 'Muestra datos personales, como una matrícula',
+  STOLEN_PHOTOS: 'Usa fotos de otra persona',
+  SPAM: 'Es publicidad o spam',
+  OTHER: 'Otro motivo',
+} as const;
+export type ReportReason = keyof typeof REPORT_REASONS;
+
+/** En un perfil denunciado, buildId y buildName son null. */
+export interface ReportedItem {
+  buildId: number | null;
+  buildName: string | null;
+  username: string;
+  text: string | null;
+  removed: boolean;
+  reports: { reason: ReportReason; details: string | null; createdAt: string }[];
+}
+
 export const PLANS = { BASIC: 'Básico', PREMIUM: 'Premium' };
 export type Plan = keyof typeof PLANS;
 
