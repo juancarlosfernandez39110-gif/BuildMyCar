@@ -10,9 +10,13 @@
 
 - Total previsto = suma de (coste previsto × cantidad) de las modificaciones no descartadas.
 - Total gastado = suma de (coste real × cantidad) de las modificaciones compradas o instaladas.
-- Restante = total previsto − total gastado.
+- Margen del presupuesto = total previsto − total gastado. Puede ser negativo.
+- Falta por comprar = suma de (coste previsto × cantidad) de las modificaciones en estado PLANNED.
+- Mostrar siempre los dos datos juntos, con esos nombres; no usar "restante" a secas.
 - % usado = total gastado / total previsto × 100. Nunca dividir entre cero.
 - Totales por proyecto, por categoría y por coche.
+
+Ejemplo: dos piezas previstas a 100 € y una de ellas comprada por 150 €. Total previsto 200 €, total gastado 150 €, margen del presupuesto 50 €, falta por comprar 100 €. Como falta por comprar supera al margen en 50 €, el proyecto acabará 50 € por encima de lo previsto.
 
 ## Técnicas
 
