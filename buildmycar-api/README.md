@@ -53,7 +53,7 @@ Para parar la API, pulsa `Ctrl+C`. Para parar MySQL sin perder los datos, `docke
 | `POST /api/auth/logout` | — | 204; ese token deja de servir, las demás sesiones siguen abiertas |
 | `GET /api/users/me` | — | 200 con el usuario del token |
 
-Salvo registro, login y `/actuator/health`, todo exige la cabecera `Authorization: Bearer <accessToken>`; si falta o no vale, responde 401. Los errores llegan como `application/problem+json`, con el texto en `detail` y, si fallan los datos, un mensaje por campo en `errors`.
+Salvo registro, login, `/actuator/health` y los builds abiertos con un QR (`/api/public/builds`), todo exige la cabecera `Authorization: Bearer <accessToken>`; si falta o no vale, responde 401. Los errores llegan como `application/problem+json`, con el texto en `detail` y, si fallan los datos, un mensaje por campo en `errors`.
 
 ## Garaje
 
@@ -206,6 +206,11 @@ Un apartado trae `id`, `title`, `category`, `level` (`REFORM`, `DEPENDS` o `NOT_
 | `DELETE /api/projects/{id}/sharing` | — | 204; deja de compartirlo |
 | `GET /api/builds` | `search`, opcional | 200 con `builds` (100 como máximo, del último al primero) y `hasMore` |
 | `GET /api/builds/{id}` | — | 200 con el build; su `id` es el del proyecto |
+| `GET /api/cars/{id}/similar-builds` | — | 200 con `builds` de otros usuarios con el mismo modelo (50 como máximo), cada uno con los nombres de sus `modifications` y su `budget`, y `hasMore` |
+| `GET /api/projects/{id}/qr` | — | 200 con `active`, `url`, `local` y `modules` (el dibujo, fila a fila) |
+| `PUT /api/projects/{id}/qr` | — | 200 con el QR creado, o el que ya tuviera; 409 si el proyecto no está compartido |
+| `DELETE /api/projects/{id}/qr` | — | 204; anula el QR para siempre |
+| `GET /api/public/builds/{code}` | — | 200 con el build del QR, **sin necesidad de cuenta**; sus fotos, en `/photos/{photoId}/image` y `/thumbnail` |
 | `GET /api/builds/{id}/photos/{photoId}/image` | — | 200 con la imagen; también `/thumbnail` |
 | `GET /api/profiles/{username}` | — | 200 con el perfil y sus builds |
 | `POST /api/builds/{id}/reports` | `reason`; `details`, opcional | 204 |
@@ -217,6 +222,8 @@ Un apartado trae `id`, `title`, `category`, `level` (`REFORM`, `DEPENDS` o `NOT_
 - `reason`: `OFFENSIVE`, `PERSONAL_DATA`, `STOLEN_PHOTOS`, `SPAM` u `OTHER`.
 - Lo que no se comparte responde 404. Lo que el usuario intenta cambiar después de una retirada responde 403.
 - Qué se enseña y qué no: ver [`social.md`](../documentation/social.md).
+
+Los QR llevan dentro la dirección de la web, `WEB_URL` en `.env` (por defecto, `http://localhost:5173`). `local` indica que esa dirección solo funciona en tu ordenador o en tu red. Al publicar la web, pon la suya: los QR impresos antes no servirán.
 
 Para ser moderador, regístrate en la app o la web, pon tu correo en `MODERATOR_EMAILS` dentro de `.env` y reinicia la API. Las denuncias aparecen entonces en «Mi perfil».
 

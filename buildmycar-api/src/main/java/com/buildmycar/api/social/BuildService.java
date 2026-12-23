@@ -51,7 +51,10 @@ public class BuildService {
 		return new BuildSearchResponse(found.stream().limit(MAX_RESULTS).toList(), found.size() > MAX_RESULTS);
 	}
 
-	/** Las piezas descartadas no se enseñan ni cuentan en los totales: así las cifras cuadran con la lista. */
+	/**
+	 * Las piezas descartadas no se enseñan ni cuentan en los totales: así las cifras cuadran con la lista.
+	 * {@code viewerId} es null si quien mira no tiene sesión porque ha escaneado el QR del build.
+	 */
 	public BuildResponse get(Long viewerId, Long projectId) {
 		VisibleBuild visible = findVisible(viewerId, projectId);
 		Project project = visible.project();

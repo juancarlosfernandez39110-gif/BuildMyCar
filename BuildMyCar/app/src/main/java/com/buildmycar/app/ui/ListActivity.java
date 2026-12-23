@@ -4,6 +4,7 @@ import androidx.annotation.MenuRes;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.recyclerview.widget.ConcatAdapter;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.buildmycar.app.R;
 import com.buildmycar.app.budget.Budget;
@@ -22,6 +23,7 @@ public abstract class ListActivity extends LoadingActivity {
     private final BudgetAdapter budget = new BudgetAdapter(this::openBudget);
     private final RowAdapter rows = new RowAdapter(this::openItem);
     private final TextAdapter footer = new TextAdapter();
+    private final ConcatAdapter content = new ConcatAdapter(cover, header, budget, rows, footer);
 
     protected abstract void openItem(long id);
 
@@ -41,8 +43,13 @@ public abstract class ListActivity extends LoadingActivity {
     }
 
     protected final void createList(@StringRes int addText) {
-        createContent(new ConcatAdapter(cover, header, budget, rows, footer));
+        createContent(content);
         showAddButton(addText, this::addItem);
+    }
+
+    /** Añade otro apartado debajo de la lista. */
+    protected final void addBelow(RecyclerView.Adapter<?> section) {
+        content.addAdapter(section);
     }
 
     protected final void hideBackButton() {

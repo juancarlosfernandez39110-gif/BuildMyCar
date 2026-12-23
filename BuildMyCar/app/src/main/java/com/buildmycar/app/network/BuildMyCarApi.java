@@ -31,9 +31,11 @@ import com.buildmycar.app.social.ModerationDecision;
 import com.buildmycar.app.social.OwnProfile;
 import com.buildmycar.app.social.OwnProfileStatus;
 import com.buildmycar.app.social.Profile;
+import com.buildmycar.app.social.Qr;
 import com.buildmycar.app.social.Report;
 import com.buildmycar.app.social.ReportedItem;
 import com.buildmycar.app.social.Sharing;
+import com.buildmycar.app.social.SimilarBuilds;
 import com.buildmycar.app.subscription.PurchaseToSend;
 import com.buildmycar.app.subscription.Subscription;
 
@@ -245,6 +247,20 @@ public interface BuildMyCarApi {
 
     @GET("api/builds/{id}")
     Call<Build> build(@Path("id") long id);
+
+    /** Builds de otros usuarios con el mismo modelo que un coche propio. */
+    @GET("api/cars/{id}/similar-builds")
+    Call<SimilarBuilds> similarBuilds(@Path("id") long carId);
+
+    @GET("api/projects/{id}/qr")
+    Call<Qr> qr(@Path("id") long projectId);
+
+    /** Si ya existe, devuelve el mismo. */
+    @PUT("api/projects/{id}/qr")
+    Call<Qr> createQr(@Path("id") long projectId);
+
+    @DELETE("api/projects/{id}/qr")
+    Call<Void> deleteQr(@Path("id") long projectId);
 
     @GET("api/profiles/{username}")
     Call<Profile> profile(@Path("username") String username);
