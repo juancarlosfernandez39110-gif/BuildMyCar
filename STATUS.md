@@ -9,6 +9,7 @@ Fase 0 — Preparación (sin código todavía).
 - [x] Definición de contexto y reglas (`AGENTS.md`, `context.md`).
 - [x] Documentación inicial en `documentation/`.
 - [x] Decisión: descartar una modificación es un estado (DISCARDED); lo ya pagado sigue en el total gastado.
+- [x] Regla de presupuesto: "restante" se divide en margen del presupuesto y falta por comprar.
 
 ## En curso
 - Nada.
