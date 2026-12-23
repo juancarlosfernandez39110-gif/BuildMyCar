@@ -99,3 +99,26 @@ export interface Photo {
   width: number;
   height: number;
 }
+
+export interface AiStatus {
+  available: boolean;
+}
+
+export interface Suggestion {
+  part: Part;
+  quantity: number;
+  total: number;
+  reason: string;
+}
+
+export interface Suggestions {
+  advice: string;
+  suggestions: Suggestion[];
+  total: number;
+  /** Lo que el total supera al presupuesto indicado; 0 si no lo supera. */
+  overBudget: number;
+}
+
+export interface ProjectSummary {
+  summary: string;
+}

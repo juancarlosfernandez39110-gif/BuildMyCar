@@ -39,7 +39,7 @@ public class CatalogViewModel extends ApiViewModel {
     void retryAdd(long projectId) {
         // Con una petición en marcha no se lanza otra, para no añadir la pieza dos veces.
         if (!adding.isRunning()) {
-            adding.run(api.addPart(projectId, new PartToAdd(partToAdd)));
+            adding.run(api.addPart(projectId, new PartToAdd(partToAdd, 1)));
         }
     }
 }

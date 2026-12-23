@@ -26,6 +26,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.buildmycar.app.ai.SuggestionsActivity;
+import com.buildmycar.app.ai.SummaryActivity;
 import com.buildmycar.app.auth.AuthActivity;
 import com.buildmycar.app.budget.BudgetActivity;
 import com.buildmycar.app.garage.CarActivity;
@@ -96,6 +98,10 @@ public class ScreensTest {
             + "\"category\":\"BRAKES\",\"price\":130.00,\"priceCheckedOn\":null,\"url\":null,\"own\":false}";
     private static final String OWN_PART = "{\"id\":13,\"brand\":null,\"name\":\"Soporte casero\","
             + "\"category\":\"OTHER\",\"price\":20.50,\"priceCheckedOn\":null,\"url\":null,\"own\":true}";
+
+    private static final String SUGGESTIONS = "{\"advice\":\"Empieza por los frenos.\",\"suggestions\":[{\"part\":"
+            + ESTIMATED_PART + ",\"quantity\":2,\"total\":260.00,\"reason\":\"Frenan más.\"}],"
+            + "\"total\":260.00,\"overBudget\":60.00}";
 
     private static final String AFTER_PHOTO = photo(23, "AFTER", "2026-11-20", "\"Stage 1\"");
     private static final String BEFORE_PHOTO = photo(21, "BEFORE", "2026-03-14", "null");
@@ -492,7 +498,9 @@ public class ScreensTest {
         ShadowDialog.getLatestDialog().findViewById(android.R.id.button1).performClick();
         waitUntil(catalog::isFinishing);
 
-        assertEquals(11, bodyOf(nextRequest("POST")).get("partId").getAsLong());
+        JsonObject body = bodyOf(nextRequest("POST"));
+        assertEquals(11, body.get("partId").getAsLong());
+        assertEquals(1, body.get("quantity").getAsInt());
     }
 
     @Test
@@ -659,6 +667,104 @@ public class ScreensTest {
         waitUntil(form::isFinishing);
 
         assertNotNull(findRequest("DELETE"));
+    }
+
+    @Test
+    public void suggestionsAreAskedForAndOnlyTheChosenOneIsAdded() {
+        respond("GET /api/ai", 200, "{\"available\":true}");
+        respond("POST /api/projects/3/ai/suggestions", 200, SUGGESTIONS);
+        respond("POST /api/projects/3/parts", 201, MODIFICATION);
+        Activity project = open(ProjectActivity.class, new Intent().putExtra(ProjectActivity.EXTRA_ID, 3L));
+        chooseOption(project, 2);
+        Activity screen = open(SuggestionsActivity.class, assertOpened(project, SuggestionsActivity.class));
+        waitUntil(() -> screen.findViewById(R.id.ask).isShown());
+
+        type(screen, R.id.goal, "Que frene mejor");
+        type(screen, R.id.budget, "200,50");
+        screen.findViewById(R.id.ask).performClick();
+        waitUntilListContains(screen, "2 × 130,00\u00a0€ = 260,00\u00a0€ (estimado)");
+        waitUntilListContains(screen, "Empieza por los frenos.");
+        waitUntilListContains(screen, "Supera tu presupuesto en 60,00\u00a0€.");
+        assertFalse(screen.findViewById(R.id.ask).isShown());
+        JsonObject query = bodyOf(nextRequest("POST"));
+        assertEquals("Que frene mejor", query.get("goal").getAsString());
+        assertEquals("200.50", query.get("budget").getAsString());
+
+        requests.clear();
+        row(screen, 1).performClick();
+        assertNull("No se añade nada antes de confirmar", findRequest("POST"));
+        ShadowDialog.getLatestDialog().findViewById(android.R.id.button1).performClick();
+        waitUntilListContains(screen, "Frenos · Añadida al proyecto");
+        JsonObject added = bodyOf(nextRequest("POST"));
+        assertEquals(12, added.get("partId").getAsLong());
+        assertEquals(2, added.get("quantity").getAsInt());
+        row(screen, 1).performClick();
+        assertFalse("No se añade dos veces", isShown(ShadowDialog.getLatestDialog(), android.R.id.button1));
+
+        screen.findViewById(R.id.add).performClick();
+        assertTrue(screen.findViewById(R.id.ask).isShown());
+        assertEquals("Que frene mejor", textOf(screen, R.id.goal));
+    }
+
+    @Test
+    public void suggestionsWithoutGoalOrWithAWrongBudgetAreNotSent() {
+        respond("GET /api/ai", 200, "{\"available\":true}");
+        Activity screen = open(SuggestionsActivity.class, SuggestionsActivity.of(app, 3));
+        waitUntil(() -> screen.findViewById(R.id.ask).isShown());
+
+        type(screen, R.id.budget, "0");
+        screen.findViewById(R.id.ask).performClick();
+
+        assertEquals(app.getString(R.string.goal_missing), errorOf(screen, R.id.goal_layout));
+        assertEquals(app.getString(R.string.invalid_cost), errorOf(screen, R.id.budget_layout));
+        assertNull(findRequest("POST"));
+    }
+
+    @Test
+    public void rotatingKeepsTheSuggestionsWithoutAskingAgain() {
+        respond("GET /api/ai", 200, "{\"available\":true}");
+        respond("POST /api/projects/3/ai/suggestions", 200, SUGGESTIONS);
+        ActivityController<SuggestionsActivity> controller = Robolectric.buildActivity(
+                SuggestionsActivity.class, SuggestionsActivity.of(app, 3)).setup();
+        Activity before = controller.get();
+        waitUntil(() -> before.findViewById(R.id.ask).isShown());
+        type(before, R.id.goal, "Que frene mejor");
+        before.findViewById(R.id.ask).performClick();
+        waitUntilListContains(before, "EBC Pastillas");
+
+        controller.recreate();
+
+        waitUntilListContains(controller.get(), "EBC Pastillas");
+        assertEquals(1, requests.stream().filter(request -> request.getMethod().equals("POST")).count());
+    }
+
+    @Test
+    public void summaryIsOnlyCreatedOnRequest() {
+        respond("GET /api/ai", 200, "{\"available\":true}");
+        respond("POST /api/projects/3/ai/summary", 200, "{\"summary\":\"Vas por buen camino.\"}");
+        Activity project = open(ProjectActivity.class, new Intent().putExtra(ProjectActivity.EXTRA_ID, 3L));
+        chooseMenu(project, R.id.ai_summary);
+        Activity screen = open(SummaryActivity.class, assertOpened(project, SummaryActivity.class));
+        waitUntil(() -> isVisible(screen, R.id.add));
+        assertNull("Abrir la pantalla no gasta nada", findRequest("POST"));
+
+        screen.findViewById(R.id.add).performClick();
+
+        waitUntilListContains(screen, "Vas por buen camino.");
+    }
+
+    @Test
+    public void withoutAiTheScreensSaySo() {
+        respond("GET /api/ai", 200, "{\"available\":false}");
+
+        Activity suggestions = open(SuggestionsActivity.class, SuggestionsActivity.of(app, 3));
+        waitUntilListContains(suggestions, app.getString(R.string.ai_unavailable));
+        assertFalse(suggestions.findViewById(R.id.ask).isShown());
+        assertFalse(isVisible(suggestions, R.id.add));
+
+        Activity summary = open(SummaryActivity.class, SummaryActivity.of(app, 3));
+        waitUntilListContains(summary, app.getString(R.string.ai_unavailable));
+        assertFalse(isVisible(summary, R.id.add));
     }
 
     private static String photo(long id, String stage, String takenOn, String projectName) {

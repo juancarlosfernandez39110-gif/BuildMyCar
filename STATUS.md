@@ -3,26 +3,24 @@
 Actualizar al cerrar cada tarea. Máximo ~30 líneas.
 
 ## Fase actual
-Fase 7 — Aplicación web (terminada, pendiente de la revisión del propietario).
+Fase 8 — IA (terminada, pendiente de la revisión del propietario). La fase 9 se hace en paralelo.
 
 ## Terminado
-- [x] Fases 1 y 2: base del servidor, registro, login y cierre de sesión, y garaje.
-- [x] Fases 3 y 4: proyectos, modificaciones y presupuestos, y app Android en `BuildMyCar/`.
-- [x] Fases 5 y 6: catálogo y piezas personales; fotos, antes y después, cronología y diseño negro y ámbar (#FFB300).
-- [x] Fase 7: web en `buildmycar-web/` (React con TypeScript), con lo mismo que la app Android.
+- [x] Fases 1 a 4: base del servidor, cuentas, garaje, proyectos, modificaciones y presupuestos, y app Android en `BuildMyCar/`.
+- [x] Fases 5 a 7: catálogo y piezas personales; fotos, cronología y diseño negro y ámbar (#FFB300); web en `buildmycar-web/` con lo mismo que la app.
+- [x] Fase 8: ideas de piezas y resumen de proyecto con IA, en servidor, app y web. Apagadas sin clave.
 - [x] Skills para los agentes en `.claude/skills/`: cerrar fase, nueva pantalla y actualizar catálogo.
 
-## En curso
-- Nada.
-
 ## Siguiente
-1. Fase 8 — IA, cuando el propietario apruebe pasar de fase y se defina su alcance.
+1. Fase 9 — Parte social, aprobada y en marcha.
 
 ## Decisiones pendientes del propietario
 - Eslogan y logotipo.
 - Si se publica la web en internet, y dónde.
+- Cuándo activar la IA: necesita una clave de Anthropic y cuesta dinero.
 
 ## Problemas conocidos
+- La IA no se ha probado con respuestas reales, solo simuladas: revisar su calidad y su coste al activarla.
 - 65 de las 85 piezas del catálogo tienen un precio estimado, sin comprobar en una tienda.
 - La app no se ha probado todavía en un emulador ni en un móvil, solo con pruebas automáticas.
 - La app y la web no tienen icono propio hasta definir el logotipo.

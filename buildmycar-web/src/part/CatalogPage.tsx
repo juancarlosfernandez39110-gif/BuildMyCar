@@ -15,7 +15,7 @@ const SEARCH_DELAY_MS = 300;
 export const partName = (part: Part) => (part.brand ? `${part.brand} ${part.name}` : part.name);
 
 /** El precio de una pieza personal lo pone el usuario, así que no es una estimación nuestra. */
-const isEstimated = (part: Part) => !part.own && part.priceCheckedOn === null;
+export const isEstimated = (part: Part) => !part.own && part.priceCheckedOn === null;
 
 const priceOf = (part: Part) => formatCost(part.price) + (isEstimated(part) ? ' (estimado)' : '');
 

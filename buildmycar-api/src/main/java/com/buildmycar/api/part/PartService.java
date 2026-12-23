@@ -1,6 +1,7 @@
 package com.buildmycar.api.part;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
@@ -46,6 +47,12 @@ public class PartService {
 		List<Part> found = parts.findBy(filter, query -> query.sortBy(ORDER).limit(MAX_RESULTS + 1).all());
 		return new PartSearchResponse(found.stream().limit(MAX_RESULTS).map(PartResponse::from).toList(),
 				found.size() > MAX_RESULTS);
+	}
+
+	/** Todo el catálogo y las últimas piezas personales, para que la IA elija entre ellas. */
+	public List<PartResponse> listForSuggestions(Long userId) {
+		return Stream.concat(parts.findByUserIdIsNull().stream(),
+				parts.findTop100ByUserIdOrderByIdDesc(userId).stream()).map(PartResponse::from).toList();
 	}
 
 	public PartResponse get(Long userId, Long partId) {

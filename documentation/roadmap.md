@@ -24,7 +24,7 @@ Subida de fotos por coche y proyecto, antes y después, cronología del progreso
 Cliente web sobre la misma API. React con TypeScript, con lo mismo que ofrece la app Android.
 
 ## Fase 8 — IA
-Ayudas para planificar un build, resumir proyectos y sugerir modificaciones. Alcance a definir al llegar.
+Ideas de piezas para un objetivo y un presupuesto, y resumen del proyecto, en la app y en la web. Solo propone piezas del catálogo o personales, con sus precios. Usa Claude (Anthropic) y es opcional: sin clave queda desactivada. Detalle en `buildmycar-api/README.md`.
 
 ## Fase 9 — Parte social
 Perfil público opcional y compartir builds. Moderación y privacidad a definir al llegar.
