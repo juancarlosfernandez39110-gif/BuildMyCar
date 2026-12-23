@@ -41,6 +41,7 @@ import com.buildmycar.app.garage.GarageActivity;
 import com.buildmycar.app.modification.ModificationFormActivity;
 import com.buildmycar.app.part.CatalogActivity;
 import com.buildmycar.app.part.PartFormActivity;
+import com.buildmycar.app.part.WishlistActivity;
 import com.buildmycar.app.photo.PhotoFormActivity;
 import com.buildmycar.app.photo.PhotosActivity;
 import com.buildmycar.app.project.ProjectActivity;
@@ -69,6 +70,7 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.GraphicsMode;
 import org.robolectric.shadows.ShadowDialog;
+import org.robolectric.shadows.ShadowToast;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -474,7 +476,8 @@ public class ScreensTest {
         row(catalog, 0).performClick();
         Dialog dialog = ShadowDialog.getLatestDialog();
         assertTrue(messageOf(dialog).contains("23/12/2026"));
-        assertFalse("Fuera de un proyecto no se añade nada", isShown(dialog, android.R.id.button1));
+        assertEquals("Fuera de un proyecto solo se guarda en la lista de deseos", app.getString(R.string.save_wish),
+                ((TextView) dialog.findViewById(android.R.id.button1)).getText().toString());
         dialog.findViewById(android.R.id.button3).performClick();
         shadowOf(Looper.getMainLooper()).idle();
         assertEquals("https://example.com/disco", shadowOf(catalog).getNextStartedActivity().getDataString());
@@ -589,6 +592,91 @@ public class ScreensTest {
         JsonObject body = bodyOf(nextRequest("POST"));
         assertEquals("20.50", body.get("price").getAsString());
         assertFalse(body.has("brand"));
+    }
+
+    @Test
+    public void catalogPartIsSavedInTheWishlist() {
+        respond("PUT /api/wishlist/11", 204, "");
+        Activity catalog = open(CatalogActivity.class, null);
+        waitUntilListContains(catalog, "Brembo Disco Xtra");
+
+        row(catalog, 0).performClick();
+        press(android.R.id.button1);
+
+        waitUntil(() -> app.getString(R.string.wish_saved).equals(ShadowToast.getTextOfLatestToast()));
+        assertNotNull(findPath("/api/wishlist/11"));
+    }
+
+    @Test
+    public void ownPartIsSavedInTheWishlistFromItsForm() {
+        respond("PUT /api/wishlist/13", 204, "");
+        Activity form = open(PartFormActivity.class, new Intent().putExtra(PartFormActivity.EXTRA_ID, 13L));
+
+        chooseMenu(form, R.id.save_wish);
+
+        waitUntil(() -> app.getString(R.string.wish_saved).equals(ShadowToast.getTextOfLatestToast()));
+        assertFalse(form.isFinishing());
+    }
+
+    @Test
+    public void wishMovesToTheChosenProjectAndOpensItOnce() {
+        respond("GET /api/wishlist", 200, "[" + CATALOG_PART + "," + OWN_PART + "]");
+        respond("GET /api/projects", 200,
+                "[{\"id\":2,\"name\":\"Otro\",\"carBrand\":\"BMW\",\"carModel\":\"325i\"},"
+                        + "{\"id\":3,\"name\":\"Stage 1\",\"carBrand\":\"SEAT\",\"carModel\":\"Ibiza\"}]");
+        respond("POST /api/wishlist/11/move", 201, MODIFICATION);
+        ActivityController<WishlistActivity> controller = Robolectric.buildActivity(WishlistActivity.class).setup();
+        Activity wishlist = controller.get();
+        waitUntilListContains(wishlist, "Soporte casero");
+
+        // La primera fila es la explicación de la lista.
+        row(wishlist, 1).performClick();
+        Dialog details = ShadowDialog.getLatestDialog();
+        press(android.R.id.button1);
+        waitUntil(() -> ShadowDialog.getLatestDialog() != details);
+        ListView projects = ((AlertDialog) ShadowDialog.getLatestDialog()).getListView();
+        assertEquals("SEAT Ibiza · Stage 1", projects.getAdapter().getItem(1));
+        assertNull("No se mueve nada antes de elegir", findRequest("POST"));
+        projects.performItemClick(null, 1, 1);
+
+        waitUntil(() -> shadowOf(wishlist).peekNextStartedActivity() != null);
+        assertEquals(3, bodyOf(nextRequest("POST")).get("projectId").getAsLong());
+        assertEquals(3, assertOpened(wishlist, ProjectActivity.class).getLongExtra(ProjectActivity.EXTRA_ID, 0));
+        controller.recreate();
+        shadowOf(Looper.getMainLooper()).idle();
+        assertNull("Al girar no se abre otra vez", shadowOf(controller.get()).getNextStartedActivity());
+    }
+
+    @Test
+    public void withoutProjectsAWishCannotMove() {
+        respond("GET /api/wishlist", 200, "[" + CATALOG_PART + "]");
+        respond("GET /api/projects", 200, "[]");
+        Activity wishlist = open(WishlistActivity.class, null);
+        waitUntilListContains(wishlist, "Brembo Disco Xtra");
+
+        row(wishlist, 1).performClick();
+        Dialog details = ShadowDialog.getLatestDialog();
+        press(android.R.id.button1);
+        waitUntil(() -> ShadowDialog.getLatestDialog() != details);
+
+        assertEquals(app.getString(R.string.no_projects_message), messageOf(ShadowDialog.getLatestDialog()));
+    }
+
+    @Test
+    public void removedWishLeavesTheList() {
+        respond("GET /api/wishlist", 200, "[" + CATALOG_PART + "]");
+        respond("DELETE /api/wishlist/11", 204, "");
+        Activity garage = open(GarageActivity.class, null);
+        chooseMenu(garage, R.id.wishlist);
+        Activity wishlist = open(WishlistActivity.class, assertOpened(garage, WishlistActivity.class));
+        waitUntilListContains(wishlist, "Brembo Disco Xtra");
+
+        respond("GET /api/wishlist", 200, "[]");
+        row(wishlist, 1).performClick();
+        press(android.R.id.button2);
+
+        waitUntilListContains(wishlist, app.getString(R.string.wishlist_empty));
+        assertNotNull(findRequest("DELETE"));
     }
 
     @Test
@@ -1224,6 +1312,12 @@ public class ScreensTest {
         screen.findViewById(R.id.add).performClick();
         ListView options = ((AlertDialog) ShadowDialog.getLatestDialog()).getListView();
         options.performItemClick(null, option, option);
+    }
+
+    /** Pulsa un botón de la última ventana abierta. */
+    private static void press(int button) {
+        ShadowDialog.getLatestDialog().findViewById(button).performClick();
+        shadowOf(Looper.getMainLooper()).idle();
     }
 
     private static String messageOf(Dialog dialog) {

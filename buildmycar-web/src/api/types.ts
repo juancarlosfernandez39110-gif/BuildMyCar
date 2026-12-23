@@ -53,6 +53,14 @@ export interface Project {
   coverPhotoId: number | null;
 }
 
+/** Para elegir entre todos los proyectos del usuario. */
+export interface ProjectOption {
+  id: number;
+  name: string;
+  carBrand: string;
+  carModel: string;
+}
+
 export interface Modification {
   id: number;
   projectId: number;
