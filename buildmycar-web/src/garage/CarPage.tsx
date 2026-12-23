@@ -3,6 +3,7 @@ import { api } from '../api/client';
 import type { Budget, Car, Project } from '../api/types';
 import { BudgetSummary } from '../budget/BudgetCard';
 import { CoverWith3D } from '../car3d/CoverWith3D';
+import { MaintenanceSummary } from '../maintenance/MaintenanceSummary';
 import { Cover } from '../photo/Cover';
 import { PhotoImage } from '../photo/PhotoImage';
 import { DeleteButton } from '../ui/DeleteButton';
@@ -48,7 +49,7 @@ export function CarPage() {
           </Link>
           <DeleteButton
             title="¿Borrar este coche?"
-            message="También se borrarán sus proyectos, modificaciones y fotos. No se pueden recuperar."
+            message="También se borrarán sus proyectos, modificaciones, mantenimiento y fotos. No se pueden recuperar."
             onDelete={async () => {
               await api.delete(`/cars/${id}`);
               navigate('/', { replace: true });
@@ -88,6 +89,7 @@ export function CarPage() {
             </div>
           )}
           <BudgetSummary budget={budget} to={`/coches/${id}/presupuesto`} />
+          <MaintenanceSummary carId={id} />
         </aside>
       </div>
     </Page>

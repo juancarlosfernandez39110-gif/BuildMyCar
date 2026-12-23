@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.buildmycar.app.BuildMyCarApp;
 import com.buildmycar.app.auth.AuthActivity;
+import com.buildmycar.app.maintenance.MaintenanceNotices;
 import com.buildmycar.app.network.ApiError;
 
 /** Pantalla que exige haber iniciado sesión. */
@@ -39,6 +40,7 @@ public abstract class SessionActivity extends AppCompatActivity {
         BuildMyCarApp app = (BuildMyCarApp) getApplication();
         app.session().close();
         app.photos().clear(app);
+        new MaintenanceNotices(app).stop();
         openLogin(expired);
     }
 

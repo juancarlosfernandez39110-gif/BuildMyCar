@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Avisos de mantenimiento: enseñarlos, y seguir revisándolos después de reiniciar el móvil. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:name=".BuildMyCarApp"
@@ -26,6 +29,14 @@
         <activity android:name=".project.ProjectActivity" />
         <activity android:name=".project.ProjectFormActivity" />
         <activity android:name=".budget.BudgetActivity" />
+        <activity android:name=".maintenance.MaintenanceActivity" />
+        <activity android:name=".maintenance.ReminderFormActivity" />
+        <activity android:name=".maintenance.RecordFormActivity" />
+        <activity android:name=".maintenance.MileageFormActivity" />
+        <service
+            android:name=".maintenance.MaintenanceCheckService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
         <activity android:name=".modification.ModificationFormActivity" />
         <activity android:name=".photo.PhotosActivity" />
         <activity android:name=".photo.PhotoFormActivity" />

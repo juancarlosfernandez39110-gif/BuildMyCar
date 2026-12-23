@@ -5,14 +5,21 @@ import android.content.Intent;
 import com.buildmycar.app.R;
 import com.buildmycar.app.budget.BudgetActivity;
 import com.buildmycar.app.car3d.Car3dActivity;
+import com.buildmycar.app.maintenance.Maintenance;
+import com.buildmycar.app.maintenance.MaintenanceActivity;
+import com.buildmycar.app.maintenance.MaintenanceTexts;
+import com.buildmycar.app.maintenance.Reminder;
 import com.buildmycar.app.photo.PhotosActivity;
 import com.buildmycar.app.project.ProjectActivity;
 import com.buildmycar.app.project.ProjectFormActivity;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.ListActivity;
+import com.buildmycar.app.ui.Numbers;
 import com.buildmycar.app.ui.Row;
 import com.buildmycar.app.ui.Screens;
 
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -35,6 +42,7 @@ public class CarActivity extends ListActivity {
                 project -> new Row(project.id(), project.name(), null, null,
                         new Row.Cover(project.coverPhotoId(), false)));
         observeBudget(model.budget);
+        observe(model.maintenance, this::load, this::showMaintenance);
         observe(model.deleting, this::delete, nothing -> finish());
     }
 
@@ -45,6 +53,23 @@ public class CarActivity extends ListActivity {
         setHeader(Stream.of(getString(R.string.car_subtitle, car.year(), car.engine()), car.licensePlate(), car.notes())
                 .filter(Objects::nonNull)
                 .collect(Collectors.joining("\n")));
+    }
+
+    /** Lo próximo que toca y lo gastado; abre el mantenimiento. */
+    private void showMaintenance(Maintenance maintenance) {
+        Reminder next = maintenance.reminders().isEmpty() ? null : maintenance.reminders().get(0);
+        String subtitle = next == null ? getString(R.string.maintenance_nothing)
+                : getString(R.string.maintenance_next, MaintenanceTexts.title(this, next),
+                        MaintenanceTexts.due(this, next, LocalDate.now()));
+        String spent = maintenance.spending().maintenance().signum() == 0 ? null
+                : getString(R.string.maintenance_spent, Numbers.formatCost(maintenance.spending().maintenance()));
+        showBelow(List.of(new Row(id, getString(R.string.maintenance), subtitle, spent,
+                R.drawable.ic_category_other)));
+    }
+
+    @Override
+    protected void openShortcut(long carId) {
+        startActivity(MaintenanceActivity.of(this, carId));
     }
 
     @Override

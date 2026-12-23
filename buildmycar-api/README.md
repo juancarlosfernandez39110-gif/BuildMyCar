@@ -64,7 +64,7 @@ Salvo registro, login y `/actuator/health`, todo exige la cabecera `Authorizatio
 | `GET /api/cars/{id}` | — | 200 con la ficha del coche |
 | `PUT /api/cars/{id}` | datos del coche, completos | 200 con el coche actualizado; un campo opcional que no se envía queda vacío |
 | `PUT /api/cars/{id}/look` | `color` y, opcional, `body` | 200 con el coche; guarda el aspecto del coche en 3D: ver [`car-3d.md`](../documentation/car-3d.md) |
-| `DELETE /api/cars/{id}` | — | 204; el borrado es definitivo e incluye sus proyectos, modificaciones y fotos |
+| `DELETE /api/cars/{id}` | — | 204; el borrado es definitivo e incluye sus proyectos, modificaciones, mantenimiento y fotos |
 | `GET /api/car-models` | — | 200 con las marcas (`brand`) y sus `models`, cada uno con `name` y `body`, para sugerirlos al añadir un coche: ver [`car-models.md`](../documentation/car-models.md) |
 
 Datos del coche: `brand`, `model`, `year` y `engine` son obligatorios; `licensePlate` y `notes`, opcionales. Las respuestas añaden `id`, `createdAt` y `coverPhotoId` (su foto más reciente, o `null`). Si el coche no existe o es de otro usuario, responde 404.
@@ -114,6 +114,26 @@ La respuesta trae `total` y `categories`: una entrada, con `category` y su propi
 - `usedPercent`: % usado, con un decimal; `null` si no hay nada previsto.
 
 Se calculan en cada petición con las reglas de [`budget-rules.md`](../documentation/budget-rules.md). Si el proyecto o el coche no existe o es de otro usuario, responde 404.
+
+## Mantenimiento
+
+| Petición | Datos | Respuesta |
+|---|---|---|
+| `GET /api/cars/{carId}/maintenance` | — | 200 con `mileage`, `reminders`, `records` y `spending` |
+| `GET /api/cars/{carId}/mileage` | — | 200 con `km` y `updatedOn`, `null` si no se han indicado |
+| `PUT /api/cars/{carId}/mileage` | `km` | 200 con los kilómetros actualizados |
+| `GET /api/maintenance/reminders` | — | 200 con los avisos de todos los coches; cada uno con `brand`, `model` y `reminder` |
+| `POST /api/cars/{carId}/maintenance/reminders` | datos del aviso | 201 con el aviso creado |
+| `GET`, `PUT` y `DELETE /api/maintenance/reminders/{id}` | datos del aviso, completos, en `PUT` | 200 con el aviso, o 204 al borrarlo |
+| `POST /api/maintenance/reminders/{id}/done` | `doneOn` y `cost`; `km`, opcional | 201 con lo apuntado en el historial; prepara el siguiente aviso o, si no se repite, lo borra |
+| `POST /api/cars/{carId}/maintenance/records` | datos del gasto | 201 con el gasto apuntado |
+| `GET`, `PUT` y `DELETE /api/maintenance/records/{id}` | datos del gasto, completos, en `PUT` | 200 con el gasto, o 204 al borrarlo |
+
+- `type`: `OIL`, `SERVICE`, `ITV`, `INSURANCE`, `ROAD_TAX`, `TYRES`, `BRAKES`, `TIMING_BELT`, `BATTERY`, `REPAIR` u `OTHER`. Solo `OTHER` lleva `name`, y entonces es obligatorio.
+- Datos de un aviso: `type` y al menos uno de `dueOn` y `dueKm`; `everyMonths` y `everyKm`, si se repite. Las respuestas añaden `status` (`OVERDUE`, `SOON` u `OK`), `noticeFrom` (desde qué día se avisa) y `kmLeft`.
+- Datos de un gasto: `type`, `doneOn` y `cost`; `km`, opcional.
+- `spending` trae `maintenance`, `modifications` y `total`. El presupuesto del coche y de los proyectos no cambia.
+- Lo que no existe o es de otro usuario responde 404. Reglas en [`maintenance.md`](../documentation/maintenance.md).
 
 ## Catálogo de piezas
 

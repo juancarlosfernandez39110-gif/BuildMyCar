@@ -1,4 +1,4 @@
-package com.buildmycar.api.photo;
+package com.buildmycar.api.date;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -14,8 +14,8 @@ import jakarta.validation.Payload;
 /** No admite fechas futuras, con un día de margen porque en el país del usuario puede ser ya mañana. */
 @Target(ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)
-@Constraint(validatedBy = PhotoDate.Validator.class)
-@interface PhotoDate {
+@Constraint(validatedBy = PastDay.Validator.class)
+public @interface PastDay {
 
 	String message();
 
@@ -23,7 +23,7 @@ import jakarta.validation.Payload;
 
 	Class<? extends Payload>[] payload() default {};
 
-	class Validator implements ConstraintValidator<PhotoDate, LocalDate> {
+	class Validator implements ConstraintValidator<PastDay, LocalDate> {
 
 		private static final LocalDate FIRST_DATE = LocalDate.of(1886, 1, 1);
 

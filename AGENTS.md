@@ -24,6 +24,7 @@ Lee `context.md` solo si necesitas contexto general. Lee la documentación espec
 | Catálogo de piezas | `documentation/catalog.md` |
 | Marcas y modelos sugeridos | `documentation/car-models.md` |
 | Coche en 3D | `documentation/car-3d.md` |
+| Mantenimiento, avisos y su gasto | `documentation/maintenance.md` |
 | Perfiles, builds compartidos y denuncias | `documentation/social.md` |
 
 Inspecciona solo los archivos que vayas a modificar y sus dependencias directas. No supongas que algo está implementado por aparecer en la documentación: el código y las pruebas determinan el estado real.

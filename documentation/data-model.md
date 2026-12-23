@@ -13,11 +13,12 @@ El modelo evolucionará por fases: crear cada tabla solo cuando su fase la neces
 - Fase 6: photos, photo_files (las imágenes, aparte para que listar fotos no las lea)
 - Fase 8: ai_usage (número de peticiones a la IA por usuario y día; no guarda su contenido), ai_subscriptions (plan de cada usuario, hasta cuándo está pagado y peticiones gastadas; sin datos de pago)
 - Fase 9: profiles, shared_builds, reports (reglas en `social.md`)
+- Mantenimiento: car_mileages (últimos kilómetros de cada coche), maintenance_reminders, maintenance_records (reglas en `maintenance.md`)
 
 ## Reglas
 
 - Cada coche pertenece a un usuario; proyectos, modificaciones y fotos se acceden siempre a través de su coche y su usuario.
-- Al borrar un coche se borran sus proyectos, y al borrar un proyecto, sus modificaciones. La app avisa antes.
+- Al borrar un coche se borran su mantenimiento y sus proyectos, y al borrar un proyecto, sus modificaciones. La app avisa antes.
 - Cada foto pertenece a un coche y, si se hizo para un proyecto, también a él. Al borrar el coche se borra; al borrar solo el proyecto, se queda en el coche.
 - Momentos de una foto: BEFORE, DURING, AFTER. La portada de un coche o proyecto es su foto más reciente; no se guarda.
 - Categorías de una modificación (lista fija): ENGINE, EXHAUST, TRANSMISSION, SUSPENSION, BRAKES, WHEELS, EXTERIOR, INTERIOR, ELECTRONICS, OTHER.
