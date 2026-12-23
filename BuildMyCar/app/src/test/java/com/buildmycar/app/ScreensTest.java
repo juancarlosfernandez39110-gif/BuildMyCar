@@ -19,6 +19,7 @@ import android.view.View;
 import android.widget.AutoCompleteTextView;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.ListAdapter;
 import android.widget.ListView;
 import android.widget.RadioGroup;
 import android.widget.TextView;
@@ -74,6 +75,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -294,6 +296,26 @@ public class ScreensTest {
         assertEquals("La marca es obligatoria", errorOf(form, R.id.brand_layout));
         assertFalse(isVisible(form, R.id.error));
         assertFalse(form.isFinishing());
+    }
+
+    @Test
+    public void addingACarSuggestsBrandsAndTheirModels() {
+        respond("GET /api/car-models", 200, "[{\"brand\":\"Audi\",\"models\":[{\"name\":\"A3\",\"body\":\"HATCHBACK\"},"
+                + "{\"name\":\"A4\",\"body\":\"SEDAN\"}]},{\"brand\":\"Citroën\",\"models\":[{\"name\":\"C4\",\"body\":\"HATCHBACK\"}]}]");
+        respond("POST /api/cars", 201, CAR);
+        Activity form = open(CarFormActivity.class, null);
+
+        waitUntil(() -> optionsOf(form, R.id.brand).equals(List.of("Audi", "Citroën")));
+        assertEquals(List.of(), optionsOf(form, R.id.model));
+        type(form, R.id.brand, "citroen");
+        assertEquals(List.of("C4"), optionsOf(form, R.id.model));
+        type(form, R.id.brand, "Audi");
+        assertEquals(List.of("A3", "A4"), optionsOf(form, R.id.model));
+
+        type(form, R.id.model, "Prototipo");
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+        assertEquals("Prototipo", bodyOf(nextRequest("POST")).get("model").getAsString());
     }
 
     @Test
@@ -1196,6 +1218,15 @@ public class ScreensTest {
 
     private static void type(Activity screen, int id, String text) {
         ((EditText) screen.findViewById(id)).setText(text);
+    }
+
+    private static List<String> optionsOf(Activity screen, int id) {
+        ListAdapter adapter = ((AutoCompleteTextView) screen.findViewById(id)).getAdapter();
+        List<String> options = new ArrayList<>();
+        for (int i = 0; adapter != null && i < adapter.getCount(); i++) {
+            options.add((String) adapter.getItem(i));
+        }
+        return options;
     }
 
     private static void choose(Activity screen, int id, int position) {

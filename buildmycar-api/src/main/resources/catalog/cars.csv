@@ -1,0 +1,1215 @@
+brand;model;body
+Abarth;124 Spider;CONVERTIBLE
+Abarth;500;HATCHBACK
+Abarth;595;HATCHBACK
+Abarth;695;HATCHBACK
+Abarth;500e;HATCHBACK
+Abarth;600e;SUV
+Abarth;Grande Punto;HATCHBACK
+Abarth;Punto Evo;HATCHBACK
+Alfa Romeo;33;SEDAN
+Alfa Romeo;75;SEDAN
+Alfa Romeo;145;HATCHBACK
+Alfa Romeo;146;HATCHBACK
+Alfa Romeo;147;HATCHBACK
+Alfa Romeo;155;SEDAN
+Alfa Romeo;156;SEDAN
+Alfa Romeo;159;SEDAN
+Alfa Romeo;164;SEDAN
+Alfa Romeo;166;SEDAN
+Alfa Romeo;4C;COUPE
+Alfa Romeo;8C Competizione;COUPE
+Alfa Romeo;Brera;COUPE
+Alfa Romeo;Giulia;SEDAN
+Alfa Romeo;Giulietta;HATCHBACK
+Alfa Romeo;GT;COUPE
+Alfa Romeo;GTV;COUPE
+Alfa Romeo;Junior;SUV
+Alfa Romeo;MiTo;HATCHBACK
+Alfa Romeo;Spider;CONVERTIBLE
+Alfa Romeo;Stelvio;SUV
+Alfa Romeo;Tonale;SUV
+Alpine;A110;COUPE
+Alpine;A290;HATCHBACK
+Alpine;A310;COUPE
+Alpine;A390;SUV
+Alpine;A610;COUPE
+Aston Martin;DB7;COUPE
+Aston Martin;DB9;COUPE
+Aston Martin;DB11;COUPE
+Aston Martin;DB12;COUPE
+Aston Martin;DBS;COUPE
+Aston Martin;DBX;SUV
+Aston Martin;Rapide;SEDAN
+Aston Martin;Vanquish;COUPE
+Aston Martin;Vantage;COUPE
+Aston Martin;Virage;COUPE
+Audi;80;SEDAN
+Audi;90;SEDAN
+Audi;100;SEDAN
+Audi;A1;HATCHBACK
+Audi;A2;HATCHBACK
+Audi;A3;HATCHBACK
+Audi;A4;SEDAN
+Audi;A4 Allroad;ESTATE
+Audi;A5;COUPE
+Audi;A6;SEDAN
+Audi;A6 Allroad;ESTATE
+Audi;A6 e-tron;SEDAN
+Audi;A7;SEDAN
+Audi;A8;SEDAN
+Audi;Cabriolet;CONVERTIBLE
+Audi;Coupé;COUPE
+Audi;e-tron;SUV
+Audi;e-tron GT;SEDAN
+Audi;Q2;SUV
+Audi;Q3;SUV
+Audi;Q4 e-tron;SUV
+Audi;Q5;SUV
+Audi;Q6 e-tron;SUV
+Audi;Q7;SUV
+Audi;Q8;SUV
+Audi;Quattro;COUPE
+Audi;R8;COUPE
+Audi;RS2;ESTATE
+Audi;RS3;HATCHBACK
+Audi;RS4;ESTATE
+Audi;RS5;COUPE
+Audi;RS6;ESTATE
+Audi;RS7;SEDAN
+Audi;RS Q3;SUV
+Audi;RS Q8;SUV
+Audi;S1;HATCHBACK
+Audi;S2;COUPE
+Audi;S3;HATCHBACK
+Audi;S4;SEDAN
+Audi;S5;COUPE
+Audi;S6;SEDAN
+Audi;S7;SEDAN
+Audi;S8;SEDAN
+Audi;SQ5;SUV
+Audi;SQ7;SUV
+Audi;SQ8;SUV
+Audi;TT;COUPE
+Audi;TT RS;COUPE
+Audi;TTS;COUPE
+Bentley;Arnage;SEDAN
+Bentley;Azure;CONVERTIBLE
+Bentley;Bentayga;SUV
+Bentley;Continental GT;COUPE
+Bentley;Flying Spur;SEDAN
+Bentley;Mulsanne;SEDAN
+BMW;1602;SEDAN
+BMW;2002;SEDAN
+BMW;Serie 1;HATCHBACK
+BMW;Serie 2;COUPE
+BMW;Serie 2 Active Tourer;MPV
+BMW;Serie 3;SEDAN
+BMW;Serie 4;COUPE
+BMW;Serie 5;SEDAN
+BMW;Serie 6;COUPE
+BMW;Serie 7;SEDAN
+BMW;Serie 8;COUPE
+BMW;1M;COUPE
+BMW;M2;COUPE
+BMW;M3;SEDAN
+BMW;M4;COUPE
+BMW;M5;SEDAN
+BMW;M6;COUPE
+BMW;M8;COUPE
+BMW;i3;HATCHBACK
+BMW;i4;SEDAN
+BMW;i5;SEDAN
+BMW;i7;SEDAN
+BMW;i8;COUPE
+BMW;iX;SUV
+BMW;iX1;SUV
+BMW;iX2;SUV
+BMW;iX3;SUV
+BMW;X1;SUV
+BMW;X2;SUV
+BMW;X3;SUV
+BMW;X3 M;SUV
+BMW;X4;SUV
+BMW;X4 M;SUV
+BMW;X5;SUV
+BMW;X5 M;SUV
+BMW;X6;SUV
+BMW;X6 M;SUV
+BMW;X7;SUV
+BMW;XM;SUV
+BMW;Z1;CONVERTIBLE
+BMW;Z3;CONVERTIBLE
+BMW;Z4;CONVERTIBLE
+BMW;Z8;CONVERTIBLE
+BYD;Atto 2;SUV
+BYD;Atto 3;SUV
+BYD;Dolphin;HATCHBACK
+BYD;Dolphin Surf;HATCHBACK
+BYD;Han;SEDAN
+BYD;Seal;SEDAN
+BYD;Seal U;SUV
+BYD;Sealion 7;SUV
+BYD;Tang;SUV
+Chevrolet;Aveo;HATCHBACK
+Chevrolet;Camaro;COUPE
+Chevrolet;Captiva;SUV
+Chevrolet;Corvette;COUPE
+Chevrolet;Cruze;SEDAN
+Chevrolet;Epica;SEDAN
+Chevrolet;Kalos;HATCHBACK
+Chevrolet;Lacetti;HATCHBACK
+Chevrolet;Matiz;HATCHBACK
+Chevrolet;Nubira;SEDAN
+Chevrolet;Orlando;MPV
+Chevrolet;Spark;HATCHBACK
+Chevrolet;Tacuma;MPV
+Chevrolet;Trax;SUV
+Chrysler;300C;SEDAN
+Chrysler;300M;SEDAN
+Chrysler;Crossfire;COUPE
+Chrysler;Grand Voyager;MPV
+Chrysler;Neon;SEDAN
+Chrysler;PT Cruiser;MPV
+Chrysler;Sebring;SEDAN
+Chrysler;Stratus;SEDAN
+Chrysler;Voyager;MPV
+Citroën;2CV;HATCHBACK
+Citroën;AX;HATCHBACK
+Citroën;Berlingo;VAN
+Citroën;BX;SEDAN
+Citroën;C1;HATCHBACK
+Citroën;C15;VAN
+Citroën;C2;HATCHBACK
+Citroën;C3;HATCHBACK
+Citroën;C3 Aircross;SUV
+Citroën;C3 Picasso;MPV
+Citroën;C3 Pluriel;CONVERTIBLE
+Citroën;C4;HATCHBACK
+Citroën;C4 Aircross;SUV
+Citroën;C4 Cactus;SUV
+Citroën;C4 Picasso;MPV
+Citroën;C4 SpaceTourer;MPV
+Citroën;C4 X;SEDAN
+Citroën;C5;SEDAN
+Citroën;C5 Aircross;SUV
+Citroën;C5 X;SEDAN
+Citroën;C6;SEDAN
+Citroën;C8;MPV
+Citroën;C-Crosser;SUV
+Citroën;C-Elysée;SEDAN
+Citroën;CX;SEDAN
+Citroën;DS;SEDAN
+Citroën;DS3;HATCHBACK
+Citroën;DS4;HATCHBACK
+Citroën;DS5;HATCHBACK
+Citroën;GS;SEDAN
+Citroën;Jumper;VAN
+Citroën;Jumpy;VAN
+Citroën;Mehari;CONVERTIBLE
+Citroën;Nemo;VAN
+Citroën;Saxo;HATCHBACK
+Citroën;SM;COUPE
+Citroën;Visa;HATCHBACK
+Citroën;Xantia;SEDAN
+Citroën;XM;SEDAN
+Citroën;Xsara;HATCHBACK
+Citroën;Xsara Picasso;MPV
+Citroën;ZX;HATCHBACK
+Cupra;Ateca;SUV
+Cupra;Born;HATCHBACK
+Cupra;Formentor;SUV
+Cupra;León;HATCHBACK
+Cupra;Tavascan;SUV
+Cupra;Terramar;SUV
+Dacia;Bigster;SUV
+Dacia;Dokker;VAN
+Dacia;Duster;SUV
+Dacia;Jogger;MPV
+Dacia;Lodgy;MPV
+Dacia;Logan;SEDAN
+Dacia;Sandero;HATCHBACK
+Dacia;Spring;HATCHBACK
+Daewoo;Aranos;SEDAN
+Daewoo;Espero;SEDAN
+Daewoo;Evanda;SEDAN
+Daewoo;Kalos;HATCHBACK
+Daewoo;Lacetti;HATCHBACK
+Daewoo;Lanos;HATCHBACK
+Daewoo;Leganza;SEDAN
+Daewoo;Matiz;HATCHBACK
+Daewoo;Nexia;HATCHBACK
+Daewoo;Nubira;SEDAN
+Daewoo;Tacuma;MPV
+Daihatsu;Applause;SEDAN
+Daihatsu;Charade;HATCHBACK
+Daihatsu;Copen;CONVERTIBLE
+Daihatsu;Cuore;HATCHBACK
+Daihatsu;Feroza;SUV
+Daihatsu;Materia;MPV
+Daihatsu;Move;MPV
+Daihatsu;Rocky;SUV
+Daihatsu;Sirion;HATCHBACK
+Daihatsu;Terios;SUV
+Daihatsu;Trevis;HATCHBACK
+Daihatsu;YRV;MPV
+Dodge;Avenger;SEDAN
+Dodge;Caliber;HATCHBACK
+Dodge;Challenger;COUPE
+Dodge;Charger;SEDAN
+Dodge;Durango;SUV
+Dodge;Journey;SUV
+Dodge;Nitro;SUV
+Dodge;RAM 1500;PICKUP
+Dodge;Viper;COUPE
+DS;DS 3;HATCHBACK
+DS;DS 3 Crossback;SUV
+DS;DS 4;HATCHBACK
+DS;DS 5;HATCHBACK
+DS;DS 7;SUV
+DS;DS 9;SEDAN
+DS;N°8;SUV
+Ferrari;208;COUPE
+Ferrari;250 GTO;COUPE
+Ferrari;288 GTO;COUPE
+Ferrari;296 GTB;COUPE
+Ferrari;308;COUPE
+Ferrari;328;COUPE
+Ferrari;348;COUPE
+Ferrari;360 Modena;COUPE
+Ferrari;430 Scuderia;COUPE
+Ferrari;456;COUPE
+Ferrari;458 Italia;COUPE
+Ferrari;488 GTB;COUPE
+Ferrari;512 TR;COUPE
+Ferrari;550 Maranello;COUPE
+Ferrari;575M Maranello;COUPE
+Ferrari;599 GTB Fiorano;COUPE
+Ferrari;612 Scaglietti;COUPE
+Ferrari;812 Superfast;COUPE
+Ferrari;12Cilindri;COUPE
+Ferrari;California;CONVERTIBLE
+Ferrari;Dino 246;COUPE
+Ferrari;Enzo;COUPE
+Ferrari;F12berlinetta;COUPE
+Ferrari;F355;COUPE
+Ferrari;F40;COUPE
+Ferrari;F430;COUPE
+Ferrari;F50;CONVERTIBLE
+Ferrari;F8 Tributo;COUPE
+Ferrari;FF;COUPE
+Ferrari;GTC4Lusso;COUPE
+Ferrari;LaFerrari;COUPE
+Ferrari;Mondial;COUPE
+Ferrari;Portofino;CONVERTIBLE
+Ferrari;Purosangue;SUV
+Ferrari;Roma;COUPE
+Ferrari;SF90 Stradale;COUPE
+Ferrari;Testarossa;COUPE
+Fiat;124;SEDAN
+Fiat;124 Spider;CONVERTIBLE
+Fiat;126;HATCHBACK
+Fiat;127;HATCHBACK
+Fiat;131;SEDAN
+Fiat;500;HATCHBACK
+Fiat;500L;MPV
+Fiat;500X;SUV
+Fiat;600;HATCHBACK
+Fiat;Barchetta;CONVERTIBLE
+Fiat;Brava;HATCHBACK
+Fiat;Bravo;HATCHBACK
+Fiat;Cinquecento;HATCHBACK
+Fiat;Coupé;COUPE
+Fiat;Croma;SEDAN
+Fiat;Doblò;VAN
+Fiat;Ducato;VAN
+Fiat;Fiorino;VAN
+Fiat;Freemont;SUV
+Fiat;Grande Panda;HATCHBACK
+Fiat;Grande Punto;HATCHBACK
+Fiat;Idea;MPV
+Fiat;Linea;SEDAN
+Fiat;Marea;SEDAN
+Fiat;Multipla;MPV
+Fiat;Palio;HATCHBACK
+Fiat;Panda;HATCHBACK
+Fiat;Punto;HATCHBACK
+Fiat;Punto Evo;HATCHBACK
+Fiat;Qubo;MPV
+Fiat;Regata;SEDAN
+Fiat;Scudo;VAN
+Fiat;Sedici;SUV
+Fiat;Seicento;HATCHBACK
+Fiat;Stilo;HATCHBACK
+Fiat;Tempra;SEDAN
+Fiat;Tipo;HATCHBACK
+Fiat;Ulysse;MPV
+Fiat;Uno;HATCHBACK
+Fiat;X1/9;CONVERTIBLE
+Ford;B-Max;MPV
+Ford;Bronco;SUV
+Ford;Capri;COUPE
+Ford;C-Max;MPV
+Ford;Cortina;SEDAN
+Ford;Cougar;COUPE
+Ford;EcoSport;SUV
+Ford;Edge;SUV
+Ford;Escort;HATCHBACK
+Ford;Explorer;SUV
+Ford;F-150;PICKUP
+Ford;Fiesta;HATCHBACK
+Ford;Focus;HATCHBACK
+Ford;Focus C-Max;MPV
+Ford;Fusion;MPV
+Ford;Galaxy;MPV
+Ford;Granada;SEDAN
+Ford;GT;COUPE
+Ford;Ka;HATCHBACK
+Ford;Ka+;HATCHBACK
+Ford;Kuga;SUV
+Ford;Maverick;PICKUP
+Ford;Mondeo;SEDAN
+Ford;Mustang;COUPE
+Ford;Mustang Mach-E;SUV
+Ford;Orion;SEDAN
+Ford;Probe;COUPE
+Ford;Puma;SUV
+Ford;Ranger;PICKUP
+Ford;S-Max;MPV
+Ford;Scorpio;SEDAN
+Ford;Sierra;SEDAN
+Ford;StreetKa;CONVERTIBLE
+Ford;Tourneo Connect;MPV
+Ford;Transit;VAN
+Ford;Transit Connect;VAN
+Ford;Transit Courier;VAN
+Ford;Transit Custom;VAN
+Honda;Accord;SEDAN
+Honda;City;SEDAN
+Honda;Civic;HATCHBACK
+Honda;Civic Type R;HATCHBACK
+Honda;Concerto;HATCHBACK
+Honda;CR-V;SUV
+Honda;CR-X;COUPE
+Honda;CR-Z;COUPE
+Honda;e;HATCHBACK
+Honda;e:Ny1;SUV
+Honda;FR-V;MPV
+Honda;HR-V;SUV
+Honda;Insight;SEDAN
+Honda;Integra;COUPE
+Honda;Jazz;HATCHBACK
+Honda;Legend;SEDAN
+Honda;Logo;HATCHBACK
+Honda;NSX;COUPE
+Honda;Prelude;COUPE
+Honda;S2000;CONVERTIBLE
+Honda;Shuttle;MPV
+Honda;Stream;MPV
+Honda;ZR-V;SUV
+Hummer;H1;SUV
+Hummer;H2;SUV
+Hummer;H3;SUV
+Hyundai;Accent;SEDAN
+Hyundai;Atos;HATCHBACK
+Hyundai;Bayon;SUV
+Hyundai;Coupé;COUPE
+Hyundai;Elantra;SEDAN
+Hyundai;Galloper;SUV
+Hyundai;Genesis Coupé;COUPE
+Hyundai;Getz;HATCHBACK
+Hyundai;H-1;VAN
+Hyundai;i10;HATCHBACK
+Hyundai;i20;HATCHBACK
+Hyundai;i20 N;HATCHBACK
+Hyundai;i30;HATCHBACK
+Hyundai;i30 N;HATCHBACK
+Hyundai;i40;SEDAN
+Hyundai;Inster;SUV
+Hyundai;IONIQ;HATCHBACK
+Hyundai;IONIQ 5;SUV
+Hyundai;IONIQ 5 N;SUV
+Hyundai;IONIQ 6;SEDAN
+Hyundai;IONIQ 9;SUV
+Hyundai;ix20;MPV
+Hyundai;ix35;SUV
+Hyundai;ix55;SUV
+Hyundai;Kona;SUV
+Hyundai;Lantra;SEDAN
+Hyundai;Matrix;MPV
+Hyundai;Nexo;SUV
+Hyundai;Pony;HATCHBACK
+Hyundai;S-Coupé;COUPE
+Hyundai;Santa Fe;SUV
+Hyundai;Sonata;SEDAN
+Hyundai;Staria;MPV
+Hyundai;Terracan;SUV
+Hyundai;Trajet;MPV
+Hyundai;Tucson;SUV
+Hyundai;Veloster;COUPE
+Infiniti;EX;SUV
+Infiniti;FX;SUV
+Infiniti;G35;SEDAN
+Infiniti;G37;COUPE
+Infiniti;M;SEDAN
+Infiniti;Q30;HATCHBACK
+Infiniti;Q50;SEDAN
+Infiniti;Q60;COUPE
+Infiniti;Q70;SEDAN
+Infiniti;QX30;SUV
+Infiniti;QX50;SUV
+Infiniti;QX70;SUV
+Isuzu;D-Max;PICKUP
+Isuzu;Trooper;SUV
+Jaecoo;5;SUV
+Jaecoo;7;SUV
+Jaguar;E-Pace;SUV
+Jaguar;E-Type;COUPE
+Jaguar;F-Pace;SUV
+Jaguar;F-Type;COUPE
+Jaguar;I-Pace;SUV
+Jaguar;S-Type;SEDAN
+Jaguar;X-Type;SEDAN
+Jaguar;XE;SEDAN
+Jaguar;XF;SEDAN
+Jaguar;XJ;SEDAN
+Jaguar;XJ220;COUPE
+Jaguar;XJS;COUPE
+Jaguar;XK;COUPE
+Jaguar;XK8;COUPE
+Jeep;Avenger;SUV
+Jeep;Cherokee;SUV
+Jeep;Commander;SUV
+Jeep;Compass;SUV
+Jeep;Gladiator;PICKUP
+Jeep;Grand Cherokee;SUV
+Jeep;Patriot;SUV
+Jeep;Renegade;SUV
+Jeep;Wrangler;SUV
+Kia;Carens;MPV
+Kia;Carnival;MPV
+Kia;Ceed;HATCHBACK
+Kia;Cerato;HATCHBACK
+Kia;EV2;SUV
+Kia;EV3;SUV
+Kia;EV4;SEDAN
+Kia;EV5;SUV
+Kia;EV6;SUV
+Kia;EV9;SUV
+Kia;Magentis;SEDAN
+Kia;Niro;SUV
+Kia;Opirus;SEDAN
+Kia;Optima;SEDAN
+Kia;Picanto;HATCHBACK
+Kia;ProCeed;ESTATE
+Kia;Rio;HATCHBACK
+Kia;Sephia;SEDAN
+Kia;Shuma;SEDAN
+Kia;Sorento;SUV
+Kia;Soul;MPV
+Kia;Sportage;SUV
+Kia;Stinger;SEDAN
+Kia;Stonic;SUV
+Kia;Venga;MPV
+Kia;XCeed;SUV
+Lada;2107;SEDAN
+Lada;Granta;SEDAN
+Lada;Kalina;SEDAN
+Lada;Niva;SUV
+Lada;Priora;SEDAN
+Lada;Samara;HATCHBACK
+Lamborghini;Aventador;COUPE
+Lamborghini;Countach;COUPE
+Lamborghini;Diablo;COUPE
+Lamborghini;Espada;COUPE
+Lamborghini;Gallardo;COUPE
+Lamborghini;Huracán;COUPE
+Lamborghini;Jalpa;COUPE
+Lamborghini;LM002;SUV
+Lamborghini;Miura;COUPE
+Lamborghini;Murciélago;COUPE
+Lamborghini;Revuelto;COUPE
+Lamborghini;Temerario;COUPE
+Lamborghini;Urraco;COUPE
+Lamborghini;Urus;SUV
+Lancia;Beta;SEDAN
+Lancia;Dedra;SEDAN
+Lancia;Delta;HATCHBACK
+Lancia;Delta HF Integrale;HATCHBACK
+Lancia;Fulvia;COUPE
+Lancia;Kappa;SEDAN
+Lancia;Lybra;SEDAN
+Lancia;Musa;MPV
+Lancia;Phedra;MPV
+Lancia;Prisma;SEDAN
+Lancia;Stratos;COUPE
+Lancia;Thema;SEDAN
+Lancia;Thesis;SEDAN
+Lancia;Y10;HATCHBACK
+Lancia;Ypsilon;HATCHBACK
+Lancia;Zeta;MPV
+Land Rover;Defender;SUV
+Land Rover;Discovery;SUV
+Land Rover;Discovery Sport;SUV
+Land Rover;Freelander;SUV
+Land Rover;Range Rover;SUV
+Land Rover;Range Rover Evoque;SUV
+Land Rover;Range Rover Sport;SUV
+Land Rover;Range Rover Velar;SUV
+Land Rover;Santana;SUV
+Lexus;CT;HATCHBACK
+Lexus;ES;SEDAN
+Lexus;GS;SEDAN
+Lexus;GX;SUV
+Lexus;IS;SEDAN
+Lexus;IS F;SEDAN
+Lexus;LBX;SUV
+Lexus;LC;COUPE
+Lexus;LFA;COUPE
+Lexus;LM;MPV
+Lexus;LS;SEDAN
+Lexus;NX;SUV
+Lexus;RC;COUPE
+Lexus;RC F;COUPE
+Lexus;RX;SUV
+Lexus;RZ;SUV
+Lexus;SC;CONVERTIBLE
+Lexus;UX;SUV
+Lotus;Elan;CONVERTIBLE
+Lotus;Eletre;SUV
+Lotus;Elise;CONVERTIBLE
+Lotus;Emeya;SEDAN
+Lotus;Emira;COUPE
+Lotus;Esprit;COUPE
+Lotus;Europa;COUPE
+Lotus;Evora;COUPE
+Lotus;Exige;COUPE
+Lotus;Seven;CONVERTIBLE
+Lynk & Co;01;SUV
+Lynk & Co;02;SUV
+Lynk & Co;08;SUV
+Maserati;3200 GT;COUPE
+Maserati;Biturbo;SEDAN
+Maserati;Coupé;COUPE
+Maserati;Ghibli;SEDAN
+Maserati;GranCabrio;CONVERTIBLE
+Maserati;GranTurismo;COUPE
+Maserati;Grecale;SUV
+Maserati;Levante;SUV
+Maserati;MC20;COUPE
+Maserati;MC12;COUPE
+Maserati;Quattroporte;SEDAN
+Maserati;Spyder;CONVERTIBLE
+Mazda;2;HATCHBACK
+Mazda;3;HATCHBACK
+Mazda;5;MPV
+Mazda;6;SEDAN
+Mazda;6e;SEDAN
+Mazda;121;HATCHBACK
+Mazda;323;HATCHBACK
+Mazda;626;SEDAN
+Mazda;929;SEDAN
+Mazda;BT-50;PICKUP
+Mazda;CX-3;SUV
+Mazda;CX-30;SUV
+Mazda;CX-5;SUV
+Mazda;CX-60;SUV
+Mazda;CX-7;SUV
+Mazda;CX-80;SUV
+Mazda;CX-9;SUV
+Mazda;Demio;HATCHBACK
+Mazda;MPV;MPV
+Mazda;MX-3;COUPE
+Mazda;MX-30;SUV
+Mazda;MX-5;CONVERTIBLE
+Mazda;MX-6;COUPE
+Mazda;Premacy;MPV
+Mazda;RX-7;COUPE
+Mazda;RX-8;COUPE
+Mazda;Tribute;SUV
+Mazda;Xedos 6;SEDAN
+Mazda;Xedos 9;SEDAN
+McLaren;540C;COUPE
+McLaren;570S;COUPE
+McLaren;600LT;COUPE
+McLaren;650S;COUPE
+McLaren;675LT;COUPE
+McLaren;720S;COUPE
+McLaren;750S;COUPE
+McLaren;765LT;COUPE
+McLaren;Artura;COUPE
+McLaren;F1;COUPE
+McLaren;GT;COUPE
+McLaren;MP4-12C;COUPE
+McLaren;P1;COUPE
+McLaren;Senna;COUPE
+Mercedes-Benz;190;SEDAN
+Mercedes-Benz;Clase A;HATCHBACK
+Mercedes-Benz;Clase B;MPV
+Mercedes-Benz;Clase C;SEDAN
+Mercedes-Benz;Clase E;SEDAN
+Mercedes-Benz;Clase G;SUV
+Mercedes-Benz;Clase R;MPV
+Mercedes-Benz;Clase S;SEDAN
+Mercedes-Benz;Clase T;MPV
+Mercedes-Benz;Clase V;MPV
+Mercedes-Benz;Clase X;PICKUP
+Mercedes-Benz;CL;COUPE
+Mercedes-Benz;CLA;SEDAN
+Mercedes-Benz;CLC;COUPE
+Mercedes-Benz;CLE;COUPE
+Mercedes-Benz;CLK;COUPE
+Mercedes-Benz;CLS;SEDAN
+Mercedes-Benz;AMG GT;COUPE
+Mercedes-Benz;AMG One;COUPE
+Mercedes-Benz;EQA;SUV
+Mercedes-Benz;EQB;SUV
+Mercedes-Benz;EQC;SUV
+Mercedes-Benz;EQE;SEDAN
+Mercedes-Benz;EQS;SEDAN
+Mercedes-Benz;EQV;MPV
+Mercedes-Benz;GL;SUV
+Mercedes-Benz;GLA;SUV
+Mercedes-Benz;GLB;SUV
+Mercedes-Benz;GLC;SUV
+Mercedes-Benz;GLE;SUV
+Mercedes-Benz;GLK;SUV
+Mercedes-Benz;GLS;SUV
+Mercedes-Benz;ML;SUV
+Mercedes-Benz;SL;CONVERTIBLE
+Mercedes-Benz;SLC;CONVERTIBLE
+Mercedes-Benz;SLK;CONVERTIBLE
+Mercedes-Benz;SLR McLaren;COUPE
+Mercedes-Benz;SLS AMG;COUPE
+Mercedes-Benz;Citan;VAN
+Mercedes-Benz;Sprinter;VAN
+Mercedes-Benz;Vaneo;MPV
+Mercedes-Benz;Viano;MPV
+Mercedes-Benz;Vito;VAN
+Mercedes-Benz;W123;SEDAN
+Mercedes-Benz;W124;SEDAN
+MG;3;HATCHBACK
+MG;4;HATCHBACK
+MG;5;ESTATE
+MG;EHS;SUV
+MG;Cyberster;CONVERTIBLE
+MG;HS;SUV
+MG;Marvel R;SUV
+MG;MGA;CONVERTIBLE
+MG;MGB;CONVERTIBLE
+MG;MGF;CONVERTIBLE
+MG;Midget;CONVERTIBLE
+MG;TF;CONVERTIBLE
+MG;ZR;HATCHBACK
+MG;ZS;SUV
+MG;ZT;SEDAN
+MINI;Aceman;SUV
+MINI;Cabrio;CONVERTIBLE
+MINI;Clásico;HATCHBACK
+MINI;Clubman;ESTATE
+MINI;Cooper;HATCHBACK
+MINI;Cooper S;HATCHBACK
+MINI;Countryman;SUV
+MINI;Coupé;COUPE
+MINI;John Cooper Works;HATCHBACK
+MINI;One;HATCHBACK
+MINI;Paceman;SUV
+MINI;Roadster;CONVERTIBLE
+Mitsubishi;3000 GT;COUPE
+Mitsubishi;ASX;SUV
+Mitsubishi;Carisma;SEDAN
+Mitsubishi;Colt;HATCHBACK
+Mitsubishi;Eclipse;COUPE
+Mitsubishi;Eclipse Cross;SUV
+Mitsubishi;Galant;SEDAN
+Mitsubishi;Grandis;MPV
+Mitsubishi;i-MiEV;HATCHBACK
+Mitsubishi;L200;PICKUP
+Mitsubishi;Lancer;SEDAN
+Mitsubishi;Lancer Evolution;SEDAN
+Mitsubishi;Montero;SUV
+Mitsubishi;Montero iO;SUV
+Mitsubishi;Montero Sport;SUV
+Mitsubishi;Outlander;SUV
+Mitsubishi;Space Runner;MPV
+Mitsubishi;Space Star;HATCHBACK
+Mitsubishi;Space Wagon;MPV
+Nissan;100NX;COUPE
+Nissan;200SX;COUPE
+Nissan;240SX;COUPE
+Nissan;300ZX;COUPE
+Nissan;350Z;COUPE
+Nissan;370Z;COUPE
+Nissan;Almera;HATCHBACK
+Nissan;Almera Tino;MPV
+Nissan;Ariya;SUV
+Nissan;Bluebird;SEDAN
+Nissan;Cherry;HATCHBACK
+Nissan;Cube;MPV
+Nissan;e-NV200;VAN
+Nissan;GT-R;COUPE
+Nissan;Interstar;VAN
+Nissan;Juke;SUV
+Nissan;Kubistar;VAN
+Nissan;Leaf;HATCHBACK
+Nissan;Maxima;SEDAN
+Nissan;Micra;HATCHBACK
+Nissan;Murano;SUV
+Nissan;Navara;PICKUP
+Nissan;Note;MPV
+Nissan;NV200;VAN
+Nissan;Pathfinder;SUV
+Nissan;Patrol;SUV
+Nissan;Pixo;HATCHBACK
+Nissan;Prairie;MPV
+Nissan;Primastar;VAN
+Nissan;Primera;SEDAN
+Nissan;Pulsar;HATCHBACK
+Nissan;Qashqai;SUV
+Nissan;Serena;MPV
+Nissan;Silvia;COUPE
+Nissan;Skyline;COUPE
+Nissan;Sunny;SEDAN
+Nissan;Terrano II;SUV
+Nissan;Tiida;HATCHBACK
+Nissan;Townstar;VAN
+Nissan;Vanette;VAN
+Nissan;X-Trail;SUV
+Nissan;Z;COUPE
+Omoda;5;SUV
+Omoda;7;SUV
+Omoda;9;SUV
+Opel;Adam;HATCHBACK
+Opel;Agila;MPV
+Opel;Ampera;HATCHBACK
+Opel;Antara;SUV
+Opel;Ascona;SEDAN
+Opel;Astra;HATCHBACK
+Opel;Calibra;COUPE
+Opel;Cascada;CONVERTIBLE
+Opel;Combo;VAN
+Opel;Corsa;HATCHBACK
+Opel;Crossland;SUV
+Opel;Frontera;SUV
+Opel;Grandland;SUV
+Opel;GT;COUPE
+Opel;Insignia;SEDAN
+Opel;Kadett;HATCHBACK
+Opel;Karl;HATCHBACK
+Opel;Manta;COUPE
+Opel;Meriva;MPV
+Opel;Mokka;SUV
+Opel;Monterey;SUV
+Opel;Movano;VAN
+Opel;Omega;SEDAN
+Opel;Rekord;SEDAN
+Opel;Senator;SEDAN
+Opel;Signum;HATCHBACK
+Opel;Sintra;MPV
+Opel;Speedster;CONVERTIBLE
+Opel;Tigra;COUPE
+Opel;Vectra;SEDAN
+Opel;Vivaro;VAN
+Opel;Zafira;MPV
+Peugeot;104;HATCHBACK
+Peugeot;106;HATCHBACK
+Peugeot;107;HATCHBACK
+Peugeot;108;HATCHBACK
+Peugeot;2008;SUV
+Peugeot;204;HATCHBACK
+Peugeot;205;HATCHBACK
+Peugeot;206;HATCHBACK
+Peugeot;207;HATCHBACK
+Peugeot;208;HATCHBACK
+Peugeot;3008;SUV
+Peugeot;301;SEDAN
+Peugeot;304;SEDAN
+Peugeot;305;SEDAN
+Peugeot;306;HATCHBACK
+Peugeot;307;HATCHBACK
+Peugeot;308;HATCHBACK
+Peugeot;309;HATCHBACK
+Peugeot;4007;SUV
+Peugeot;4008;SUV
+Peugeot;404;SEDAN
+Peugeot;405;SEDAN
+Peugeot;406;SEDAN
+Peugeot;407;SEDAN
+Peugeot;408;SEDAN
+Peugeot;5008;SUV
+Peugeot;504;SEDAN
+Peugeot;505;SEDAN
+Peugeot;508;SEDAN
+Peugeot;604;SEDAN
+Peugeot;605;SEDAN
+Peugeot;607;SEDAN
+Peugeot;806;MPV
+Peugeot;807;MPV
+Peugeot;1007;MPV
+Peugeot;Bipper;VAN
+Peugeot;Boxer;VAN
+Peugeot;Expert;VAN
+Peugeot;iOn;HATCHBACK
+Peugeot;Partner;VAN
+Peugeot;RCZ;COUPE
+Peugeot;Rifter;MPV
+Peugeot;Traveller;MPV
+Polestar;1;COUPE
+Polestar;2;SEDAN
+Polestar;3;SUV
+Polestar;4;SUV
+Polestar;5;SEDAN
+Pontiac;Fiero;COUPE
+Pontiac;Firebird;COUPE
+Pontiac;GTO;COUPE
+Pontiac;Solstice;CONVERTIBLE
+Pontiac;Trans Am;COUPE
+Porsche;356;COUPE
+Porsche;550 Spyder;CONVERTIBLE
+Porsche;718 Boxster;CONVERTIBLE
+Porsche;718 Cayman;COUPE
+Porsche;911;COUPE
+Porsche;912;COUPE
+Porsche;914;CONVERTIBLE
+Porsche;918 Spyder;CONVERTIBLE
+Porsche;924;COUPE
+Porsche;928;COUPE
+Porsche;944;COUPE
+Porsche;959;COUPE
+Porsche;968;COUPE
+Porsche;Boxster;CONVERTIBLE
+Porsche;Carrera GT;CONVERTIBLE
+Porsche;Cayenne;SUV
+Porsche;Cayman;COUPE
+Porsche;Macan;SUV
+Porsche;Panamera;SEDAN
+Porsche;Taycan;SEDAN
+Renault;4;HATCHBACK
+Renault;4 E-Tech;SUV
+Renault;5;HATCHBACK
+Renault;5 E-Tech;HATCHBACK
+Renault;5 Turbo;HATCHBACK
+Renault;6;HATCHBACK
+Renault;7;HATCHBACK
+Renault;8;SEDAN
+Renault;9;SEDAN
+Renault;11;HATCHBACK
+Renault;12;SEDAN
+Renault;14;HATCHBACK
+Renault;18;SEDAN
+Renault;19;HATCHBACK
+Renault;21;SEDAN
+Renault;25;SEDAN
+Renault;Arkana;SUV
+Renault;Austral;SUV
+Renault;Avantime;MPV
+Renault;Captur;SUV
+Renault;Clio;HATCHBACK
+Renault;Espace;MPV
+Renault;Express;VAN
+Renault;Fluence;SEDAN
+Renault;Fuego;COUPE
+Renault;Grand Modus;MPV
+Renault;Grand Scénic;MPV
+Renault;Kadjar;SUV
+Renault;Kangoo;VAN
+Renault;Koleos;SUV
+Renault;Laguna;SEDAN
+Renault;Latitude;SEDAN
+Renault;Master;VAN
+Renault;Mégane;HATCHBACK
+Renault;Mégane E-Tech;HATCHBACK
+Renault;Modus;MPV
+Renault;Rafale;SUV
+Renault;Safrane;SEDAN
+Renault;Scénic;MPV
+Renault;Scénic E-Tech;SUV
+Renault;Spider;CONVERTIBLE
+Renault;Symbioz;SUV
+Renault;Talisman;SEDAN
+Renault;Thalia;SEDAN
+Renault;Trafic;VAN
+Renault;Twingo;HATCHBACK
+Renault;Twizy;HATCHBACK
+Renault;Vel Satis;HATCHBACK
+Renault;Wind;CONVERTIBLE
+Renault;ZOE;HATCHBACK
+Rolls-Royce;Cullinan;SUV
+Rolls-Royce;Dawn;CONVERTIBLE
+Rolls-Royce;Ghost;SEDAN
+Rolls-Royce;Phantom;SEDAN
+Rolls-Royce;Silver Shadow;SEDAN
+Rolls-Royce;Spectre;COUPE
+Rolls-Royce;Wraith;COUPE
+Rover;25;HATCHBACK
+Rover;45;SEDAN
+Rover;75;SEDAN
+Rover;100;HATCHBACK
+Rover;200;HATCHBACK
+Rover;214;HATCHBACK
+Rover;216;HATCHBACK
+Rover;220;HATCHBACK
+Rover;400;SEDAN
+Rover;414;SEDAN
+Rover;416;SEDAN
+Rover;420;SEDAN
+Rover;600;SEDAN
+Rover;618;SEDAN
+Rover;620;SEDAN
+Rover;800;SEDAN
+Rover;Metro;HATCHBACK
+Rover;Mini;HATCHBACK
+Rover;Streetwise;HATCHBACK
+Saab;9-3;SEDAN
+Saab;9-5;SEDAN
+Saab;9-7X;SUV
+Saab;90;SEDAN
+Saab;99;SEDAN
+Saab;900;SEDAN
+Saab;9000;SEDAN
+SEAT;124;SEDAN
+SEAT;127;HATCHBACK
+SEAT;131;SEDAN
+SEAT;133;HATCHBACK
+SEAT;600;HATCHBACK
+SEAT;850;SEDAN
+SEAT;1430;SEDAN
+SEAT;1500;SEDAN
+SEAT;Alhambra;MPV
+SEAT;Altea;MPV
+SEAT;Altea XL;MPV
+SEAT;Arona;SUV
+SEAT;Arosa;HATCHBACK
+SEAT;Ateca;SUV
+SEAT;Córdoba;SEDAN
+SEAT;Exeo;SEDAN
+SEAT;Fura;HATCHBACK
+SEAT;Ibiza;HATCHBACK
+SEAT;Inca;VAN
+SEAT;León;HATCHBACK
+SEAT;Málaga;SEDAN
+SEAT;Marbella;HATCHBACK
+SEAT;Mii;HATCHBACK
+SEAT;Panda;HATCHBACK
+SEAT;Ritmo;HATCHBACK
+SEAT;Ronda;HATCHBACK
+SEAT;Tarraco;SUV
+SEAT;Terra;VAN
+SEAT;Toledo;SEDAN
+Simca;1000;SEDAN
+Simca;1200;HATCHBACK
+Škoda;105;SEDAN
+Škoda;120;SEDAN
+Škoda;130;SEDAN
+Škoda;Citigo;HATCHBACK
+Škoda;Elroq;SUV
+Škoda;Enyaq;SUV
+Škoda;Fabia;HATCHBACK
+Škoda;Favorit;HATCHBACK
+Škoda;Felicia;HATCHBACK
+Škoda;Kamiq;SUV
+Škoda;Karoq;SUV
+Škoda;Kodiaq;SUV
+Škoda;Octavia;SEDAN
+Škoda;Rapid;HATCHBACK
+Škoda;Roomster;MPV
+Škoda;Scala;HATCHBACK
+Škoda;Superb;SEDAN
+Škoda;Yeti;SUV
+Smart;#1;SUV
+Smart;#3;SUV
+Smart;#5;SUV
+Smart;Crossblade;CONVERTIBLE
+Smart;Forfour;HATCHBACK
+Smart;Fortwo;HATCHBACK
+Smart;Roadster;CONVERTIBLE
+SsangYong;Actyon;SUV
+SsangYong;Korando;SUV
+SsangYong;Kyron;SUV
+SsangYong;Musso;SUV
+SsangYong;Rexton;SUV
+SsangYong;Rodius;MPV
+SsangYong;Tivoli;SUV
+SsangYong;Torres;SUV
+SsangYong;XLV;SUV
+Subaru;Ascent;SUV
+Subaru;BRZ;COUPE
+Subaru;Crosstrek;SUV
+Subaru;Forester;SUV
+Subaru;Impreza;SEDAN
+Subaru;Impreza WRX STI;SEDAN
+Subaru;Justy;HATCHBACK
+Subaru;Legacy;SEDAN
+Subaru;Levorg;ESTATE
+Subaru;Outback;ESTATE
+Subaru;Solterra;SUV
+Subaru;SVX;COUPE
+Subaru;Trezia;HATCHBACK
+Subaru;Tribeca;SUV
+Subaru;WRX STI;SEDAN
+Subaru;XV;SUV
+Suzuki;Across;SUV
+Suzuki;Alto;HATCHBACK
+Suzuki;Baleno;HATCHBACK
+Suzuki;Cappuccino;CONVERTIBLE
+Suzuki;Celerio;HATCHBACK
+Suzuki;e Vitara;SUV
+Suzuki;Grand Vitara;SUV
+Suzuki;Ignis;SUV
+Suzuki;Jimny;SUV
+Suzuki;Kizashi;SEDAN
+Suzuki;Liana;HATCHBACK
+Suzuki;Samurai;SUV
+Suzuki;Splash;HATCHBACK
+Suzuki;Swace;ESTATE
+Suzuki;Swift;HATCHBACK
+Suzuki;Swift Sport;HATCHBACK
+Suzuki;SX4;SUV
+Suzuki;SX4 S-Cross;SUV
+Suzuki;Vitara;SUV
+Suzuki;Wagon R+;MPV
+Suzuki;X-90;SUV
+Talbot;150;HATCHBACK
+Talbot;Horizon;HATCHBACK
+Talbot;Samba;HATCHBACK
+Talbot;Solara;SEDAN
+Tesla;Cybertruck;PICKUP
+Tesla;Model 3;SEDAN
+Tesla;Model S;SEDAN
+Tesla;Model X;SUV
+Tesla;Model Y;SUV
+Tesla;Roadster;CONVERTIBLE
+Toyota;2000GT;COUPE
+Toyota;Aristo;SEDAN
+Toyota;Auris;HATCHBACK
+Toyota;Avensis;SEDAN
+Toyota;Avensis Verso;MPV
+Toyota;Aygo;HATCHBACK
+Toyota;Aygo X;SUV
+Toyota;bZ4X;SUV
+Toyota;Camry;SEDAN
+Toyota;Carina;SEDAN
+Toyota;Celica;COUPE
+Toyota;Chaser;SEDAN
+Toyota;C-HR;SUV
+Toyota;Corolla;HATCHBACK
+Toyota;Corolla Cross;SUV
+Toyota;Corolla Verso;MPV
+Toyota;GR Yaris;HATCHBACK
+Toyota;GR86;COUPE
+Toyota;GT86;COUPE
+Toyota;Hiace;VAN
+Toyota;Highlander;SUV
+Toyota;Hilux;PICKUP
+Toyota;iQ;HATCHBACK
+Toyota;Land Cruiser;SUV
+Toyota;MR2;COUPE
+Toyota;Paseo;COUPE
+Toyota;Picnic;MPV
+Toyota;Previa;MPV
+Toyota;Prius;SEDAN
+Toyota;Proace;VAN
+Toyota;Proace City;VAN
+Toyota;RAV4;SUV
+Toyota;Sprinter Trueno AE86;COUPE
+Toyota;Starlet;HATCHBACK
+Toyota;Supra;COUPE
+Toyota;Tacoma;PICKUP
+Toyota;Tundra;PICKUP
+Toyota;Urban Cruiser;SUV
+Toyota;Verso;MPV
+Toyota;Yaris;HATCHBACK
+Toyota;Yaris Cross;SUV
+Toyota;Yaris Verso;MPV
+Triumph;GT6;COUPE
+Triumph;Herald;CONVERTIBLE
+Triumph;Spitfire;CONVERTIBLE
+Triumph;Stag;CONVERTIBLE
+Triumph;TR3;CONVERTIBLE
+Triumph;TR4;CONVERTIBLE
+Triumph;TR6;CONVERTIBLE
+Triumph;TR7;COUPE
+TVR;Cerbera;COUPE
+TVR;Chimaera;CONVERTIBLE
+TVR;Griffith;CONVERTIBLE
+TVR;Sagaris;COUPE
+TVR;Tamora;CONVERTIBLE
+TVR;Tuscan;COUPE
+Volkswagen;Amarok;PICKUP
+Volkswagen;Arteon;SEDAN
+Volkswagen;Beetle;HATCHBACK
+Volkswagen;Bora;SEDAN
+Volkswagen;Caddy;VAN
+Volkswagen;California;MPV
+Volkswagen;Caravelle;MPV
+Volkswagen;CC;SEDAN
+Volkswagen;Corrado;COUPE
+Volkswagen;Crafter;VAN
+Volkswagen;Derby;SEDAN
+Volkswagen;Eos;CONVERTIBLE
+Volkswagen;Escarabajo;HATCHBACK
+Volkswagen;Fox;HATCHBACK
+Volkswagen;Golf;HATCHBACK
+Volkswagen;Golf Plus;MPV
+Volkswagen;Golf Sportsvan;MPV
+Volkswagen;ID.3;HATCHBACK
+Volkswagen;ID.4;SUV
+Volkswagen;ID.5;SUV
+Volkswagen;ID.7;SEDAN
+Volkswagen;ID. Buzz;MPV
+Volkswagen;Jetta;SEDAN
+Volkswagen;Karmann Ghia;COUPE
+Volkswagen;Lupo;HATCHBACK
+Volkswagen;Multivan;MPV
+Volkswagen;New Beetle;HATCHBACK
+Volkswagen;Passat;SEDAN
+Volkswagen;Passat CC;SEDAN
+Volkswagen;Phaeton;SEDAN
+Volkswagen;Polo;HATCHBACK
+Volkswagen;Santana;SEDAN
+Volkswagen;Scirocco;HATCHBACK
+Volkswagen;Sharan;MPV
+Volkswagen;Taigo;SUV
+Volkswagen;Tayron;SUV
+Volkswagen;T-Cross;SUV
+Volkswagen;Tiguan;SUV
+Volkswagen;Touareg;SUV
+Volkswagen;Touran;MPV
+Volkswagen;Transporter;VAN
+Volkswagen;T-Roc;SUV
+Volkswagen;up!;HATCHBACK
+Volkswagen;Vento;SEDAN
+Volkswagen;XL1;COUPE
+Volvo;240;ESTATE
+Volvo;340;HATCHBACK
+Volvo;360;HATCHBACK
+Volvo;440;HATCHBACK
+Volvo;460;SEDAN
+Volvo;480;COUPE
+Volvo;740;SEDAN
+Volvo;760;SEDAN
+Volvo;850;SEDAN
+Volvo;940;SEDAN
+Volvo;960;SEDAN
+Volvo;Amazon;SEDAN
+Volvo;C30;HATCHBACK
+Volvo;C40;SUV
+Volvo;C70;COUPE
+Volvo;EX30;SUV
+Volvo;EX40;SUV
+Volvo;EX90;SUV
+Volvo;P1800;COUPE
+Volvo;S40;SEDAN
+Volvo;S60;SEDAN
+Volvo;S70;SEDAN
+Volvo;S80;SEDAN
+Volvo;S90;SEDAN
+Volvo;V40;HATCHBACK
+Volvo;V50;ESTATE
+Volvo;V60;ESTATE
+Volvo;V70;ESTATE
+Volvo;V90;ESTATE
+Volvo;XC40;SUV
+Volvo;XC60;SUV
+Volvo;XC70;SUV
+Volvo;XC90;SUV
