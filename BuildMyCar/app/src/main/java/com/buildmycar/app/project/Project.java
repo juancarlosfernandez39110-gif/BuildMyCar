@@ -7,6 +7,7 @@ public final class Project {
 
     @Nullable
     private Long id;
+    private long carId;
     private final String name;
     @Nullable
     private Long coverPhotoId;
@@ -19,6 +20,10 @@ public final class Project {
     @Nullable
     public Long id() {
         return id;
+    }
+
+    public long carId() {
+        return carId;
     }
 
     public String name() {

@@ -1,6 +1,7 @@
 package com.buildmycar.app.photo;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.view.View;
 import android.widget.ImageView;
 
@@ -11,6 +12,9 @@ import com.buildmycar.app.session.SessionStore;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.model.GlideUrl;
 import com.bumptech.glide.load.model.LazyHeaders;
+import com.bumptech.glide.request.FutureTarget;
+
+import java.util.concurrent.ExecutionException;
 
 /** Descarga las fotos de la API con la sesión del usuario y las guarda en caché. */
 public final class PhotoLoader {
@@ -42,11 +46,27 @@ public final class PhotoLoader {
             Glide.with(view).clear(view);
             return;
         }
-        LazyHeaders headers = new LazyHeaders.Builder()
-                .addHeader("Authorization", "Bearer " + session.token())
-                .build();
         String parent = buildId == null ? "" : "builds/" + buildId + "/";
-        Glide.with(view).load(new GlideUrl(apiUrl + "api/" + parent + "photos/" + photoId + "/" + size, headers)).into(view);
+        Glide.with(view).load(url(parent + "photos/" + photoId + "/" + size)).into(view);
+    }
+
+    /** Imagen completa, para dibujar con ella. Espera a que llegue: no llamar desde el hilo de la pantalla. */
+    public Bitmap download(Context context, long photoId) throws ExecutionException, InterruptedException {
+        // Se copia porque Glide reutiliza las suyas en cuanto las da por libres.
+        FutureTarget<Bitmap> target = Glide.with(context).asBitmap().load(url("photos/" + photoId + "/" + IMAGE))
+                .disallowHardwareConfig()
+                .submit();
+        try {
+            return target.get().copy(Bitmap.Config.ARGB_8888, false);
+        } finally {
+            Glide.with(context).clear(target);
+        }
+    }
+
+    private GlideUrl url(String path) {
+        return new GlideUrl(apiUrl + "api/" + path, new LazyHeaders.Builder()
+                .addHeader("Authorization", "Bearer " + session.token())
+                .build());
     }
 
     /** Al cerrar la sesión no deben quedar fotos del usuario en el dispositivo. */
