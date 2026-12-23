@@ -41,6 +41,7 @@
         <activity android:name=".part.WishlistActivity" />
         <activity android:name=".social.ExploreActivity" />
         <activity android:name=".social.BuildActivity" />
+        <activity android:name=".social.QrActivity" />
         <activity android:name=".social.ProfileActivity" />
         <activity android:name=".social.OwnProfileActivity" />
         <activity android:name=".social.ProfileFormActivity" />

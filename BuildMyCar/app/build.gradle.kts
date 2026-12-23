@@ -38,6 +38,7 @@ dependencies {
     implementation(libs.lifecycle.livedata)
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.material)
+    implementation(libs.print)
     implementation(libs.recyclerview)
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)

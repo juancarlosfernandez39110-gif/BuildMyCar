@@ -1,12 +1,12 @@
 import { Link } from 'react-router';
 import { STAGES, type BuildPhoto, type Photo } from '../api/types';
 import { formatDate } from '../ui/format';
-import { PhotoImage } from './PhotoImage';
+import { PhotoImage, type BuildRef } from './PhotoImage';
 
 interface TimelineProps<T> {
   photos: T[];
   /** Build compartido del que son las fotos; sin él, son propias. */
-  buildId?: number;
+  buildId?: BuildRef;
   /** Dirección que abre cada foto; sin ella, solo se miran. */
   linkTo?: (photo: T) => string;
 }
@@ -40,7 +40,7 @@ const photoText = (photo: BuildPhoto) => `Foto: ${STAGES[photo.stage]}, ${format
 const ratio = (photo: BuildPhoto) => Math.min(2.5, Math.max(0.75, photo.width / photo.height));
 
 /** El primer «antes» junto al último «después», o nada si falta alguno. Las fotos llegan de más reciente a más antigua. */
-export function Comparison({ photos, buildId }: { photos: BuildPhoto[]; buildId?: number }) {
+export function Comparison({ photos, buildId }: { photos: BuildPhoto[]; buildId?: BuildRef }) {
   const before = photos.findLast((photo) => photo.stage === 'BEFORE');
   const after = photos.find((photo) => photo.stage === 'AFTER');
   if (!before || !after) {

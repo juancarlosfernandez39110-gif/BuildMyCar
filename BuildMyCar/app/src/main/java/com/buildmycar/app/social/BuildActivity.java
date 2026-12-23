@@ -66,6 +66,8 @@ public class BuildActivity extends LoadingActivity {
     protected void onMenuItem(int itemId) {
         if (itemId == R.id.view_profile) {
             startActivity(ProfileActivity.of(this, username));
+        } else if (itemId == R.id.qr) {
+            startActivity(QrActivity.of(this, id));
         } else if (itemId == R.id.edit_sharing) {
             startActivity(new Intent(this, SharingFormActivity.class).putExtra(SharingFormActivity.EXTRA_ID, id));
         } else {
@@ -77,6 +79,7 @@ public class BuildActivity extends LoadingActivity {
         username = build.username();
         setTitle(build.name());
         showMenuItem(R.id.view_profile, true);
+        showMenuItem(R.id.qr, build.own());
         showMenuItem(R.id.edit_sharing, build.own());
         showMenuItem(R.id.report, !build.own());
         if (build.coverPhotoId() != null) {
