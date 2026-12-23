@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { api } from '../api/client';
-import type { Car } from '../api/types';
+import type { Car, CarBrand } from '../api/types';
 import { Form, TextArea, TextField, textOrNull } from '../ui/Form';
 import { parseInteger } from '../ui/format';
 import { Page, Pending } from '../ui/Page';
+import { SuggestField } from '../ui/SuggestField';
+import { same } from '../ui/suggestions';
 import { useLoad } from '../ui/useLoad';
 import { useRouteId } from '../ui/useRouteId';
 import { useSubmit } from '../ui/useSubmit';
@@ -22,6 +24,8 @@ function EditCar() {
 function CarForm({ car }: { car?: Car }) {
   const navigate = useNavigate();
   const form = useSubmit();
+  // Son una ayuda: si no llegan, se escribe la marca y el modelo sin sugerencias.
+  const brands = useLoad('car-models', () => api.get<CarBrand[]>('/car-models')).data ?? [];
   const [brand, setBrand] = useState(car?.brand ?? '');
   const [model, setModel] = useState(car?.model ?? '');
   const [year, setYear] = useState(car ? String(car.year) : '');
@@ -58,8 +62,24 @@ function CarForm({ car }: { car?: Car }) {
       narrow
     >
       <Form form={form} onSubmit={save}>
-        <TextField label="Marca" name="brand" maxLength={50} errors={errors} value={brand} onChange={setBrand} />
-        <TextField label="Modelo" name="model" maxLength={100} errors={errors} value={model} onChange={setModel} />
+        <SuggestField
+          label="Marca"
+          name="brand"
+          maxLength={50}
+          errors={errors}
+          value={brand}
+          options={brands.map((item) => item.brand)}
+          onChange={setBrand}
+        />
+        <SuggestField
+          label="Modelo"
+          name="model"
+          maxLength={100}
+          errors={errors}
+          value={model}
+          options={brands.find((item) => same(item.brand, brand))?.models.map((item) => item.name) ?? []}
+          onChange={setModel}
+        />
         <TextField
           label="Año"
           name="year"

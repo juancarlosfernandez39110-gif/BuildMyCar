@@ -30,14 +30,14 @@ export function Form({ form, onSubmit, submitLabel = 'Guardar', children }: Form
   );
 }
 
-interface FieldProps {
+export interface FieldProps {
   label: string;
   name: string;
   errors: FieldErrors;
   help?: string;
 }
 
-function useField({ name, errors, help }: FieldProps) {
+export function useField({ name, errors, help }: FieldProps) {
   const id = useId();
   const error = errors[name];
   const note = error ?? help;

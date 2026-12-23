@@ -8,6 +8,7 @@ import com.buildmycar.app.auth.Credentials;
 import com.buildmycar.app.auth.Session;
 import com.buildmycar.app.budget.Budget;
 import com.buildmycar.app.garage.Car;
+import com.buildmycar.app.garage.CarBrand;
 import com.buildmycar.app.modification.Modification;
 import com.buildmycar.app.modification.ModificationCategory;
 import com.buildmycar.app.part.Part;
@@ -64,6 +65,10 @@ public interface BuildMyCarApi {
 
     @DELETE("api/cars/{id}")
     Call<Void> deleteCar(@Path("id") long id);
+
+    /** Marcas y modelos que se sugieren al añadir un coche. */
+    @GET("api/car-models")
+    Call<List<CarBrand>> carBrands();
 
     @GET("api/cars/{carId}/projects")
     Call<List<Project>> projects(@Path("carId") long carId);
