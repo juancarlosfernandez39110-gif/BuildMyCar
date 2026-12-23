@@ -38,6 +38,9 @@ export function ProjectPage() {
       back={{ to: `/coches/${car.id}`, label: carName(car) }}
       actions={
         <>
+          <Link className="button button-quiet" to={`/proyectos/${id}/compartir`}>
+            Compartir
+          </Link>
           <Link className="button button-quiet" to={`/proyectos/${id}/editar`}>
             Cambiar nombre
           </Link>
@@ -119,6 +122,6 @@ function ModificationRow({ modification }: { modification: Modification }) {
 }
 
 /** Con varias unidades muestra también el total, que es lo que suma en el presupuesto. */
-function costs(quantity: number, unitCost: number, total: number) {
+export function costs(quantity: number, unitCost: number, total: number) {
   return quantity === 1 ? formatCost(unitCost) : `${quantity} × ${formatCost(unitCost)} = ${formatCost(total)}`;
 }

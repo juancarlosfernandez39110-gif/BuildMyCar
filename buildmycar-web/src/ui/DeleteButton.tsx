@@ -5,18 +5,20 @@ import { useSubmit } from './useSubmit';
 interface DeleteButtonProps {
   title: string;
   message: string;
+  /** Texto del botón, si la acción no es exactamente borrar. */
+  label?: string;
   onDelete: () => Promise<void>;
 }
 
 /** Botón de borrar que siempre pide confirmación. */
-export function DeleteButton({ title, message, onDelete }: DeleteButtonProps) {
+export function DeleteButton({ title, message, label = 'Borrar', onDelete }: DeleteButtonProps) {
   const [asking, setAsking] = useState(false);
   const { busy, error, run } = useSubmit();
 
   return (
     <>
       <button className="button button-quiet" type="button" onClick={() => setAsking(true)}>
-        Borrar
+        {label}
       </button>
       {asking && (
         <Dialog title={title} onClose={() => !busy && setAsking(false)}>
@@ -31,7 +33,7 @@ export function DeleteButton({ title, message, onDelete }: DeleteButtonProps) {
               Cancelar
             </button>
             <button className="button button-danger" type="button" disabled={busy} onClick={() => run(onDelete)}>
-              Borrar
+              {label}
             </button>
           </div>
         </Dialog>

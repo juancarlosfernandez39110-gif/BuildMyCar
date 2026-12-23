@@ -12,6 +12,12 @@ import { PhotosPage } from './photo/PhotosPage';
 import { ProjectFormPage } from './project/ProjectFormPage';
 import { ProjectPage } from './project/ProjectPage';
 import { useToken } from './session/session';
+import { BuildPage } from './social/BuildPage';
+import { ExplorePage } from './social/ExplorePage';
+import { ModerationPage } from './social/ModerationPage';
+import { OwnProfilePage } from './social/OwnProfilePage';
+import { ProfilePage } from './social/ProfilePage';
+import { SharingPage } from './social/SharingPage';
 import { Header } from './ui/Header';
 import { Page } from './ui/Page';
 
@@ -38,6 +44,7 @@ export function App() {
         <Route path="/proyectos/:id" element={<ProjectPage />} />
         <Route path="/proyectos/:id/editar" element={<ProjectFormPage editing />} />
         <Route path="/proyectos/:id/presupuesto" element={<BudgetPage of="project" />} />
+        <Route path="/proyectos/:id/compartir" element={<SharingPage />} />
         <Route path="/proyectos/:id/fotos" element={<PhotosPage of="project" />} />
         <Route path="/proyectos/:id/fotos/nueva" element={<PhotoFormPage of="project" />} />
         <Route path="/proyectos/:id/modificaciones/nueva" element={<ModificationFormPage />} />
@@ -47,6 +54,11 @@ export function App() {
         <Route path="/catalogo" element={<CatalogPage />} />
         <Route path="/catalogo/nueva" element={<PartFormPage />} />
         <Route path="/catalogo/:id" element={<PartFormPage editing />} />
+        <Route path="/explorar" element={<ExplorePage />} />
+        <Route path="/builds/:id" element={<BuildPage />} />
+        <Route path="/perfiles/:username" element={<ProfilePage />} />
+        <Route path="/perfil" element={<OwnProfilePage />} />
+        <Route path="/moderacion" element={<ModerationPage />} />
         <Route
           path="*"
           element={
