@@ -13,6 +13,11 @@ import com.buildmycar.app.garage.CarBrand;
 import com.buildmycar.app.homologation.Guide;
 import com.buildmycar.app.homologation.PartHomologation;
 import com.buildmycar.app.homologation.ProjectHomologation;
+import com.buildmycar.app.maintenance.CarReminder;
+import com.buildmycar.app.maintenance.Maintenance;
+import com.buildmycar.app.maintenance.MaintenanceRecord;
+import com.buildmycar.app.maintenance.Mileage;
+import com.buildmycar.app.maintenance.Reminder;
 import com.buildmycar.app.modification.Modification;
 import com.buildmycar.app.modification.ModificationCategory;
 import com.buildmycar.app.part.Part;
@@ -203,6 +208,47 @@ public interface BuildMyCarApi {
 
     @GET("api/projects/{id}/budget")
     Call<Budget> projectBudget(@Path("id") long id);
+
+    @GET("api/cars/{carId}/maintenance")
+    Call<Maintenance> maintenance(@Path("carId") long carId);
+
+    @GET("api/cars/{carId}/mileage")
+    Call<Mileage> mileage(@Path("carId") long carId);
+
+    @PUT("api/cars/{carId}/mileage")
+    Call<Mileage> updateMileage(@Path("carId") long carId, @Body Mileage mileage);
+
+    /** Los de todos los coches del usuario. */
+    @GET("api/maintenance/reminders")
+    Call<List<CarReminder>> reminders();
+
+    @POST("api/cars/{carId}/maintenance/reminders")
+    Call<Reminder> createReminder(@Path("carId") long carId, @Body Reminder reminder);
+
+    @GET("api/maintenance/reminders/{id}")
+    Call<Reminder> reminder(@Path("id") long id);
+
+    @PUT("api/maintenance/reminders/{id}")
+    Call<Reminder> updateReminder(@Path("id") long id, @Body Reminder reminder);
+
+    @DELETE("api/maintenance/reminders/{id}")
+    Call<Void> deleteReminder(@Path("id") long id);
+
+    /** Lo pasa al historial y prepara el siguiente aviso, si se repite. */
+    @POST("api/maintenance/reminders/{id}/done")
+    Call<MaintenanceRecord> markDone(@Path("id") long id, @Body MaintenanceRecord item);
+
+    @POST("api/cars/{carId}/maintenance/records")
+    Call<MaintenanceRecord> createRecord(@Path("carId") long carId, @Body MaintenanceRecord item);
+
+    @GET("api/maintenance/records/{id}")
+    Call<MaintenanceRecord> record(@Path("id") long id);
+
+    @PUT("api/maintenance/records/{id}")
+    Call<MaintenanceRecord> updateRecord(@Path("id") long id, @Body MaintenanceRecord item);
+
+    @DELETE("api/maintenance/records/{id}")
+    Call<Void> deleteRecord(@Path("id") long id);
 
     @GET("api/cars/{carId}/power-gains")
     Call<CarPower> carPower(@Path("carId") long carId);

@@ -19,6 +19,7 @@
 - Mostrar siempre los dos datos juntos, con esos nombres; no usar "restante" a secas.
 - % usado = total gastado / total previsto × 100. Se redondea a un decimal. Si el total previsto es cero no se calcula: la app muestra «Sin coste previsto».
 - Totales por proyecto, por categoría y por coche.
+- El mantenimiento (aceite, ITV, seguro...) no entra en estas cifras: se suma aparte, según `maintenance.md`.
 
 Ejemplo: dos piezas previstas a 100 € y una de ellas comprada por 150 €. Total previsto 200 €, total gastado 150 €, margen del presupuesto 50 €, falta por comprar 100 €. Como falta por comprar supera al margen en 50 €, el proyecto acabará 50 € por encima de lo previsto.
 

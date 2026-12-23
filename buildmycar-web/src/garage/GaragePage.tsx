@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { api } from '../api/client';
 import type { Car } from '../api/types';
+import { MaintenanceAlerts } from '../maintenance/MaintenanceAlerts';
 import { PhotoImage } from '../photo/PhotoImage';
 import { LoadState, Page } from '../ui/Page';
 import { useLoad } from '../ui/useLoad';
@@ -19,6 +20,7 @@ export function GaragePage() {
         </Link>
       }
     >
+      {cars.data && cars.data.length > 0 && <MaintenanceAlerts />}
       {!cars.data ? (
         <LoadState of={cars} />
       ) : cars.data.length === 0 ? (

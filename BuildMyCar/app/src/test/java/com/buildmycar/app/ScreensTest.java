@@ -40,6 +40,10 @@ import com.buildmycar.app.garage.CarActivity;
 import com.buildmycar.app.garage.CarFormActivity;
 import com.buildmycar.app.garage.GarageActivity;
 import com.buildmycar.app.homologation.HomologationActivity;
+import com.buildmycar.app.maintenance.MaintenanceActivity;
+import com.buildmycar.app.maintenance.MileageFormActivity;
+import com.buildmycar.app.maintenance.RecordFormActivity;
+import com.buildmycar.app.maintenance.ReminderFormActivity;
 import com.buildmycar.app.modification.ModificationFormActivity;
 import com.buildmycar.app.part.CatalogActivity;
 import com.buildmycar.app.part.PartFormActivity;
@@ -148,6 +152,15 @@ public class ScreensTest {
     private static final String PROFILE = "{\"profile\":{\"username\":\"ana_e30\",\"bio\":null,\"removed\":false},"
             + "\"moderator\":false}";
 
+    private static final String OIL = "{\"id\":31,\"carId\":7,\"type\":\"OIL\",\"name\":null,\"dueOn\":\"2020-03-03\","
+            + "\"dueKm\":95000,\"everyMonths\":12,\"everyKm\":15000,\"status\":\"OVERDUE\","
+            + "\"noticeFrom\":\"2020-02-02\",\"kmLeft\":800}";
+    private static final String INSURANCE = "{\"id\":32,\"carId\":7,\"type\":\"INSURANCE\",\"name\":null,"
+            + "\"dueOn\":\"2199-01-01\",\"dueKm\":null,\"everyMonths\":null,\"everyKm\":null,\"status\":\"OK\","
+            + "\"noticeFrom\":\"2198-12-02\",\"kmLeft\":null}";
+    private static final String RECORD = "{\"id\":33,\"carId\":7,\"type\":\"OTHER\",\"name\":\"Encerar\","
+            + "\"doneOn\":\"2026-01-15\",\"km\":94200,\"cost\":45.50}";
+
     @Rule
     public final TemporaryFolder folder = new TemporaryFolder();
 
@@ -175,6 +188,8 @@ public class ScreensTest {
         respond("GET /api/modifications/5", 200, MODIFICATION);
         respond("GET /api/cars/7/budget", 200, BUDGET);
         respond("GET /api/projects/3/budget", 200, BUDGET);
+        respond("GET /api/maintenance/reminders", 200, "[]");
+        respond("GET /api/cars/7/maintenance", 200, maintenance("", "", "0.00"));
         respondParts(false, CATALOG_PART, ESTIMATED_PART, OWN_PART);
         respond("GET /api/parts/13", 200, OWN_PART);
     }
@@ -1206,6 +1221,137 @@ public class ScreensTest {
         waitUntil(() -> findRequest("PUT") != null);
 
         assertEquals("REMOVE", bodyOf(nextRequest("PUT")).get("decision").getAsString());
+    }
+
+    @Test
+    public void garageShowsOnlyThePendingReminders() {
+        respond("GET /api/maintenance/reminders", 200, "[" + ofCar(OIL) + "," + ofCar(INSURANCE) + "]");
+        Activity garage = open(GarageActivity.class, null);
+
+        waitUntilListContains(garage, "Cambio de aceite · SEAT Ibiza");
+        assertFalse(listContains(garage, "Seguro"));
+        row(garage, 0).performClick();
+
+        Activity maintenance = open(MaintenanceActivity.class, assertOpened(garage, MaintenanceActivity.class));
+        waitUntilListContains(maintenance, app.getString(R.string.mileage_missing));
+    }
+
+    @Test
+    public void carShowsTheNextReminderAndWhatWasSpent() {
+        // Sin presupuesto, para que todo quepa en la pantalla.
+        respond("GET /api/cars/7/budget", 200, "{\"total\":" + NO_TOTALS + ",\"categories\":[]}");
+        respond("GET /api/cars/7/maintenance", 200, maintenance(OIL, RECORD, "45.50"));
+        Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
+
+        waitUntilListContains(car, "Cambio de aceite: Ya toca · Venció el 3 de marzo de 2020");
+        waitUntilListContains(car, "Gastado: 45,50\u00a0€");
+        waitUntilListContains(car, "Stage 1");
+    }
+
+    @Test
+    public void maintenanceShowsRemindersHistoryAndSpending() {
+        respond("GET /api/cars/7/maintenance", 200, maintenance(OIL + "," + INSURANCE, RECORD, "45.50"));
+        Activity screen = open(MaintenanceActivity.class, MaintenanceActivity.of(app, 7));
+
+        waitUntilListContains(screen, "A los 95.000\u00a0km (faltan 800\u00a0km)");
+        waitUntilListContains(screen, "Se repite cada 12 meses o 15.000\u00a0km");
+        waitUntilListContains(screen, "Total gastado en el coche: 145,50\u00a0€");
+        waitUntilListContains(screen, "15 de enero de 2026 · 94.200\u00a0km");
+        row(screen, 1).performClick();
+        assertEquals(7, assertOpened(screen, MileageFormActivity.class).getLongExtra(MileageFormActivity.EXTRA_ID, 0));
+    }
+
+    @Test
+    public void aReminderCanBeMarkedAsDone() {
+        respond("GET /api/cars/7/maintenance", 200, maintenance(OIL, "", "0.00"));
+        respond("POST /api/maintenance/reminders/31/done", 201, RECORD);
+        Activity screen = open(MaintenanceActivity.class, MaintenanceActivity.of(app, 7));
+        waitUntilListContains(screen, "Cambio de aceite");
+        // 0 gasto, 1 kilómetros, 2 título de los avisos, 3 el aviso.
+        row(screen, 3).performClick();
+        ((AlertDialog) ShadowDialog.getLatestDialog()).getListView().performItemClick(null, 0, 0);
+
+        Activity form = open(RecordFormActivity.class, assertOpened(screen, RecordFormActivity.class));
+        assertFalse("El tipo es el del aviso", isVisible(form, R.id.type_layout));
+        type(form, R.id.km, "95.300");
+        type(form, R.id.cost, "85,5");
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+
+        JsonObject body = bodyOf(nextRequest("POST"));
+        assertEquals(95300, body.get("km").getAsInt());
+        assertEquals("85.5", body.get("cost").getAsString());
+        assertTrue(body.has("doneOn"));
+    }
+
+    @Test
+    public void newReminderIsSentAndItsFieldsAreMarked() {
+        respond("POST /api/cars/7/maintenance/reminders", 400, "{\"detail\":\"Revisa los datos enviados\","
+                + "\"errors\":{\"dueKm\":\"Indica a cuántos kilómetros toca la próxima vez\"}}");
+        Activity form = open(ReminderFormActivity.class,
+                new Intent().putExtra(ReminderFormActivity.EXTRA_PARENT_ID, 7L));
+
+        assertFalse(isVisible(form, R.id.name_layout));
+        assertFalse(isVisible(form, R.id.cost_layout));
+        choose(form, R.id.type, 10);
+        assertTrue(isVisible(form, R.id.name_layout));
+        type(form, R.id.name, "Encerar");
+        type(form, R.id.every_km, "9.5");
+        form.findViewById(R.id.save).performClick();
+        assertEquals(app.getString(R.string.invalid_km), errorOf(form, R.id.every_km_layout));
+        assertNull(findRequest("POST"));
+
+        type(form, R.id.every_km, "5000");
+        form.findViewById(R.id.save).performClick();
+        waitUntil(() -> errorOf(form, R.id.km_layout) != null);
+        JsonObject body = bodyOf(nextRequest("POST"));
+        assertEquals("OTHER", body.get("type").getAsString());
+        assertEquals("Encerar", body.get("name").getAsString());
+        assertEquals(5000, body.get("everyKm").getAsInt());
+    }
+
+    @Test
+    public void editingAReminderKeepsItsDataAndTheDateCanBeRemoved() {
+        respond("GET /api/maintenance/reminders/31", 200, OIL);
+        respond("PUT /api/maintenance/reminders/31", 200, OIL);
+        Activity form = open(ReminderFormActivity.class,
+                new Intent().putExtra(ReminderFormActivity.EXTRA_ID, 31L));
+        waitUntil(() -> textOf(form, R.id.day).equals("3 de marzo de 2020"));
+
+        form.findViewById(R.id.day_layout).findViewById(com.google.android.material.R.id.text_input_end_icon)
+                .performClick();
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+
+        JsonObject body = bodyOf(nextRequest("PUT"));
+        assertFalse(body.has("dueOn"));
+        assertEquals("OIL", body.get("type").getAsString());
+        assertEquals(95000, body.get("dueKm").getAsInt());
+        assertEquals(12, body.get("everyMonths").getAsInt());
+    }
+
+    @Test
+    public void kilometresAreUpdated() {
+        respond("GET /api/cars/7/mileage", 200, "{\"km\":94200,\"updatedOn\":\"2026-01-15\"}");
+        respond("PUT /api/cars/7/mileage", 200, "{\"km\":96000,\"updatedOn\":\"2026-02-01\"}");
+        Activity form = open(MileageFormActivity.class, new Intent().putExtra(MileageFormActivity.EXTRA_ID, 7L));
+        waitUntil(() -> textOf(form, R.id.km).equals("94200"));
+
+        type(form, R.id.km, "96000");
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+
+        assertEquals(96000, bodyOf(nextRequest("PUT")).get("km").getAsInt());
+    }
+
+    private static String ofCar(String reminder) {
+        return "{\"brand\":\"SEAT\",\"model\":\"Ibiza\",\"reminder\":" + reminder + "}";
+    }
+
+    private static String maintenance(String reminders, String records, String spent) {
+        return "{\"mileage\":{\"km\":null,\"updatedOn\":null},\"reminders\":[" + reminders + "],\"records\":["
+                + records + "],\"spending\":{\"maintenance\":" + spent
+                + ",\"modifications\":100.00,\"total\":145.50}}";
     }
 
     private static String build(String budget, String plannedCost) {

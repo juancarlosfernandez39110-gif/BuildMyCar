@@ -8,6 +8,9 @@ import { CarPage } from './garage/CarPage';
 import { GaragePage } from './garage/GaragePage';
 import { GuidePage } from './homologation/GuidePage';
 import { ProjectHomologationPage } from './homologation/ProjectHomologationPage';
+import { MaintenancePage } from './maintenance/MaintenancePage';
+import { RecordFormPage } from './maintenance/RecordFormPage';
+import { ReminderFormPage } from './maintenance/ReminderFormPage';
 import { ModificationFormPage } from './modification/ModificationFormPage';
 import { CatalogPage } from './part/CatalogPage';
 import { PartFormPage } from './part/PartFormPage';
@@ -55,6 +58,12 @@ export function App() {
         <Route path="/coches/:id/presupuesto" element={<BudgetPage of="car" />} />
         <Route path="/coches/:id/fotos" element={<PhotosPage of="car" />} />
         <Route path="/coches/:id/fotos/nueva" element={<PhotoFormPage of="car" />} />
+        <Route path="/coches/:id/mantenimiento" element={<MaintenancePage />} />
+        <Route path="/coches/:id/mantenimiento/nuevo" element={<RecordFormPage of="car" />} />
+        <Route path="/coches/:id/avisos/nuevo" element={<ReminderFormPage />} />
+        <Route path="/avisos/:id" element={<ReminderFormPage editing />} />
+        <Route path="/avisos/:id/hecho" element={<RecordFormPage of="reminder" />} />
+        <Route path="/mantenimiento/:id" element={<RecordFormPage of="record" />} />
         <Route path="/coches/:id/proyectos/nuevo" element={<ProjectFormPage />} />
         <Route path="/coches/:id/potencia" element={<PowerPage />} />
         <Route path="/coches/:id/potencia/nueva" element={<PowerFormPage />} />

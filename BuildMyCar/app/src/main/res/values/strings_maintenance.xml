@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="maintenance">Mantenimiento</string>
+    <string name="maintenance_nothing">Apunta la ITV, el seguro o el aceite y te avisaremos</string>
+    <string name="maintenance_next">%1$s: %2$s</string>
+    <string name="maintenance_spent">Gastado: %1$s</string>
+    <string name="maintenance_spending">Mantenimiento: %1$s\nModificaciones: %2$s\nTotal gastado en el coche: %3$s</string>
+
+    <string name="maintenance_oil">Cambio de aceite</string>
+    <string name="maintenance_service">Revisión</string>
+    <string name="maintenance_itv">ITV</string>
+    <string name="maintenance_insurance">Seguro</string>
+    <string name="maintenance_road_tax">Impuesto de circulación</string>
+    <string name="maintenance_tyres">Neumáticos</string>
+    <string name="maintenance_brakes">Frenos</string>
+    <string name="maintenance_timing_belt">Correa de distribución</string>
+    <string name="maintenance_battery">Batería</string>
+    <string name="maintenance_repair">Reparación</string>
+    <string name="maintenance_other">Otro</string>
+
+    <string name="maintenance_name">Nombre</string>
+    <string name="maintenance_day">Fecha</string>
+    <string name="maintenance_km">%1$s\u00a0km</string>
+    <string name="invalid_km">Escribe los kilómetros solo con cifras, como 95000</string>
+    <plurals name="maintenance_months">
+        <item quantity="one">%1$d mes</item>
+        <item quantity="many">%1$d meses</item>
+        <item quantity="other">%1$d meses</item>
+    </plurals>
+
+    <!-- Kilómetros -->
+    <string name="mileage">Kilómetros del coche</string>
+    <string name="mileage_missing">Pon los kilómetros</string>
+    <string name="mileage_missing_help">Los necesitamos para los avisos por kilómetros</string>
+    <string name="mileage_updated">Actualizados el %1$s. Toca para ponerlos al día.</string>
+
+    <!-- Avisos -->
+    <string name="reminders">Avisos</string>
+    <string name="reminders_empty">Todavía no hay avisos. Añade la ITV, el seguro o el aceite y te avisaremos un mes o 1.000 km antes.</string>
+    <string name="add_reminder">Añadir aviso</string>
+    <string name="edit_reminder">Editar aviso</string>
+    <string name="reminder_type">Qué toca</string>
+    <string name="reminder_day_help">Pon una fecha, unos kilómetros o las dos cosas. Te avisaremos con lo que llegue antes.</string>
+    <string name="clear_day">Quitar la fecha</string>
+    <string name="reminder_km">Kilómetros (opcional)</string>
+    <string name="reminder_every_months">Se repite cada (meses, opcional)</string>
+    <string name="reminder_every_km">Se repite cada (km, opcional)</string>
+    <string name="reminder_oil_help">Cada coche tiene su intervalo: míralo en el manual o en la etiqueta del último cambio.</string>
+    <string name="reminder_itv_help">La fecha está en la pegatina o en la ficha técnica. En un turismo se pasa cada 2 años entre los 4 y los 10, y cada año después.</string>
+    <string name="reminder_timing_belt_help">Si se rompe puede dañar el motor. El manual dice cada cuánto se cambia.</string>
+    <string name="reminder_overdue">Ya toca</string>
+    <string name="reminder_soon">Pronto</string>
+    <string name="reminder_today">Toca hoy</string>
+    <string name="reminder_due">Toca el %1$s</string>
+    <string name="reminder_was_due">Venció el %1$s</string>
+    <string name="reminder_due_km">A los %1$s</string>
+    <string name="reminder_due_km_left">A los %1$s (faltan %2$s)</string>
+    <string name="reminder_due_km_over">A los %1$s (pasados %2$s)</string>
+    <string name="reminder_repeats">Se repite cada %1$s</string>
+    <string name="reminder_repeats_both">Se repite cada %1$s o %2$s</string>
+    <string name="reminder_of_car">%1$s · %2$s</string>
+    <string name="reminder_done">Ya está hecho</string>
+    <string name="delete_reminder_title">¿Borrar este aviso?</string>
+    <string name="delete_reminder_message">Dejaremos de avisarte. Lo que ya está en el historial no se borra.</string>
+    <string name="notices_off">Las notificaciones están desactivadas</string>
+    <string name="notices_off_help">Toca para activarlas y que el móvil te avise</string>
+
+    <!-- Historial -->
+    <string name="records">Historial</string>
+    <string name="records_empty">Aquí verás lo que ya has hecho y lo que costó.</string>
+    <string name="add_record">Apuntar gasto</string>
+    <string name="edit_record">Editar gasto</string>
+    <string name="record_type">Qué se ha hecho</string>
+    <string name="record_km">Kilómetros del coche ese día (opcional)</string>
+    <string name="record_cost">Coste (€)</string>
+    <string name="record_cost_help">Si no te ha costado nada, pon 0.</string>
+    <string name="delete_record_title">¿Borrar este gasto?</string>
+    <string name="delete_record_message">Dejará de sumar en el gasto del coche. No se puede recuperar.</string>
+</resources>
