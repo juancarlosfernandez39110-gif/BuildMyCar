@@ -32,6 +32,13 @@ Columnas, separadas por punto y coma y con la primera línea sin cambios:
 
 No integrar catálogos ni APIs externas sin comprobar antes disponibilidad y condiciones de licencia, y sin aprobación del propietario. Si se incorporan, será en una fase posterior.
 
+## Lista de deseos
+
+- Cada usuario guarda en su lista piezas del catálogo o personales, sin repetir. Solo la ve él.
+- No cuenta en ningún presupuesto. La lista muestra el precio actual de cada pieza.
+- Al pasar una pieza a un proyecto se crea una modificación planificada, de 1 unidad, con una copia de su precio, y la pieza sale de la lista.
+- Si una pieza se borra, sale también de las listas. Cambiar la marca o el nombre en `parts.csv` equivale a borrarla y crear otra.
+
 ## Reglas
 
 - Las piezas oficiales son de solo lectura para los usuarios.

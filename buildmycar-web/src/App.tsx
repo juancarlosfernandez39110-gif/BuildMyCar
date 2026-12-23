@@ -11,6 +11,8 @@ import { CatalogPage } from './part/CatalogPage';
 import { PartFormPage } from './part/PartFormPage';
 import { PhotoFormPage } from './photo/PhotoFormPage';
 import { PhotosPage } from './photo/PhotosPage';
+import { PowerFormPage } from './power/PowerFormPage';
+import { PowerPage } from './power/PowerPage';
 import { ProjectFormPage } from './project/ProjectFormPage';
 import { ProjectPage } from './project/ProjectPage';
 import { useToken } from './session/session';
@@ -24,6 +26,7 @@ import { ScannedBuildPage } from './social/ScannedBuildPage';
 import { SharingPage } from './social/SharingPage';
 import { Header } from './ui/Header';
 import { Page } from './ui/Page';
+import { WishlistPage } from './wishlist/WishlistPage';
 
 export function App() {
   const token = useToken();
@@ -50,6 +53,9 @@ export function App() {
         <Route path="/coches/:id/fotos" element={<PhotosPage of="car" />} />
         <Route path="/coches/:id/fotos/nueva" element={<PhotoFormPage of="car" />} />
         <Route path="/coches/:id/proyectos/nuevo" element={<ProjectFormPage />} />
+        <Route path="/coches/:id/potencia" element={<PowerPage />} />
+        <Route path="/coches/:id/potencia/nueva" element={<PowerFormPage />} />
+        <Route path="/potencia/:id" element={<PowerFormPage editing />} />
         <Route path="/proyectos/:id" element={<ProjectPage />} />
         <Route path="/proyectos/:id/editar" element={<ProjectFormPage editing />} />
         <Route path="/proyectos/:id/presupuesto" element={<BudgetPage of="project" />} />
@@ -65,6 +71,7 @@ export function App() {
         <Route path="/catalogo" element={<CatalogPage />} />
         <Route path="/catalogo/nueva" element={<PartFormPage />} />
         <Route path="/catalogo/:id" element={<PartFormPage editing />} />
+        <Route path="/deseos" element={<WishlistPage />} />
         <Route path="/explorar" element={<ExplorePage />} />
         <Route path="/builds/:id" element={<BuildPage />} />
         <Route path="/builds/:id/qr" element={<QrPage />} />

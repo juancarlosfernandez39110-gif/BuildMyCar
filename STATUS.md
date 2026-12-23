@@ -12,9 +12,11 @@ Suscripción al Preparador virtual (terminada, pendiente de la revisión del pro
 - [x] Fase 9: perfil público opcional, compartir proyectos, «Explorar» y denuncias, en servidor, app y web.
 - [x] Suscripción a la IA: planes Básico (4,99 €) y Premium (9,99 €) con Google Play. Falta conectarla con una cuenta de Google Play Console.
 - [x] Sugerencias de marca y modelo al añadir un coche, en servidor, app y web, con una lista propia.
+- [x] Potencia por euro: CV antes y después de cada mejora y lo que costó cada uno, en servidor, app y web. Ver `documentation/power-rules.md`.
 - [x] Coche en 3D según la carrocería, con color y carrocería guardados en la cuenta, en la web y en la app. Ver `documentation/car-3d.md`.
 - [x] Diseño «Garaje de noche» en la web y la app: taller con luces ámbar, fotos a todo el ancho y dibujos por categoría.
 - [x] Builds del mismo modelo en la ficha del coche y cartel con QR, en servidor, app y web. Ver `documentation/social.md`.
+- [x] Lista de deseos: guardar piezas y pasarlas a un proyecto, en servidor, app y web.
 - [x] Skills para los agentes en `.claude/skills/`: cerrar fase, nueva pantalla y actualizar catálogo.
 
 ## Siguiente

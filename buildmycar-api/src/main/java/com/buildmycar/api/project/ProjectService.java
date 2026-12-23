@@ -25,6 +25,10 @@ public class ProjectService {
 		return projects.findByCarIdOrderById(carId).stream().map(ProjectResponse::from).toList();
 	}
 
+	public List<ProjectOption> listAll(Long userId) {
+		return projects.findOptions(userId);
+	}
+
 	public ProjectResponse get(Long userId, Long projectId) {
 		return ProjectResponse.from(findOwned(userId, projectId));
 	}

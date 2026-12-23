@@ -75,6 +75,7 @@ Datos del coche: `brand`, `model`, `year` y `engine` son obligatorios; `licenseP
 |---|---|---|
 | `GET /api/cars/{carId}/projects` | — | 200 con los proyectos del coche |
 | `POST /api/cars/{carId}/projects` | `name` | 201 con el proyecto creado |
+| `GET /api/projects` | — | 200 con todos los proyectos del usuario: `id`, `name`, `carBrand` y `carModel`, para elegir uno |
 | `GET /api/projects/{id}` | — | 200 con el proyecto |
 | `PUT /api/projects/{id}` | `name` | 200 con el proyecto actualizado |
 | `DELETE /api/projects/{id}` | — | 204; borra también sus modificaciones, y sus fotos se quedan en el coche |
@@ -115,6 +116,23 @@ La respuesta trae `total` y `categories`: una entrada, con `category` y su propi
 
 Se calculan en cada petición con las reglas de [`budget-rules.md`](../documentation/budget-rules.md). Si el proyecto o el coche no existe o es de otro usuario, responde 404.
 
+## Potencia por euro
+
+| Petición | Datos | Respuesta |
+|---|---|---|
+| `GET /api/cars/{carId}/power-gains` | — | 200 con `total`, `bestId` y `gains`, de la más reciente a la más antigua |
+| `GET /api/cars/{carId}/power-gains/parts` | — | 200 con las modificaciones del coche, para elegir a cuáles se debe una mejora |
+| `POST /api/cars/{carId}/power-gains` | datos de la mejora | 201 con la mejora creada |
+| `GET /api/power-gains/{id}` | — | 200 con la mejora |
+| `PUT /api/power-gains/{id}` | datos de la mejora, completos | 200 con la mejora actualizada |
+| `DELETE /api/power-gains/{id}` | — | 204; las modificaciones no se borran |
+
+- Datos de una mejora: `powerBefore`, `source` (`DYNO`, `MANUFACTURER` o `ESTIMATE`) y `measuredOn` son obligatorios; `powerAfter` y `modificationIds`, opcionales. La potencia va en CV, con un decimal como máximo.
+- Cada mejora trae sus piezas en `parts` y sus cuentas en `result`: `powerBefore`, `powerAfter`, `gain`, `cost`, `costPerHp` y `hpPer100Euros`. Lo que no se puede calcular es `null`. `total` tiene la misma forma, y es `null` si no hay ninguna mejora completa.
+- `bestId` es la mejora con el CV más barato, o `null` si no hay al menos dos que comparar.
+
+Se calculan en cada petición con las reglas de [`power-rules.md`](../documentation/power-rules.md). Lo que no existe o es de otro usuario responde 404.
+
 ## Catálogo de piezas
 
 | Petición | Datos | Respuesta |
@@ -132,6 +150,18 @@ Se calculan en cada petición con las reglas de [`budget-rules.md`](../documenta
 - Añadir una pieza a un proyecto crea una modificación `PLANNED` con una copia de su nombre, categoría y precio. Cambiar o borrar después la pieza no altera el proyecto.
 
 El catálogo se carga desde un archivo al arrancar: ver [`catalog.md`](../documentation/catalog.md).
+
+## Lista de deseos
+
+| Petición | Datos | Respuesta |
+|---|---|---|
+| `GET /api/wishlist` | — | 200 con las piezas guardadas, de la última a la primera |
+| `PUT /api/wishlist/{partId}` | — | 204; guarda la pieza. Si ya estaba, no cambia nada |
+| `DELETE /api/wishlist/{partId}` | — | 204; la quita de la lista, no del catálogo |
+| `POST /api/wishlist/{partId}/move` | `projectId` | 201 con la modificación creada, como al añadir una pieza a un proyecto; la pieza sale de la lista |
+
+- Admite piezas del catálogo y personales. Las reglas están en [`catalog.md`](../documentation/catalog.md).
+- La pieza que no existe, es personal de otro usuario o, al moverla, no está en la lista responde 404. Si el proyecto no vale, la pieza sigue en la lista.
 
 ## Fotos
 

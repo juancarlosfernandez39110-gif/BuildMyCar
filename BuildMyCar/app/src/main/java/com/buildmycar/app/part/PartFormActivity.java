@@ -3,10 +3,12 @@ package com.buildmycar.app.part;
 import com.buildmycar.app.R;
 import com.buildmycar.app.databinding.ActivityPartFormBinding;
 import com.buildmycar.app.modification.ModificationCategory;
+import com.buildmycar.app.network.ApiResult;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.FormActivity;
 import com.buildmycar.app.ui.Numbers;
 import com.buildmycar.app.ui.Screens;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.Map;
 import java.util.stream.Stream;
@@ -33,10 +35,16 @@ public class PartFormActivity extends FormActivity<Part> {
         showCategory();
 
         if (isEditing()) {
+            SaveWishViewModel wishes = ApiViewModel.of(this, SaveWishViewModel.class);
+            wishes.saving.observe(this, result -> showSavedWish(wishes, result));
             binding.toolbar.inflateMenu(R.menu.part);
             binding.toolbar.setOnMenuItemClickListener(item -> {
-                Screens.confirmDelete(this, R.string.delete_part_title, R.string.delete_part_message,
-                        () -> model.delete(id()));
+                if (item.getItemId() == R.id.save_wish) {
+                    wishes.save(id());
+                } else {
+                    Screens.confirmDelete(this, R.string.delete_part_title, R.string.delete_part_message,
+                            () -> model.delete(id()));
+                }
                 return true;
             });
         }
@@ -59,6 +67,16 @@ public class PartFormActivity extends FormActivity<Part> {
         }
         return new Part(text(binding.brand), text(binding.name), model.category,
                 Numbers.parseCost(text(binding.price)), text(binding.url));
+    }
+
+    private void showSavedWish(SaveWishViewModel wishes, ApiResult<Void> result) {
+        if (result.isSuccess()) {
+            wishes.confirm(this);
+        } else if (result.error() != null && !closedByServer(result.error())) {
+            Snackbar.make(binding.content, result.error().message(this), Snackbar.LENGTH_INDEFINITE)
+                    .setAction(R.string.retry, view -> wishes.retry())
+                    .show();
+        }
     }
 
     private void showCategory() {

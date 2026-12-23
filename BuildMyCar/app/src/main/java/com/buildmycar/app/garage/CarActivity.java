@@ -6,6 +6,7 @@ import com.buildmycar.app.R;
 import com.buildmycar.app.budget.BudgetActivity;
 import com.buildmycar.app.car3d.Car3dActivity;
 import com.buildmycar.app.photo.PhotosActivity;
+import com.buildmycar.app.power.PowerActivity;
 import com.buildmycar.app.project.ProjectActivity;
 import com.buildmycar.app.project.ProjectFormActivity;
 import com.buildmycar.app.social.SimilarBuildsSection;
@@ -82,6 +83,8 @@ public class CarActivity extends ListActivity {
     protected void onMenuItem(int itemId) {
         if (itemId == R.id.edit) {
             startActivity(new Intent(this, CarFormActivity.class).putExtra(CarFormActivity.EXTRA_ID, id));
+        } else if (itemId == R.id.power) {
+            startActivity(PowerActivity.ofCar(this, id));
         } else {
             Screens.confirmDelete(this, R.string.delete_car_title, R.string.delete_car_message, this::delete);
         }
