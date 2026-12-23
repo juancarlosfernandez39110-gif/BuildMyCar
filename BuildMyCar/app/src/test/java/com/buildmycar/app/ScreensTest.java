@@ -16,6 +16,7 @@ import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.Looper;
 import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.WebView;
 import android.widget.AutoCompleteTextView;
 import android.widget.CheckBox;
@@ -43,6 +44,8 @@ import com.buildmycar.app.part.CatalogActivity;
 import com.buildmycar.app.part.PartFormActivity;
 import com.buildmycar.app.photo.PhotoFormActivity;
 import com.buildmycar.app.photo.PhotosActivity;
+import com.buildmycar.app.power.PowerActivity;
+import com.buildmycar.app.power.PowerFormActivity;
 import com.buildmycar.app.project.ProjectActivity;
 import com.buildmycar.app.social.BuildActivity;
 import com.buildmycar.app.social.ExploreActivity;
@@ -108,6 +111,13 @@ public class ScreensTest {
             + "\"total\":" + TOTALS + "}]}";
     private static final String NO_TOTALS = "{\"plannedTotal\":0.00,\"spentTotal\":0.00,\"margin\":0.00,"
             + "\"remainingToBuy\":0.00,\"usedPercent\":null}";
+    private static final String POWER_PARTS = "{\"id\":5,\"name\":\"Coilovers\",\"projectName\":\"Stage 1\","
+            + "\"status\":\"INSTALLED\",\"actualTotal\":300.00},{\"id\":6,\"name\":\"Escape\","
+            + "\"projectName\":\"Stage 1\",\"status\":\"PLANNED\",\"actualTotal\":null}";
+    private static final String POWER_RESULT = "{\"powerBefore\":150.5,\"powerAfter\":180.5,\"gain\":30.0,"
+            + "\"cost\":300.00,\"costPerHp\":10.00,\"hpPer100Euros\":10.0}";
+    private static final String POWER_GAIN = "{\"id\":9,\"carId\":7,\"source\":\"DYNO\","
+            + "\"measuredOn\":\"2026-03-14\",\"result\":" + POWER_RESULT + ",\"parts\":[" + POWER_PARTS + "]}";
     private static final String CATALOG_PART = "{\"id\":11,\"brand\":\"Brembo\",\"name\":\"Disco Xtra\","
             + "\"category\":\"BRAKES\",\"price\":64.37,\"priceCheckedOn\":\"2026-12-23\","
             + "\"url\":\"https://example.com/disco\",\"own\":false}";
@@ -368,6 +378,106 @@ public class ScreensTest {
         Activity project = open(ProjectActivity.class, new Intent().putExtra(ProjectActivity.EXTRA_ID, 3L));
 
         waitUntilListContains(project, app.getString(R.string.budget_nothing_planned));
+    }
+
+    @Test
+    public void carOpensItsPowerPerEuro() {
+        Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
+
+        chooseMenu(car, R.id.power);
+
+        assertOpened(car, PowerActivity.class);
+    }
+
+    @Test
+    public void powerShowsWhatEachHorsepowerCost() {
+        respond("GET /api/cars/7/power-gains", 200, "{\"total\":" + POWER_RESULT + ",\"bestId\":9,\"gains\":["
+                + "{\"id\":10,\"carId\":7,\"source\":\"ESTIMATE\",\"measuredOn\":\"2026-05-01\",\"parts\":[],"
+                + "\"result\":{\"powerBefore\":180.5}}," + POWER_GAIN + "]}");
+        Activity power = open(PowerActivity.class, PowerActivity.ofCar(app, 7));
+
+        waitUntilListContains(power, "Coilovers + Escape");
+        waitUntilListContains(power, "En total");
+        waitUntilListContains(power, "Tus CV más baratos");
+        waitUntilListContains(power, "Banco de potencia · 14 de marzo de 2026");
+        waitUntilListContains(power, "150,5 CV → 180,5 CV");
+        waitUntilListContains(power, "+30 CV");
+        waitUntilListContains(power, "10,00\u00a0€");
+        waitUntilListContains(power, "Falta la potencia de después.");
+        row(power, 2).performClick();
+        assertEquals(9, assertOpened(power, PowerFormActivity.class).getLongExtra(PowerFormActivity.EXTRA_ID, 0));
+    }
+
+    @Test
+    public void withoutPowerTheScreenExplainsWhatItIsFor() {
+        respond("GET /api/cars/7/power-gains", 200, "{\"total\":null,\"bestId\":null,\"gains\":[]}");
+        Activity power = open(PowerActivity.class, PowerActivity.ofCar(app, 7));
+
+        waitUntilListContains(power, app.getString(R.string.power_empty));
+    }
+
+    @Test
+    public void powerGainIsSentWithItsParts() {
+        respond("GET /api/cars/7/power-gains/parts", 200, "[" + POWER_PARTS + "]");
+        respond("POST /api/cars/7/power-gains", 201, POWER_GAIN);
+        Activity form = open(PowerFormActivity.class, new Intent().putExtra(PowerFormActivity.EXTRA_PARENT_ID, 7L));
+        ViewGroup parts = form.findViewById(R.id.parts);
+        waitUntil(() -> parts.getChildCount() == 2);
+        assertEquals("Escape\nStage 1 · Planificada · sin coste real",
+                ((CheckBox) parts.getChildAt(1)).getText().toString());
+
+        type(form, R.id.power_before, "150,55");
+        form.findViewById(R.id.save).performClick();
+        assertEquals(app.getString(R.string.invalid_power), errorOf(form, R.id.power_before_layout));
+        assertNull(findRequest("POST"));
+
+        type(form, R.id.power_before, "150,5");
+        parts.getChildAt(0).performClick();
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+
+        JsonObject body = bodyOf(nextRequest("POST"));
+        assertEquals("150.5", body.get("powerBefore").getAsString());
+        assertNull("La de después se puede dejar para más tarde", body.get("powerAfter"));
+        assertEquals("DYNO", body.get("source").getAsString());
+        assertEquals("[5]", body.get("modificationIds").toString());
+    }
+
+    @Test
+    public void rotatingKeepsThePowerAndTheChosenParts() {
+        respond("GET /api/power-gains/9", 200, POWER_GAIN);
+        respond("GET /api/cars/7/power-gains/parts", 200, "[" + POWER_PARTS + "]");
+        ActivityController<PowerFormActivity> controller = Robolectric.buildActivity(PowerFormActivity.class,
+                new Intent().putExtra(PowerFormActivity.EXTRA_ID, 9L)).setup();
+        Activity before = controller.get();
+        waitUntil(() -> ((ViewGroup) before.findViewById(R.id.parts)).getChildCount() == 2);
+        type(before, R.id.power_after, "190");
+        ((ViewGroup) before.findViewById(R.id.parts)).getChildAt(1).performClick();
+
+        controller.recreate();
+        Activity after = controller.get();
+        shadowOf(Looper.getMainLooper()).idle();
+
+        ViewGroup parts = after.findViewById(R.id.parts);
+        assertEquals("150,5", textOf(after, R.id.power_before));
+        assertEquals("190", textOf(after, R.id.power_after));
+        assertEquals("14 de marzo de 2026", textOf(after, R.id.date));
+        assertTrue(((CheckBox) parts.getChildAt(0)).isChecked());
+        assertFalse(((CheckBox) parts.getChildAt(1)).isChecked());
+    }
+
+    @Test
+    public void deletingAPowerGainWarnsFirst() {
+        respond("GET /api/power-gains/9", 200, POWER_GAIN);
+        respond("DELETE /api/power-gains/9", 204, "");
+        Activity form = open(PowerFormActivity.class, new Intent().putExtra(PowerFormActivity.EXTRA_ID, 9L));
+
+        chooseMenu(form, R.id.delete);
+        assertNull("No se borra nada antes de confirmar", findRequest("DELETE"));
+        ShadowDialog.getLatestDialog().findViewById(android.R.id.button1).performClick();
+        waitUntil(form::isFinishing);
+
+        assertNotNull(findRequest("DELETE"));
     }
 
     @Test

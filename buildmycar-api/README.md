@@ -115,6 +115,23 @@ La respuesta trae `total` y `categories`: una entrada, con `category` y su propi
 
 Se calculan en cada petición con las reglas de [`budget-rules.md`](../documentation/budget-rules.md). Si el proyecto o el coche no existe o es de otro usuario, responde 404.
 
+## Potencia por euro
+
+| Petición | Datos | Respuesta |
+|---|---|---|
+| `GET /api/cars/{carId}/power-gains` | — | 200 con `total`, `bestId` y `gains`, de la más reciente a la más antigua |
+| `GET /api/cars/{carId}/power-gains/parts` | — | 200 con las modificaciones del coche, para elegir a cuáles se debe una mejora |
+| `POST /api/cars/{carId}/power-gains` | datos de la mejora | 201 con la mejora creada |
+| `GET /api/power-gains/{id}` | — | 200 con la mejora |
+| `PUT /api/power-gains/{id}` | datos de la mejora, completos | 200 con la mejora actualizada |
+| `DELETE /api/power-gains/{id}` | — | 204; las modificaciones no se borran |
+
+- Datos de una mejora: `powerBefore`, `source` (`DYNO`, `MANUFACTURER` o `ESTIMATE`) y `measuredOn` son obligatorios; `powerAfter` y `modificationIds`, opcionales. La potencia va en CV, con un decimal como máximo.
+- Cada mejora trae sus piezas en `parts` y sus cuentas en `result`: `powerBefore`, `powerAfter`, `gain`, `cost`, `costPerHp` y `hpPer100Euros`. Lo que no se puede calcular es `null`. `total` tiene la misma forma, y es `null` si no hay ninguna mejora completa.
+- `bestId` es la mejora con el CV más barato, o `null` si no hay al menos dos que comparar.
+
+Se calculan en cada petición con las reglas de [`power-rules.md`](../documentation/power-rules.md). Lo que no existe o es de otro usuario responde 404.
+
 ## Catálogo de piezas
 
 | Petición | Datos | Respuesta |

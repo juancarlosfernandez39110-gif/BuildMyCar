@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Potencia por euro -->
+    <string name="power">Potencia por euro</string>
+    <string name="power_empty">Apunta los CV de tu coche antes y después de montar una pieza, por ejemplo con dos pasadas por un banco de potencia. Aquí verás cuánto te ha costado cada CV.</string>
+    <string name="add_power_gain">Añadir mejora</string>
+    <string name="edit_power_gain">Editar mejora</string>
+    <string name="delete_power_gain_title">¿Borrar esta mejora?</string>
+    <string name="delete_power_gain_message">Se borran sus cifras de potencia. Las piezas se quedan en sus proyectos.</string>
+
+    <string name="power_hp">%1$s CV</string>
+    <string name="power_change">%1$s → %2$s</string>
+    <string name="power_unknown">\?</string>
+    <string name="power_total">En total</string>
+    <string name="power_best">Tus CV más baratos</string>
+    <string name="power_no_parts_title">Sin piezas elegidas</string>
+    <string name="power_origin">%1$s · %2$s</string>
+    <string name="power_per_100_euros">Por cada 100 €</string>
+    <string name="power_cost_per_hp">Cada CV te costó</string>
+    <string name="power_cost">Gastado en piezas</string>
+    <string name="power_missing_after">Falta la potencia de después.</string>
+    <string name="power_no_gain">No has ganado potencia, así que no hay CV por euro.</string>
+    <string name="power_missing_parts">Elige las piezas de esta mejora para saber cuánto te costó cada CV.</string>
+    <string name="power_missing_cost">Falta el coste real de alguna pieza. Ponlo en su proyecto, al marcarla como comprada o instalada.</string>
+    <string name="power_free">Las piezas no te han costado nada.</string>
+
+    <string name="power_before">Potencia antes (CV)</string>
+    <string name="power_after">Potencia después (CV)</string>
+    <string name="power_after_help">Puedes dejarla vacía y ponerla cuando la midas.</string>
+    <string name="invalid_power">Escribe una potencia como 150 o 150,5</string>
+    <string name="power_source">¿De dónde salen los CV?</string>
+    <string name="power_source_help">Si es un banco, usa el mismo antes y después, y compara siempre a la rueda o siempre al motor.</string>
+    <string name="power_source_dyno">Banco de potencia</string>
+    <string name="power_source_manufacturer">Datos del fabricante</string>
+    <string name="power_source_estimate">Estimación mía</string>
+    <string name="power_date">Fecha</string>
+    <string name="power_parts">¿Qué piezas dieron esos CV?</string>
+    <string name="power_parts_empty">Este coche todavía no tiene modificaciones. Añádelas a un proyecto y elígelas aquí después.</string>
+    <string name="power_parts_failed">No se han podido cargar las piezas. Pulsa aquí para reintentarlo.</string>
+    <string name="power_part">%1$s\n%2$s · %3$s · %4$s</string>
+    <string name="power_part_unpaid">sin coste real</string>
+</resources>
