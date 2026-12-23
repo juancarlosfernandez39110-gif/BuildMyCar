@@ -83,6 +83,33 @@
     <string name="status_installed">Instalada</string>
     <string name="status_discarded">Descartada</string>
 
+    <!-- Catálogo -->
+    <string name="catalog">Catálogo de piezas</string>
+    <string name="choose_part">Elegir pieza</string>
+    <string name="search_parts">Buscar por marca o pieza</string>
+    <string name="all_categories">Todas</string>
+    <string name="only_own_parts">Solo mis piezas</string>
+    <string name="parts_empty">No hay piezas que coincidan. Prueba con otra búsqueda o crea la tuya.</string>
+    <string name="parts_more">Hay más piezas. Escribe algo más en el buscador para encontrarlas.</string>
+    <string name="own_part">%1$s · Tu pieza</string>
+    <string name="estimated_price">%1$s (estimado)</string>
+    <string name="price_estimated_help">El precio es una estimación. Compruébalo antes de comprar.</string>
+    <string name="price_checked_help">Precio visto en una tienda el %1$s. Puede haber cambiado y depender de tu coche.</string>
+    <string name="open_link">Ver enlace</string>
+    <string name="link_not_opened">No se puede abrir el enlace</string>
+    <string name="close">Cerrar</string>
+    <string name="add_to_project">Añadir al proyecto</string>
+    <string name="from_catalog">Elegir del catálogo</string>
+    <string name="by_hand">Escribirla a mano</string>
+    <string name="add_part">Crear pieza</string>
+    <string name="edit_part">Editar pieza</string>
+    <string name="part_brand">Marca (opcional)</string>
+    <string name="part_name">Nombre</string>
+    <string name="part_price">Precio por unidad (€)</string>
+    <string name="part_url">Enlace (opcional)</string>
+    <string name="delete_part_title">¿Borrar esta pieza?</string>
+    <string name="delete_part_message">Los proyectos donde ya la has añadido no cambian.</string>
+
     <!-- Presupuesto -->
     <string name="budget">Presupuesto</string>
     <string name="budget_of_car">Presupuesto del coche</string>

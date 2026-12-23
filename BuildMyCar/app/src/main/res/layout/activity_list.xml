@@ -19,6 +19,12 @@
         android:indeterminate="true"
         android:visibility="invisible" />
 
+    <!-- Vacío salvo en las pantallas con buscador. -->
+    <FrameLayout
+        android:id="@+id/filters"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/content"
         android:layout_width="match_parent"

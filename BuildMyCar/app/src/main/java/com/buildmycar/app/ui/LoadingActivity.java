@@ -29,6 +29,11 @@ public abstract class LoadingActivity extends SessionActivity {
         binding.toolbar.setNavigationOnClickListener(view -> finish());
     }
 
+    /** Coloca un buscador fijo sobre la lista. */
+    protected final void showFilters(View filters) {
+        binding.filters.addView(filters);
+    }
+
     @Override
     protected void onStart() {
         super.onStart();

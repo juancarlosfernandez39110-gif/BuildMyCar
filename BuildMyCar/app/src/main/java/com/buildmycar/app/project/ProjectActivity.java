@@ -6,11 +6,13 @@ import com.buildmycar.app.R;
 import com.buildmycar.app.budget.BudgetActivity;
 import com.buildmycar.app.modification.Modification;
 import com.buildmycar.app.modification.ModificationFormActivity;
+import com.buildmycar.app.part.CatalogActivity;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.ListActivity;
 import com.buildmycar.app.ui.Numbers;
 import com.buildmycar.app.ui.Row;
 import com.buildmycar.app.ui.Screens;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.math.BigDecimal;
 
@@ -69,8 +71,14 @@ public class ProjectActivity extends ListActivity {
 
     @Override
     protected void addItem() {
-        startActivity(new Intent(this, ModificationFormActivity.class)
-                .putExtra(ModificationFormActivity.EXTRA_PARENT_ID, id));
+        String[] options = {getString(R.string.from_catalog), getString(R.string.by_hand)};
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.add_modification)
+                .setItems(options, (dialog, option) -> startActivity(option == 0
+                        ? CatalogActivity.toAddTo(this, id)
+                        : new Intent(this, ModificationFormActivity.class)
+                                .putExtra(ModificationFormActivity.EXTRA_PARENT_ID, id)))
+                .show();
     }
 
     @Override

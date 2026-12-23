@@ -13,9 +13,12 @@ import android.content.Intent;
 import android.os.Looper;
 import android.view.View;
 import android.widget.AutoCompleteTextView;
+import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.ListView;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -25,6 +28,8 @@ import com.buildmycar.app.garage.CarActivity;
 import com.buildmycar.app.garage.CarFormActivity;
 import com.buildmycar.app.garage.GarageActivity;
 import com.buildmycar.app.modification.ModificationFormActivity;
+import com.buildmycar.app.part.CatalogActivity;
+import com.buildmycar.app.part.PartFormActivity;
 import com.buildmycar.app.project.ProjectActivity;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.gson.JsonObject;
@@ -70,6 +75,13 @@ public class ScreensTest {
             + "\"total\":" + TOTALS + "}]}";
     private static final String NO_TOTALS = "{\"plannedTotal\":0.00,\"spentTotal\":0.00,\"margin\":0.00,"
             + "\"remainingToBuy\":0.00,\"usedPercent\":null}";
+    private static final String CATALOG_PART = "{\"id\":11,\"brand\":\"Brembo\",\"name\":\"Disco Xtra\","
+            + "\"category\":\"BRAKES\",\"price\":64.37,\"priceCheckedOn\":\"2026-12-23\","
+            + "\"url\":\"https://example.com/disco\",\"own\":false}";
+    private static final String ESTIMATED_PART = "{\"id\":12,\"brand\":\"EBC\",\"name\":\"Pastillas\","
+            + "\"category\":\"BRAKES\",\"price\":130.00,\"priceCheckedOn\":null,\"url\":null,\"own\":false}";
+    private static final String OWN_PART = "{\"id\":13,\"brand\":null,\"name\":\"Soporte casero\","
+            + "\"category\":\"OTHER\",\"price\":20.50,\"priceCheckedOn\":null,\"url\":null,\"own\":true}";
 
     private TestApp app;
     private final Map<String, MockResponse> responses = new HashMap<>();
@@ -95,6 +107,8 @@ public class ScreensTest {
         respond("GET /api/modifications/5", 200, MODIFICATION);
         respond("GET /api/cars/7/budget", 200, BUDGET);
         respond("GET /api/projects/3/budget", 200, BUDGET);
+        respondParts(false, CATALOG_PART, ESTIMATED_PART, OWN_PART);
+        respond("GET /api/parts/13", 200, OWN_PART);
     }
 
     @After
@@ -367,6 +381,162 @@ public class ScreensTest {
         waitUntil(() -> textOf(form, R.id.name).equals("Coilovers"));
 
         assertNull(findRequest("PUT"));
+    }
+
+    @Test
+    public void garageOpensTheCatalog() {
+        Activity garage = open(GarageActivity.class, null);
+
+        chooseMenu(garage, R.id.catalog);
+
+        assertOpened(garage, CatalogActivity.class);
+        assertNull("Abrir el catálogo no cierra la sesión", findRequest("POST"));
+    }
+
+    @Test
+    public void catalogTellsCheckedPricesFromEstimates() {
+        Activity catalog = open(CatalogActivity.class, null);
+
+        waitUntilListContains(catalog, "Brembo Disco Xtra");
+        waitUntilListContains(catalog, "130,00\u00a0€ (estimado)");
+        waitUntilListContains(catalog, "Otros · Tu pieza");
+
+        row(catalog, 0).performClick();
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        assertTrue(messageOf(dialog).contains("23/12/2026"));
+        assertFalse("Fuera de un proyecto no se añade nada", isShown(dialog, android.R.id.button1));
+        dialog.findViewById(android.R.id.button3).performClick();
+        shadowOf(Looper.getMainLooper()).idle();
+        assertEquals("https://example.com/disco", shadowOf(catalog).getNextStartedActivity().getDataString());
+
+        row(catalog, 1).performClick();
+        assertTrue(messageOf(ShadowDialog.getLatestDialog()).contains(app.getString(R.string.price_estimated_help)));
+    }
+
+    @Test
+    public void searchSendsTextCategoryAndOwner() {
+        Activity catalog = open(CatalogActivity.class, null);
+        waitUntilListContains(catalog, "Brembo Disco Xtra");
+
+        type(catalog, R.id.search, " disco ñ& ");
+        choose(catalog, R.id.category_filter, 5);
+        ((CheckBox) catalog.findViewById(R.id.only_own)).setChecked(true);
+
+        waitUntil(() -> requests.stream().map(RecordedRequest::getUrl).anyMatch(url ->
+                "disco ñ&".equals(url.queryParameter("search"))
+                        && "BRAKES".equals(url.queryParameter("category"))
+                        && "true".equals(url.queryParameter("own"))));
+    }
+
+    @Test
+    public void searchExplainsEmptyAndCutResults() {
+        respondParts(false);
+        waitUntilListContains(open(CatalogActivity.class, null), app.getString(R.string.parts_empty));
+
+        respondParts(true, CATALOG_PART);
+        waitUntilListContains(open(CatalogActivity.class, null), app.getString(R.string.parts_more));
+    }
+
+    @Test
+    public void rotatingKeepsTheSearch() {
+        ActivityController<CatalogActivity> controller =
+                Robolectric.buildActivity(CatalogActivity.class).setup();
+        type(controller.get(), R.id.search, "disco");
+        choose(controller.get(), R.id.category_filter, 5);
+
+        controller.recreate();
+        Activity after = controller.get();
+        requests.clear();
+        controller.pause().stop().start().resume();
+        waitUntil(() -> findRequest("GET") != null);
+
+        assertEquals("disco", textOf(after, R.id.search));
+        assertEquals("Frenos", textOf(after, R.id.category_filter));
+        assertEquals("disco", nextRequest("GET").getUrl().queryParameter("search"));
+        assertEquals("BRAKES", nextRequest("GET").getUrl().queryParameter("category"));
+    }
+
+    @Test
+    public void projectAddsAPartFromTheCatalog() {
+        respond("POST /api/projects/3/parts", 201, MODIFICATION);
+        Activity project = open(ProjectActivity.class, new Intent().putExtra(ProjectActivity.EXTRA_ID, 3L));
+        chooseOption(project, 0);
+        Activity catalog = open(CatalogActivity.class, assertOpened(project, CatalogActivity.class));
+        waitUntilListContains(catalog, "Brembo Disco Xtra");
+
+        row(catalog, 0).performClick();
+        assertNull("No se añade nada antes de confirmar", findRequest("POST"));
+        ShadowDialog.getLatestDialog().findViewById(android.R.id.button1).performClick();
+        waitUntil(catalog::isFinishing);
+
+        assertEquals(11, bodyOf(nextRequest("POST")).get("partId").getAsLong());
+    }
+
+    @Test
+    public void projectStillAddsModificationsByHand() {
+        Activity project = open(ProjectActivity.class, new Intent().putExtra(ProjectActivity.EXTRA_ID, 3L));
+
+        chooseOption(project, 1);
+
+        assertEquals(3, assertOpened(project, ModificationFormActivity.class)
+                .getLongExtra(ModificationFormActivity.EXTRA_PARENT_ID, 0));
+    }
+
+    @Test
+    public void ownPartCanBeEdited() {
+        respond("PUT /api/parts/13", 200, OWN_PART);
+        Activity catalog = open(CatalogActivity.class, null);
+        waitUntilListContains(catalog, "Soporte casero");
+        row(catalog, 2).performClick();
+        Activity form = open(PartFormActivity.class, assertOpened(catalog, PartFormActivity.class));
+        waitUntil(() -> textOf(form, R.id.price).equals("20,50"));
+
+        type(form, R.id.price, "25");
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+
+        JsonObject body = bodyOf(nextRequest("PUT"));
+        assertEquals("Soporte casero", body.get("name").getAsString());
+        assertEquals("OTHER", body.get("category").getAsString());
+        assertEquals("25", body.get("price").getAsString());
+    }
+
+    @Test
+    public void newPartIsCreated() {
+        respond("POST /api/parts", 201, OWN_PART);
+        Activity catalog = open(CatalogActivity.class, null);
+        catalog.findViewById(R.id.add).performClick();
+        Activity form = open(PartFormActivity.class, assertOpened(catalog, PartFormActivity.class));
+
+        type(form, R.id.name, "Soporte casero");
+        choose(form, R.id.category, 9);
+        type(form, R.id.price, "20,50");
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+
+        JsonObject body = bodyOf(nextRequest("POST"));
+        assertEquals("20.50", body.get("price").getAsString());
+        assertFalse(body.has("brand"));
+    }
+
+    private void respondParts(boolean hasMore, String... parts) {
+        respond("GET /api/parts", 200,
+                "{\"parts\":[" + String.join(",", parts) + "],\"hasMore\":" + hasMore + "}");
+    }
+
+    private static void chooseOption(Activity screen, int option) {
+        screen.findViewById(R.id.add).performClick();
+        ListView options = ((AlertDialog) ShadowDialog.getLatestDialog()).getListView();
+        options.performItemClick(null, option, option);
+    }
+
+    private static String messageOf(Dialog dialog) {
+        return ((TextView) dialog.findViewById(android.R.id.message)).getText().toString();
+    }
+
+    private static boolean isShown(Dialog dialog, int id) {
+        View view = dialog.findViewById(id);
+        return view != null && view.getVisibility() == View.VISIBLE;
     }
 
     private void respond(String request, int status, String body) {

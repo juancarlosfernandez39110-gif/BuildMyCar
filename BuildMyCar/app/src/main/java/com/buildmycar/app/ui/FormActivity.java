@@ -1,6 +1,7 @@
 package com.buildmycar.app.ui;
 
 import android.text.Editable;
+import android.text.method.DigitsKeyListener;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -8,6 +9,7 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 
+import com.buildmycar.app.R;
 import com.buildmycar.app.network.ApiRequest;
 import com.buildmycar.app.network.ApiResult;
 import com.buildmycar.app.session.SessionActivity;
@@ -71,6 +73,21 @@ public abstract class FormActivity<T> extends SessionActivity {
         Editable value = view.getText();
         String text = value == null ? "" : value.toString().trim();
         return text.isEmpty() ? null : text;
+    }
+
+    /** El teclado numérico solo acepta el punto; en España los decimales se escriben con coma. */
+    protected static void acceptCosts(EditText view) {
+        view.setKeyListener(DigitsKeyListener.getInstance("0123456789.,"));
+    }
+
+    /** Marca el campo si no se puede leer. Un importe vacío es legible: si es obligatorio, lo dice la API. */
+    protected final boolean checkCost(EditText view, TextInputLayout layout) {
+        String text = text(view);
+        if (text == null || Numbers.parseCost(text) != null) {
+            return true;
+        }
+        layout.setError(getString(R.string.invalid_cost));
+        return false;
     }
 
     private void load() {

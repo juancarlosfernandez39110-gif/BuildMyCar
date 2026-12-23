@@ -9,7 +9,7 @@ El modelo evolucionará por fases: crear cada tabla solo cuando su fase la neces
 - Fase 2: cars
 - Fase 3: projects, modifications
 - Fase 4: (sin tablas nuevas; cálculos sobre modifications)
-- Fase 5: part_brands, parts, user_parts (o parts con propietario opcional)
+- Fase 5: parts (con propietario opcional; la marca es un texto de la pieza)
 - Fase 6: photos
 - Fase 9: tablas sociales (por definir)
 
@@ -19,7 +19,7 @@ El modelo evolucionará por fases: crear cada tabla solo cuando su fase la neces
 - Al borrar un coche se borran sus proyectos, y al borrar un proyecto, sus modificaciones. La app avisa antes.
 - Categorías de una modificación (lista fija): ENGINE, EXHAUST, TRANSMISSION, SUSPENSION, BRAKES, WHEELS, EXTERIOR, INTERIOR, ELECTRONICS, OTHER.
 - Importes en `DECIMAL`.
-- Una modificación creada desde una pieza del catálogo guarda snapshot del precio aplicado.
+- Una modificación creada desde una pieza copia su nombre, categoría y precio, y no queda enlazada a ella.
 - Piezas del catálogo oficial: sin propietario y de solo lectura para usuarios. Piezas personales: con propietario.
 - Estados de una modificación: PLANNED, PURCHASED, INSTALLED, DISCARDED. Al descartar se conserva el coste real, pero no el estado anterior.
 - Índices solo cuando estén justificados.

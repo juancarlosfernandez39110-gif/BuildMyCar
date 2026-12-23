@@ -3,6 +3,7 @@ package com.buildmycar.app.ui;
 import android.view.View;
 
 import androidx.annotation.MenuRes;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.recyclerview.widget.ConcatAdapter;
 
@@ -21,28 +22,34 @@ public abstract class ListActivity extends LoadingActivity {
     private final TextAdapter header = new TextAdapter();
     private final BudgetAdapter budget = new BudgetAdapter(this::openBudget);
     private final RowAdapter rows = new RowAdapter(this::openItem);
-    private final TextAdapter emptyMessage = new TextAdapter();
+    private final TextAdapter footer = new TextAdapter();
 
     protected abstract void openItem(long id);
 
     protected abstract void addItem();
 
-    protected abstract void onMenuItem(int itemId);
+    /** Solo se llama en las pantallas con menú. */
+    protected void onMenuItem(int itemId) {
+    }
 
     /** Solo se llama en las pantallas que muestran un presupuesto. */
     protected void openBudget() {
     }
 
     protected final void createList(@MenuRes int menu, @StringRes int addText) {
-        createContent(new ConcatAdapter(header, budget, rows, emptyMessage));
-        binding.add.setVisibility(View.VISIBLE);
-        binding.add.setText(addText);
-        binding.add.setOnClickListener(view -> addItem());
+        createList(addText);
         binding.toolbar.inflateMenu(menu);
         binding.toolbar.setOnMenuItemClickListener(item -> {
             onMenuItem(item.getItemId());
             return true;
         });
+    }
+
+    protected final void createList(@StringRes int addText) {
+        createContent(new ConcatAdapter(header, budget, rows, footer));
+        binding.add.setVisibility(View.VISIBLE);
+        binding.add.setText(addText);
+        binding.add.setOnClickListener(view -> addItem());
     }
 
     protected final void hideBackButton() {
@@ -61,9 +68,17 @@ public abstract class ListActivity extends LoadingActivity {
 
     protected final <T> void observeList(ApiRequest<List<T>> request, @StringRes int emptyText,
             Function<T, Row> toRow) {
-        observe(request, this::load, items -> {
-            rows.submitList(items.stream().map(toRow).collect(Collectors.toList()));
-            emptyMessage.setText(items.isEmpty() ? getString(emptyText) : null);
+        observe(request, this::load, items -> showRows(items.stream().map(toRow).collect(Collectors.toList()),
+                items.isEmpty() ? getString(emptyText) : null, false));
+    }
+
+    /** El mensaje, si lo hay, va debajo de las filas. */
+    protected final void showRows(List<Row> items, @Nullable String message, boolean scrollToTop) {
+        rows.submitList(items, () -> {
+            if (scrollToTop) {
+                binding.list.scrollToPosition(0);
+            }
         });
+        footer.setText(message);
     }
 }

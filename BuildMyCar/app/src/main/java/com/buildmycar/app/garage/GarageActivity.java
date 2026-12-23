@@ -3,6 +3,7 @@ package com.buildmycar.app.garage;
 import android.content.Intent;
 
 import com.buildmycar.app.R;
+import com.buildmycar.app.part.CatalogActivity;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.ListActivity;
 import com.buildmycar.app.ui.Row;
@@ -41,6 +42,10 @@ public class GarageActivity extends ListActivity {
 
     @Override
     protected void onMenuItem(int itemId) {
-        model.logout();
+        if (itemId == R.id.catalog) {
+            startActivity(new Intent(this, CatalogActivity.class));
+        } else {
+            model.logout();
+        }
     }
 }
