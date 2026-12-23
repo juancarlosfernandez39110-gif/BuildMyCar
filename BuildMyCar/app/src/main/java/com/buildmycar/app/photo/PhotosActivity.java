@@ -14,6 +14,7 @@ import com.buildmycar.app.R;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.LoadingActivity;
 import com.buildmycar.app.ui.TextAdapter;
+import com.buildmycar.app.video.VideoActivity;
 
 import java.util.List;
 
@@ -43,6 +44,9 @@ public class PhotosActivity extends LoadingActivity {
         model = ApiViewModel.of(this, PhotosViewModel.class);
         createContent(new ConcatAdapter(comparison, photos, footer));
         setTitle(getString(R.string.photos));
+        if (!isOfCar()) {
+            createMenu(R.menu.photos);
+        }
         // El selector del sistema solo da acceso a la foto elegida, así que no hace falta pedir ningún permiso.
         showAddButton(R.string.add_photo, () -> picker.launch(new PickVisualMediaRequest.Builder()
                 .setMediaType(PickVisualMedia.ImageOnly.INSTANCE)
@@ -57,6 +61,12 @@ public class PhotosActivity extends LoadingActivity {
         } else {
             model.loadProject(parentId());
         }
+    }
+
+    /** La única opción es crear el vídeo. */
+    @Override
+    protected void onMenuItem(int itemId) {
+        startActivity(VideoActivity.of(this, parentId()));
     }
 
     private void showPhotos(List<Photo> items) {
