@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
-import { car, fakeApi, open, totals } from '../test/fakeApi';
+import { car, fakeApi, open, reply, totals } from '../test/fakeApi';
 import { bodyOf } from './bodyOf';
 
 const scene = vi.hoisted(() => ({ showCar: vi.fn() }));
@@ -14,13 +14,12 @@ const brands = [
 const view = { setPaint: vi.fn(), turn: vi.fn(), dispose: vi.fn() };
 
 beforeEach(() => {
-  localStorage.clear();
   vi.clearAllMocks();
   scene.showCar.mockReturnValue(view);
 });
 
 function openCar(answers = {}) {
-  fakeApi({
+  const calls = fakeApi({
     'GET /cars/1': car,
     'GET /cars/1/projects': [],
     'GET /cars/1/budget': { total: totals, categories: [] },
@@ -28,6 +27,7 @@ function openCar(answers = {}) {
     ...answers,
   });
   open('/coches/1');
+  return calls;
 }
 
 const shown = () => scene.showCar.mock.calls.map(([, body]) => body);
@@ -40,20 +40,37 @@ test('reconoce el modelo aunque se escriba de otra forma', () => {
   expect(bodyOf({ brand: 'Otra', model: 'C4' }, brands)).toBe('SEDAN');
 });
 
-test('un coche sin foto se ve en 3D, y recuerda el color y la carrocería', async () => {
-  openCar();
+test('un coche sin foto se ve en 3D, y el color y la carrocería se guardan en la cuenta', async () => {
+  const calls = openCar({ 'PUT /cars/1/look': car });
   await waitFor(() => expect(shown()).toEqual(['COUPE']));
   await userEvent.click(screen.getByRole('button', { name: 'Rojo' }));
   expect(view.setPaint).toHaveBeenCalledWith('#9c1c18');
   await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Carrocería' }), 'Familiar');
   await waitFor(() => expect(shown()).toEqual(['COUPE', 'ESTATE']));
   expect(view.dispose).toHaveBeenCalledTimes(1);
+  await waitFor(() =>
+    expect(calls.filter(({ method }) => method === 'PUT').map(({ body }) => body)).toEqual([
+      { color: 'RED', body: null },
+      { color: 'RED', body: 'ESTATE' },
+    ]),
+  );
 
   await userEvent.click(screen.getByRole('button', { name: 'Foto' }));
   screen.getByRole('link', { name: 'Añadir la primera foto' });
   await userEvent.click(screen.getByRole('button', { name: '3D' }));
   await waitFor(() => expect(shown()).toHaveLength(3));
   expect(scene.showCar.mock.lastCall).toMatchObject([expect.anything(), 'ESTATE', { color: '#9c1c18' }]);
+});
+
+test('usa el aspecto guardado, y avisa si un cambio no se guarda', async () => {
+  openCar({
+    'GET /cars/1': { ...car, color: 'GREEN', body: 'SUV' },
+    'PUT /cars/1/look': () => reply(500, {}),
+  });
+  await waitFor(() => expect(shown()).toEqual(['SUV']));
+  expect(scene.showCar.mock.lastCall?.[2]).toMatchObject({ color: '#1d4a34' });
+  await userEvent.click(screen.getByRole('button', { name: 'Negro' }));
+  expect((await screen.findByRole('alert')).textContent).toContain('No se ha guardado el cambio.');
 });
 
 test('un coche con foto empieza por la foto', async () => {
