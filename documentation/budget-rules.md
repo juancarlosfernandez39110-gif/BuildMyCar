@@ -4,15 +4,20 @@
 
 - Coste previsto: lo que el usuario estima gastar.
 - Coste real: lo que finalmente pagó (puede estar vacío mientras no se compre).
+- El coste real es obligatorio para pasar una modificación a PURCHASED o INSTALLED, y no se puede vaciar mientras siga en uno de esos estados. Puede ser 0 (por ejemplo, una pieza regalada). Se valida en el backend.
 - Cantidad: número de unidades (por defecto 1).
 
 ## Totales
 
 - Total previsto = suma de (coste previsto × cantidad) de las modificaciones no descartadas.
-- Total gastado = suma de (coste real × cantidad) de las modificaciones compradas o instaladas.
-- Restante = total previsto − total gastado.
+- Total gastado = suma de (coste real × cantidad) de las modificaciones compradas o instaladas, y de las descartadas que tengan coste real (lo ya pagado sigue contando).
+- Margen del presupuesto = total previsto − total gastado. Puede ser negativo.
+- Falta por comprar = suma de (coste previsto × cantidad) de las modificaciones en estado PLANNED.
+- Mostrar siempre los dos datos juntos, con esos nombres; no usar "restante" a secas.
 - % usado = total gastado / total previsto × 100. Nunca dividir entre cero.
 - Totales por proyecto, por categoría y por coche.
+
+Ejemplo: dos piezas previstas a 100 € y una de ellas comprada por 150 €. Total previsto 200 €, total gastado 150 €, margen del presupuesto 50 €, falta por comprar 100 €. Como falta por comprar supera al margen en 50 €, el proyecto acabará 50 € por encima de lo previsto.
 
 ## Técnicas
 
