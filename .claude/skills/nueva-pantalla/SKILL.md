@@ -38,10 +38,12 @@ Lee el ejemplo antes de escribir. Las bases ya resuelven la carga, los errores, 
 
 ## 4. Diseño
 
-- Fondo negro y ámbar `#FFB300` para botones, enlaces y barras. Siempre oscuro, sin versión clara.
+- Estilo «Garaje de noche», elegido por el propietario: un taller negro con luces ámbar `#FFB300`. Siempre oscuro, sin versión clara. No pongas un fondo propio a la pantalla: taparía la luz de `app_background`.
+- Títulos con la letra Saira, que ya llevan los estilos de título del tema.
+- Las piezas y modificaciones llevan el dibujo de su categoría (`ModificationCategory.icon`), y los porcentajes, la barra `SegmentedBar`.
 - Usa los colores del tema (`?attr/colorPrimary`, `?attr/colorError`...) o de `values/colors.xml`. No escribas códigos de color en los layouts.
 - Usa los componentes Material y los estilos de `values/themes.xml`.
-- Las fotos del coche son las protagonistas: no las tapes ni las reduzcas para meter más texto.
+- Las fotos del coche son las protagonistas: solo el nombre puede ir encima, abajo y sobre `photo_scrim`. No las tapes ni las reduzcas para meter más texto.
 - El logotipo no está decidido: no lo inventes.
 
 ## 5. Pruebas

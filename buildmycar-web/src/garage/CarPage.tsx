@@ -29,6 +29,14 @@ export function CarPage() {
   return (
     <Page
       title={carName(car)}
+      subtitle={`${car.year} · ${car.engine}`}
+      cover={
+        <Cover
+          photoId={car.coverPhotoId}
+          name={carName(car)}
+          to={car.coverPhotoId === null ? `/coches/${id}/fotos/nueva` : `/coches/${id}/fotos`}
+        />
+      }
       back={{ to: '/', label: 'Mi garaje' }}
       actions={
         <>
@@ -46,11 +54,6 @@ export function CarPage() {
         </>
       }
     >
-      <Cover
-        photoId={car.coverPhotoId}
-        name={carName(car)}
-        to={car.coverPhotoId === null ? `/coches/${id}/fotos/nueva` : `/coches/${id}/fotos`}
-      />
       <div className="columns">
         <section>
           <div className="section-head">
@@ -75,13 +78,12 @@ export function CarPage() {
           )}
         </section>
         <aside>
-          <div className="car-data">
-            <p>
-              {car.year} · {car.engine}
-            </p>
-            {car.licensePlate && <p>{car.licensePlate}</p>}
-            {car.notes && <p className="notes">{car.notes}</p>}
-          </div>
+          {(car.licensePlate || car.notes) && (
+            <div className="car-data">
+              {car.licensePlate && <p className="plate">{car.licensePlate}</p>}
+              {car.notes && <p className="notes">{car.notes}</p>}
+            </div>
+          )}
           <BudgetSummary budget={budget} to={`/coches/${id}/presupuesto`} />
         </aside>
       </div>

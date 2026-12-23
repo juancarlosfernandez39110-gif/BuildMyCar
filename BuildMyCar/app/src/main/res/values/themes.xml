@@ -3,7 +3,7 @@
     <!-- Siempre oscuro, sea cual sea el modo del móvil: el fondo negro es parte de la marca. -->
     <style name="Theme.BuildMyCar" parent="Theme.Material3.Dark.NoActionBar">
         <item name="android:colorBackground">@color/background</item>
-        <item name="android:windowBackground">@color/background</item>
+        <item name="android:windowBackground">@drawable/app_background</item>
         <item name="colorPrimary">@color/accent</item>
         <item name="colorOnPrimary">@color/on_accent</item>
         <item name="colorPrimaryContainer">@color/accent</item>
@@ -29,27 +29,42 @@
         <item name="colorError">@color/error</item>
         <item name="textAppearanceTitleLarge">@style/TextAppearance.BuildMyCar.TitleLarge</item>
         <item name="textAppearanceTitleMedium">@style/TextAppearance.BuildMyCar.TitleMedium</item>
+        <item name="toolbarStyle">@style/Widget.BuildMyCar.Toolbar</item>
+        <item name="materialButtonStyle">@style/Widget.BuildMyCar.Button</item>
         <item name="materialCardViewFilledStyle">@style/Widget.BuildMyCar.Card</item>
     </style>
 
-    <!-- Títulos estrechos y en negrita, con la letra que ya trae Android. -->
+    <!-- Títulos anchos y en negrita, con la letra Saira (gratuita, licencia en assets/licenses). -->
     <style name="TextAppearance.BuildMyCar.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
-        <item name="fontFamily">sans-serif-condensed</item>
-        <item name="android:fontFamily">sans-serif-condensed</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textSize">26sp</item>
+        <item name="fontFamily">@font/saira_bold</item>
+        <item name="android:fontFamily">@font/saira_bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">24sp</item>
     </style>
 
     <style name="TextAppearance.BuildMyCar.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
-        <item name="fontFamily">sans-serif-condensed</item>
-        <item name="android:fontFamily">sans-serif-condensed</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textSize">19sp</item>
+        <item name="fontFamily">@font/saira_bold</item>
+        <item name="android:fontFamily">@font/saira_bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">17sp</item>
     </style>
 
     <style name="Widget.BuildMyCar.Card" parent="Widget.Material3.CardView.Filled">
         <item name="cardBackgroundColor">@color/surface</item>
+        <item name="strokeColor">@color/edge</item>
+        <item name="strokeWidth">1dp</item>
     </style>
+
+    <!-- Transparente, para que se vea la luz del fondo. -->
+    <style name="Widget.BuildMyCar.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="Widget.BuildMyCar.Button" parent="Widget.Material3.Button">
+        <item name="shapeAppearance">@style/ShapeAppearance.BuildMyCar.Button</item>
+    </style>
+
+    <style name="ShapeAppearance.BuildMyCar.Button" parent="ShapeAppearance.Material3.Corner.Small" />
 
     <style name="Widget.BuildMyCar.StageButton" parent="Widget.Material3.Button.OutlinedButton">
         <item name="backgroundTint">@color/stage_background</item>
