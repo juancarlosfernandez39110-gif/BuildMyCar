@@ -110,7 +110,20 @@
     <string name="part_price">Precio por unidad (€)</string>
     <string name="part_url">Enlace (opcional)</string>
     <string name="delete_part_title">¿Borrar esta pieza?</string>
-    <string name="delete_part_message">Los proyectos donde ya la has añadido no cambian.</string>
+    <string name="delete_part_message">También saldrá de tu lista de deseos. Los proyectos donde ya la has añadido no cambian.</string>
+
+    <!-- Lista de deseos -->
+    <string name="wishlist">Lista de deseos</string>
+    <string name="wishlist_help">No cuenta en tus presupuestos hasta que pasas una pieza a un proyecto.</string>
+    <string name="wishlist_empty">Tu lista está vacía. Abre una pieza del catálogo y guárdala aquí.</string>
+    <string name="find_parts">Buscar piezas</string>
+    <string name="save_wish">Guardar en la lista de deseos</string>
+    <string name="wish_saved">Guardada en tu lista de deseos</string>
+    <string name="move_wish">Pasar a un proyecto</string>
+    <string name="remove_wish">Quitar de la lista</string>
+    <string name="project_option">%1$s %2$s · %3$s</string>
+    <string name="no_projects_title">Todavía no tienes proyectos</string>
+    <string name="no_projects_message">Crea antes uno en la ficha de tu coche.</string>
 
     <!-- ITV y homologación -->
     <string name="homologation">ITV y homologación</string>

@@ -39,6 +39,11 @@ public class ProjectController {
 		return projects.create(userId, carId, request);
 	}
 
+	@GetMapping("/projects")
+	public List<ProjectOption> listAll(@CurrentUserId Long userId) {
+		return projects.listAll(userId);
+	}
+
 	@GetMapping("/projects/{id}")
 	public ProjectResponse get(@CurrentUserId Long userId, @PathVariable Long id) {
 		return projects.get(userId, id);

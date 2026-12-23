@@ -15,6 +15,7 @@ Suscripción al Preparador virtual (terminada, pendiente de la revisión del pro
 - [x] Guía de ITV y homologación por tipo de pieza, en servidor, app y web, basada en el Manual de Reformas vigente. Ver `documentation/homologation.md`.
 - [x] Coche en 3D según la carrocería, con color y carrocería guardados en la cuenta, en la web y en la app. Ver `documentation/car-3d.md`.
 - [x] Diseño «Garaje de noche» en la web y la app: taller con luces ámbar, fotos a todo el ancho y dibujos por categoría.
+- [x] Lista de deseos: guardar piezas y pasarlas a un proyecto, en servidor, app y web.
 - [x] Skills para los agentes en `.claude/skills/`: cerrar fase, nueva pantalla y actualizar catálogo.
 
 ## Siguiente

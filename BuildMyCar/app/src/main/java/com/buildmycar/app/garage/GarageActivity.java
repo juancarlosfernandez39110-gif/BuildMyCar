@@ -5,6 +5,7 @@ import android.content.Intent;
 import com.buildmycar.app.R;
 import com.buildmycar.app.homologation.HomologationActivity;
 import com.buildmycar.app.part.CatalogActivity;
+import com.buildmycar.app.part.WishlistActivity;
 import com.buildmycar.app.social.ExploreActivity;
 import com.buildmycar.app.social.OwnProfileActivity;
 import com.buildmycar.app.subscription.SubscriptionActivity;
@@ -51,6 +52,8 @@ public class GarageActivity extends ListActivity {
             startActivity(new Intent(this, CatalogActivity.class));
         } else if (itemId == R.id.homologation) {
             startActivity(HomologationActivity.guide(this));
+        } else if (itemId == R.id.wishlist) {
+            startActivity(new Intent(this, WishlistActivity.class));
         } else if (itemId == R.id.explore) {
             startActivity(new Intent(this, ExploreActivity.class));
         } else if (itemId == R.id.own_profile) {

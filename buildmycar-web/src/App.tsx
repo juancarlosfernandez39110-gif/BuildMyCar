@@ -24,6 +24,7 @@ import { ProfilePage } from './social/ProfilePage';
 import { SharingPage } from './social/SharingPage';
 import { Header } from './ui/Header';
 import { Page } from './ui/Page';
+import { WishlistPage } from './wishlist/WishlistPage';
 
 export function App() {
   const token = useToken();
@@ -62,6 +63,7 @@ export function App() {
         <Route path="/catalogo/nueva" element={<PartFormPage />} />
         <Route path="/catalogo/:id" element={<PartFormPage editing />} />
         <Route path="/homologacion" element={<GuidePage />} />
+        <Route path="/deseos" element={<WishlistPage />} />
         <Route path="/explorar" element={<ExplorePage />} />
         <Route path="/builds/:id" element={<BuildPage />} />
         <Route path="/perfiles/:username" element={<ProfilePage />} />

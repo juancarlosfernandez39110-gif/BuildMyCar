@@ -11,6 +11,7 @@ import { LoadState, Page } from '../ui/Page';
 import { useLoad } from '../ui/useLoad';
 import { useRouteId } from '../ui/useRouteId';
 import { useSubmit } from '../ui/useSubmit';
+import { SaveWish } from '../wishlist/SaveWish';
 
 const SEARCH_DELAY_MS = 300;
 
@@ -146,7 +147,7 @@ export function CatalogPage({ choosing }: { choosing?: boolean }) {
   );
 }
 
-function PartSummary({ part }: { part: Part }) {
+export function PartSummary({ part }: { part: Part }) {
   return (
     <>
       <CategoryIcon category={part.category} />
@@ -160,18 +161,9 @@ function PartSummary({ part }: { part: Part }) {
   );
 }
 
-function PartDialog({ part, projectId, onClose }: { part: Part; projectId?: number; onClose: () => void }) {
-  const navigate = useNavigate();
-  const { busy, error, run } = useSubmit();
-
-  const add = () =>
-    run(async () => {
-      await api.post(`/projects/${projectId}/parts`, { partId: part.id });
-      navigate(`/proyectos/${projectId}`, { replace: true });
-    });
-
+export function PartDetails({ part }: { part: Part }) {
   return (
-    <Dialog title={partName(part)} onClose={() => !busy && onClose()}>
+    <>
       <p>
         {CATEGORIES[part.category]}
         <br />
@@ -192,6 +184,23 @@ function PartDialog({ part, projectId, onClose }: { part: Part; projectId?: numb
         </p>
       )}
       <PartHomologation name={partName(part)} />
+    </>
+  );
+}
+
+function PartDialog({ part, projectId, onClose }: { part: Part; projectId?: number; onClose: () => void }) {
+  const navigate = useNavigate();
+  const { busy, error, run } = useSubmit();
+
+  const add = () =>
+    run(async () => {
+      await api.post(`/projects/${projectId}/parts`, { partId: part.id });
+      navigate(`/proyectos/${projectId}`, { replace: true });
+    });
+
+  return (
+    <Dialog title={partName(part)} onClose={() => !busy && onClose()}>
+      <PartDetails part={part} />
       {error && (
         <p className="error" role="alert">
           {error}
@@ -201,7 +210,9 @@ function PartDialog({ part, projectId, onClose }: { part: Part; projectId?: numb
         <button className="button button-quiet" onClick={onClose} disabled={busy}>
           Cerrar
         </button>
-        {projectId !== undefined && (
+        {projectId === undefined ? (
+          <SaveWish partId={part.id} />
+        ) : (
           <button className="button" onClick={add} disabled={busy}>
             Añadir al proyecto
           </button>

@@ -36,6 +36,7 @@ public class CatalogActivity extends ListActivity {
     private final Runnable search = this::load;
     private ViewPartFiltersBinding filters;
     private CatalogViewModel model;
+    private SaveWishViewModel wishes;
     private List<Part> parts = List.of();
     @Nullable
     private AlertDialog openPart;
@@ -48,12 +49,14 @@ public class CatalogActivity extends ListActivity {
     @Override
     protected void createScreen() {
         model = ApiViewModel.of(this, CatalogViewModel.class);
+        wishes = ApiViewModel.of(this, SaveWishViewModel.class);
         createList(R.string.add_part);
         setTitle(getString(isChoosing() ? R.string.choose_part : R.string.catalog));
         createFilters();
         observe(model.parts, this::load, this::showParts);
         observe(model.adding, () -> model.retryAdd(projectId()), modification -> finish());
         model.homologation.observe(this, this::showHomologation);
+        observe(wishes.saving, wishes::retry, nothing -> wishes.confirm(this));
     }
 
     private void createFilters() {
@@ -97,19 +100,21 @@ public class CatalogActivity extends ListActivity {
         parts = result.parts();
         String message = parts.isEmpty() ? getString(R.string.parts_empty)
                 : result.hasMore() ? getString(R.string.parts_more) : null;
-        showRows(parts.stream().map(this::toRow).collect(Collectors.toList()), message, model.filtersChanged);
+        showRows(parts.stream().map(part -> toRow(this, part)).collect(Collectors.toList()), message,
+                model.filtersChanged);
         model.filtersChanged = false;
     }
 
-    private Row toRow(Part part) {
-        String category = getString(part.category().label);
-        return new Row(part.id(), part.fullName(), part.isOwn() ? getString(R.string.own_part, category) : category,
-                priceOf(part), part.category().icon);
+    static Row toRow(Context context, Part part) {
+        String category = context.getString(part.category().label);
+        return new Row(part.id(), part.fullName(),
+                part.isOwn() ? context.getString(R.string.own_part, category) : category,
+                priceOf(context, part), part.category().icon);
     }
 
-    private String priceOf(Part part) {
+    private static String priceOf(Context context, Part part) {
         String price = Numbers.formatCost(part.price());
-        return part.isEstimated() ? getString(R.string.estimated_price, price) : price;
+        return part.isEstimated() ? context.getString(R.string.estimated_price, price) : price;
     }
 
     @Override
@@ -131,16 +136,18 @@ public class CatalogActivity extends ListActivity {
     private void showPart(Part part) {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(part.fullName())
-                .setMessage(describe(part))
+                .setMessage(describe(this, part))
                 .setNegativeButton(R.string.close, null);
         if (part.url() != null) {
-            dialog.setNeutralButton(R.string.open_link, (view, which) -> openLink(part.url()));
+            dialog.setNeutralButton(R.string.open_link, (view, which) -> openLink(this, part.url()));
         }
         if (isChoosing()) {
             dialog.setPositiveButton(R.string.add_to_project,
                     (view, which) -> model.add(projectId(), part.id()));
+        } else {
+            dialog.setPositiveButton(R.string.save_wish, (view, which) -> wishes.save(part.id()));
         }
-        openPartText = describe(part);
+        openPartText = describe(this, part);
         openPart = dialog.show();
         model.loadHomologation(part);
     }
@@ -154,19 +161,20 @@ public class CatalogActivity extends ListActivity {
         }
     }
 
-    private String describe(Part part) {
-        String text = getString(part.category().label) + "\n" + priceOf(part);
+    static String describe(Context context, Part part) {
+        String text = context.getString(part.category().label) + "\n" + priceOf(context, part);
         if (part.priceCheckedOn() != null) {
-            return text + "\n\n" + getString(R.string.price_checked_help, DATE.format(part.priceCheckedOn()));
+            return text + "\n\n"
+                    + context.getString(R.string.price_checked_help, DATE.format(part.priceCheckedOn()));
         }
-        return part.isEstimated() ? text + "\n\n" + getString(R.string.price_estimated_help) : text;
+        return part.isEstimated() ? text + "\n\n" + context.getString(R.string.price_estimated_help) : text;
     }
 
-    private void openLink(String url) {
+    static void openLink(Context context, String url) {
         try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            context.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
         } catch (ActivityNotFoundException ex) {
-            Toast.makeText(this, R.string.link_not_opened, Toast.LENGTH_LONG).show();
+            Toast.makeText(context, R.string.link_not_opened, Toast.LENGTH_LONG).show();
         }
     }
 
