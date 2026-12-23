@@ -228,6 +228,7 @@ textarea {
   .studio-ceiling {
     position: absolute;
     top: 0;
+    height: auto;
   }
 
   .studio-car {
