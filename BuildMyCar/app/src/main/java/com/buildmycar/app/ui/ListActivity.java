@@ -21,9 +21,12 @@ public abstract class ListActivity extends LoadingActivity {
     private final CoverAdapter cover = new CoverAdapter(this::openPhotos);
     private final TextAdapter header = new TextAdapter();
     private final BudgetAdapter budget = new BudgetAdapter(this::openBudget);
+    private final RowAdapter above = new RowAdapter(this::openShortcut);
     private final RowAdapter rows = new RowAdapter(this::openItem);
     private final TextAdapter footer = new TextAdapter();
-    private final ConcatAdapter content = new ConcatAdapter(cover, header, budget, rows, footer);
+    private final RowAdapter below = new RowAdapter(this::openShortcut);
+    private final ConcatAdapter content =
+            new ConcatAdapter(cover, header, budget, above, rows, footer, below);
 
     protected abstract void openItem(long id);
 
@@ -35,6 +38,10 @@ public abstract class ListActivity extends LoadingActivity {
 
     /** Solo se llama en las pantallas con foto de portada. */
     protected void openPhotos() {
+    }
+
+    /** Solo se llama en las pantallas con filas propias encima o debajo de la lista. */
+    protected void openShortcut(long id) {
     }
 
     protected final void createList(@MenuRes int menu, @StringRes int addText) {
@@ -68,6 +75,16 @@ public abstract class ListActivity extends LoadingActivity {
 
     protected final void setHeader(@Nullable String text) {
         header.setText(text);
+    }
+
+    /** Filas sobre la lista que abren otra cosa, como un aviso. */
+    protected final void showAbove(List<Row> items) {
+        above.submitList(items);
+    }
+
+    /** Como las anteriores, pero al final: no empujan la lista hacia abajo. */
+    protected final void showBelow(List<Row> items) {
+        below.submitList(items);
     }
 
     /** Muestra el total sobre la lista, en cuanto hay alguna modificación. */

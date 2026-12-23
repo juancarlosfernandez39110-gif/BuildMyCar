@@ -15,11 +15,12 @@ El modelo evolucionará por fases: crear cada tabla solo cuando su fase la neces
 - Lista de deseos: wishlist_items (piezas que quiere cada usuario; reglas en `catalog.md`)
 - Fase 9: profiles, shared_builds, reports, build_qr_codes (reglas en `social.md`)
 - Después de la fase 9: power_gains (CV de un coche antes y después), power_gain_modifications (a qué modificaciones se debe cada mejora); reglas en `power-rules.md`
+- Mantenimiento: car_mileages (últimos kilómetros de cada coche), maintenance_reminders, maintenance_records (reglas en `maintenance.md`)
 
 ## Reglas
 
 - Cada coche pertenece a un usuario; proyectos, modificaciones y fotos se acceden siempre a través de su coche y su usuario.
-- Al borrar un coche se borran sus proyectos, y al borrar un proyecto, sus modificaciones. La app avisa antes.
+- Al borrar un coche se borran su mantenimiento y sus proyectos, y al borrar un proyecto, sus modificaciones. La app avisa antes.
 - Cada foto pertenece a un coche y, si se hizo para un proyecto, también a él. Al borrar el coche se borra; al borrar solo el proyecto, se queda en el coche.
 - Momentos de una foto: BEFORE, DURING, AFTER. La portada de un coche o proyecto es su foto más reciente; no se guarda.
 - Categorías de una modificación (lista fija): ENGINE, EXHAUST, TRANSMISSION, SUSPENSION, BRAKES, WHEELS, EXTERIOR, INTERIOR, ELECTRONICS, OTHER.
