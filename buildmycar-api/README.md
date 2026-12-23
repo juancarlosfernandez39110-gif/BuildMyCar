@@ -60,9 +60,34 @@ Salvo registro, login y `/actuator/health`, todo exige la cabecera `Authorizatio
 | `POST /api/cars` | datos del coche | 201 con el coche creado |
 | `GET /api/cars/{id}` | — | 200 con la ficha del coche |
 | `PUT /api/cars/{id}` | datos del coche, completos | 200 con el coche actualizado; un campo opcional que no se envía queda vacío |
-| `DELETE /api/cars/{id}` | — | 204; el borrado es definitivo |
+| `DELETE /api/cars/{id}` | — | 204; el borrado es definitivo e incluye sus proyectos y modificaciones |
 
 Datos del coche: `brand`, `model`, `year` y `engine` son obligatorios; `licensePlate` y `notes`, opcionales. Las respuestas añaden `id` y `createdAt`. Si el coche no existe o es de otro usuario, responde 404.
+
+## Proyectos y modificaciones
+
+| Petición | Datos | Respuesta |
+|---|---|---|
+| `GET /api/cars/{carId}/projects` | — | 200 con los proyectos del coche |
+| `POST /api/cars/{carId}/projects` | `name` | 201 con el proyecto creado |
+| `GET /api/projects/{id}` | — | 200 con el proyecto |
+| `PUT /api/projects/{id}` | `name` | 200 con el proyecto actualizado |
+| `DELETE /api/projects/{id}` | — | 204; borra también sus modificaciones |
+| `GET /api/projects/{projectId}/modifications` | — | 200 con las modificaciones del proyecto |
+| `POST /api/projects/{projectId}/modifications` | datos de la modificación | 201 con la modificación creada |
+| `GET /api/modifications/{id}` | — | 200 con la modificación |
+| `PUT /api/modifications/{id}` | datos de la modificación, completos | 200 con la modificación actualizada |
+| `DELETE /api/modifications/{id}` | — | 204 |
+
+Datos de una modificación:
+
+- `name`, `category`, `status` y `plannedCost` son obligatorios; `quantity` vale 1 si no se envía.
+- `category`: `ENGINE`, `EXHAUST`, `TRANSMISSION`, `SUSPENSION`, `BRAKES`, `WHEELS`, `EXTERIOR`, `INTERIOR`, `ELECTRONICS` u `OTHER`.
+- `status`: `PLANNED`, `PURCHASED`, `INSTALLED` o `DISCARDED`.
+- `plannedCost` y `actualCost` son por unidad, en EUR y con 2 decimales como máximo.
+- `actualCost` es obligatorio en `PURCHASED` e `INSTALLED`, no se admite en `PLANNED` y es opcional en `DISCARDED`: si al descartar no se envía, se conserva el que hubiera.
+
+Como con los coches, lo que no existe o es de otro usuario responde 404.
 
 ## Pruebas
 
