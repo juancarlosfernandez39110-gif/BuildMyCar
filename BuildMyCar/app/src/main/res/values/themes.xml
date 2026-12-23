@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores por defecto de Material hasta que el propietario defina la paleta. -->
+    <style name="Theme.BuildMyCar" parent="Theme.Material3.DayNight.NoActionBar" />
+</resources>

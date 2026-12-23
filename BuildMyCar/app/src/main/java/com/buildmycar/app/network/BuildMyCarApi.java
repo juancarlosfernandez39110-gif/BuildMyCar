@@ -1,0 +1,74 @@
+package com.buildmycar.app.network;
+
+import com.buildmycar.app.auth.Credentials;
+import com.buildmycar.app.auth.Session;
+import com.buildmycar.app.garage.Car;
+import com.buildmycar.app.modification.Modification;
+import com.buildmycar.app.project.Project;
+
+import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.http.Body;
+import retrofit2.http.DELETE;
+import retrofit2.http.GET;
+import retrofit2.http.POST;
+import retrofit2.http.PUT;
+import retrofit2.http.Path;
+
+public interface BuildMyCarApi {
+
+    @POST("api/auth/register")
+    Call<Void> register(@Body Credentials credentials);
+
+    @POST("api/auth/login")
+    Call<Session> login(@Body Credentials credentials);
+
+    @POST("api/auth/logout")
+    Call<Void> logout();
+
+    @GET("api/cars")
+    Call<List<Car>> cars();
+
+    @POST("api/cars")
+    Call<Car> createCar(@Body Car car);
+
+    @GET("api/cars/{id}")
+    Call<Car> car(@Path("id") long id);
+
+    @PUT("api/cars/{id}")
+    Call<Car> updateCar(@Path("id") long id, @Body Car car);
+
+    @DELETE("api/cars/{id}")
+    Call<Void> deleteCar(@Path("id") long id);
+
+    @GET("api/cars/{carId}/projects")
+    Call<List<Project>> projects(@Path("carId") long carId);
+
+    @POST("api/cars/{carId}/projects")
+    Call<Project> createProject(@Path("carId") long carId, @Body Project project);
+
+    @GET("api/projects/{id}")
+    Call<Project> project(@Path("id") long id);
+
+    @PUT("api/projects/{id}")
+    Call<Project> updateProject(@Path("id") long id, @Body Project project);
+
+    @DELETE("api/projects/{id}")
+    Call<Void> deleteProject(@Path("id") long id);
+
+    @GET("api/projects/{projectId}/modifications")
+    Call<List<Modification>> modifications(@Path("projectId") long projectId);
+
+    @POST("api/projects/{projectId}/modifications")
+    Call<Modification> createModification(@Path("projectId") long projectId, @Body Modification modification);
+
+    @GET("api/modifications/{id}")
+    Call<Modification> modification(@Path("id") long id);
+
+    @PUT("api/modifications/{id}")
+    Call<Modification> updateModification(@Path("id") long id, @Body Modification modification);
+
+    @DELETE("api/modifications/{id}")
+    Call<Void> deleteModification(@Path("id") long id);
+}

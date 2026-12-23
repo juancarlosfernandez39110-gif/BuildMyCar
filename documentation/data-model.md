@@ -16,6 +16,8 @@ El modelo evolucionará por fases: crear cada tabla solo cuando su fase la neces
 ## Reglas
 
 - Cada coche pertenece a un usuario; proyectos, modificaciones y fotos se acceden siempre a través de su coche y su usuario.
+- Al borrar un coche se borran sus proyectos, y al borrar un proyecto, sus modificaciones. La app avisa antes.
+- Categorías de una modificación (lista fija): ENGINE, EXHAUST, TRANSMISSION, SUSPENSION, BRAKES, WHEELS, EXTERIOR, INTERIOR, ELECTRONICS, OTHER.
 - Importes en `DECIMAL`.
 - Una modificación creada desde una pieza del catálogo guarda snapshot del precio aplicado.
 - Piezas del catálogo oficial: sin propietario y de solo lectura para usuarios. Piezas personales: con propietario.

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">BuildMyCar</string>
+
+    <!-- Comunes -->
+    <string name="save">Guardar</string>
+    <string name="edit">Editar</string>
+    <string name="delete">Borrar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="retry">Reintentar</string>
+    <string name="back">Volver</string>
+    <string name="error_connection">No se puede conectar con el servidor. Comprueba tu conexión.</string>
+    <string name="error_unexpected">Ha ocurrido un error. Inténtalo de nuevo.</string>
+    <string name="session_expired">Tu sesión ha terminado. Vuelve a iniciar sesión.</string>
+
+    <!-- Cuenta -->
+    <string name="email">Correo</string>
+    <string name="password">Contraseña</string>
+    <string name="password_help">Mínimo 8 caracteres</string>
+    <string name="login">Iniciar sesión</string>
+    <string name="register">Crear cuenta</string>
+    <string name="go_to_register">¿No tienes cuenta? Crea una</string>
+    <string name="go_to_login">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="logout">Cerrar sesión</string>
+
+    <!-- Garaje -->
+    <string name="garage">Mi garaje</string>
+    <string name="garage_empty">Todavía no tienes coches. Añade el primero.</string>
+    <string name="add_car">Añadir coche</string>
+    <string name="edit_car">Editar coche</string>
+    <string name="car_title">%1$s %2$s</string>
+    <string name="car_subtitle">%1$d · %2$s</string>
+    <string name="brand">Marca</string>
+    <string name="model">Modelo</string>
+    <string name="year">Año</string>
+    <string name="engine">Motor</string>
+    <string name="license_plate">Matrícula (opcional)</string>
+    <string name="notes">Notas (opcional)</string>
+    <string name="invalid_year">Escribe el año con números</string>
+    <string name="delete_car_title">¿Borrar este coche?</string>
+    <string name="delete_car_message">También se borrarán sus proyectos y modificaciones. No se pueden recuperar.</string>
+
+    <!-- Proyectos -->
+    <string name="projects_empty">Este coche todavía no tiene proyectos. Crea uno, por ejemplo «Stage 1» o «Estética».</string>
+    <string name="add_project">Añadir proyecto</string>
+    <string name="edit_project">Cambiar nombre</string>
+    <string name="project_name">Nombre del proyecto</string>
+    <string name="delete_project_title">¿Borrar este proyecto?</string>
+    <string name="delete_project_message">También se borrarán sus modificaciones. No se pueden recuperar.</string>
+
+    <!-- Modificaciones -->
+    <string name="modifications_empty">Este proyecto todavía no tiene modificaciones.</string>
+    <string name="add_modification">Añadir modificación</string>
+    <string name="edit_modification">Editar modificación</string>
+    <string name="modification_name">Nombre</string>
+    <string name="category">Categoría</string>
+    <string name="status">Estado</string>
+    <string name="quantity">Cantidad</string>
+    <string name="planned_cost">Coste previsto por unidad (€)</string>
+    <string name="actual_cost">Coste real por unidad (€)</string>
+    <string name="invalid_number">Escribe un número entero</string>
+    <string name="invalid_cost">Escribe un importe como 120 o 120,50</string>
+    <string name="modification_subtitle">%1$s · %2$s</string>
+    <string name="modification_planned">Previsto: %1$d × %2$s</string>
+    <string name="modification_planned_and_actual">Previsto: %1$d × %2$s\nReal: %1$d × %3$s</string>
+    <string name="delete_modification_title">¿Borrar esta modificación?</string>
+    <string name="delete_modification_message">No se puede recuperar. Si solo has cambiado de idea, puedes marcarla como descartada.</string>
+
+    <string name="category_engine">Motor</string>
+    <string name="category_exhaust">Escape</string>
+    <string name="category_transmission">Transmisión</string>
+    <string name="category_suspension">Suspensión</string>
+    <string name="category_brakes">Frenos</string>
+    <string name="category_wheels">Llantas y neumáticos</string>
+    <string name="category_exterior">Estética exterior</string>
+    <string name="category_interior">Interior</string>
+    <string name="category_electronics">Electrónica</string>
+    <string name="category_other">Otros</string>
+
+    <string name="status_planned">Planificada</string>
+    <string name="status_purchased">Comprada</string>
+    <string name="status_installed">Instalada</string>
+    <string name="status_discarded">Descartada</string>
+</resources>

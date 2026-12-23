@@ -1,0 +1,46 @@
+package com.buildmycar.app.garage;
+
+import android.content.Intent;
+
+import com.buildmycar.app.R;
+import com.buildmycar.app.ui.ApiViewModel;
+import com.buildmycar.app.ui.ListActivity;
+import com.buildmycar.app.ui.Row;
+
+/** Pantalla inicial: los coches del usuario. */
+public class GarageActivity extends ListActivity {
+
+    private GarageViewModel model;
+
+    @Override
+    protected void createScreen() {
+        model = ApiViewModel.of(this, GarageViewModel.class);
+        createList(R.menu.garage, R.string.add_car);
+        hideBackButton();
+        setTitle(getString(R.string.garage));
+        observeList(model.cars, R.string.garage_empty, car -> new Row(car.id(),
+                getString(R.string.car_title, car.brand(), car.model()),
+                getString(R.string.car_subtitle, car.year(), car.engine()), car.licensePlate()));
+        observe(model.logout, model::logout, nothing -> closeSession(false));
+    }
+
+    @Override
+    protected void load() {
+        model.load();
+    }
+
+    @Override
+    protected void openItem(long id) {
+        startActivity(new Intent(this, CarActivity.class).putExtra(CarActivity.EXTRA_ID, id));
+    }
+
+    @Override
+    protected void addItem() {
+        startActivity(new Intent(this, CarFormActivity.class));
+    }
+
+    @Override
+    protected void onMenuItem(int itemId) {
+        model.logout();
+    }
+}

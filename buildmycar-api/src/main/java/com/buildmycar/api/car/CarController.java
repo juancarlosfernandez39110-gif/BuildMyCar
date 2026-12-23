@@ -3,8 +3,6 @@ package com.buildmycar.api.car;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 
+import com.buildmycar.api.config.CurrentUserId;
+
 @RestController
 @RequestMapping("/api/cars")
 public class CarController {
@@ -28,34 +28,30 @@ public class CarController {
 	}
 
 	@GetMapping
-	public List<CarResponse> list(@AuthenticationPrincipal Jwt jwt) {
-		return cars.list(userId(jwt));
+	public List<CarResponse> list(@CurrentUserId Long userId) {
+		return cars.list(userId);
 	}
 
 	@GetMapping("/{id}")
-	public CarResponse get(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
-		return cars.get(userId(jwt), id);
+	public CarResponse get(@CurrentUserId Long userId, @PathVariable Long id) {
+		return cars.get(userId, id);
 	}
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public CarResponse create(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody CarRequest request) {
-		return cars.create(userId(jwt), request);
+	public CarResponse create(@CurrentUserId Long userId, @Valid @RequestBody CarRequest request) {
+		return cars.create(userId, request);
 	}
 
 	@PutMapping("/{id}")
-	public CarResponse update(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id,
+	public CarResponse update(@CurrentUserId Long userId, @PathVariable Long id,
 			@Valid @RequestBody CarRequest request) {
-		return cars.update(userId(jwt), id, request);
+		return cars.update(userId, id, request);
 	}
 
 	@DeleteMapping("/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void delete(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
-		cars.delete(userId(jwt), id);
-	}
-
-	private static Long userId(Jwt jwt) {
-		return Long.valueOf(jwt.getSubject());
+	public void delete(@CurrentUserId Long userId, @PathVariable Long id) {
+		cars.delete(userId, id);
 	}
 }
