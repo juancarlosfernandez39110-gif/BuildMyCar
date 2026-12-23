@@ -1,6 +1,6 @@
 package com.buildmycar.api.car;
 
-/** Carrocería más habitual de un modelo. */
+/** Tipos de carrocería: la habitual de cada modelo sugerido y la elegida para el coche en 3D. */
 public enum CarBody {
 	HATCHBACK,
 	SEDAN,

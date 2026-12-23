@@ -6,7 +6,7 @@
   --outline: #6f6f76;
   --text: #f4f4f5;
   --text-soft: #a9a9b0;
-  --radius: 0;
+  --error: #ff6b6b;
 
   color-scheme: dark;
   background: var(--background);

@@ -3,7 +3,7 @@ import type { CarBrand } from '../api/types';
 import type { BodyType } from './bodies';
 import { bodyOf } from './bodyOf';
 import './car3d.css';
-import { COLORS, type Look, readLook, saveLook } from './look';
+import { type CarColor, COLORS, type Look } from './look';
 import type { CarView } from './scene';
 
 const BODY_NAMES: Record<BodyType, string> = {
@@ -19,21 +19,25 @@ const BODY_NAMES: Record<BodyType, string> = {
 };
 
 interface CarViewerProps {
-  car: { id: number; brand: string; model: string };
+  car: { brand: string; model: string };
   brands: CarBrand[];
+  look: Look;
+  onLookChange: (look: Look) => void;
+  /** Fallo al guardar el aspecto. */
+  error?: string;
   /** Deja que un gesto vertical desplace la página en vez de inclinar el coche. */
   scrolls?: boolean;
 }
 
 /** Coche en 3D que se gira con el ratón, el dedo o las flechas, con su color y su carrocería. */
-export function CarViewer({ car, brands, scrolls }: CarViewerProps) {
+export function CarViewer({ car, brands, look, onLookChange, error, scrolls }: CarViewerProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const view = useRef<CarView>(undefined);
-  const [look, setLook] = useState(() => readLook(car.id));
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const body = look.body ?? bodyOf(car, brands);
-  const color = useRef(look.color);
-  color.current = look.color;
+  const { paint } = COLORS[look.color];
+  const currentPaint = useRef(paint);
+  currentPaint.current = paint;
 
   useEffect(() => {
     let current = true;
@@ -43,7 +47,7 @@ export function CarViewer({ car, brands, scrolls }: CarViewerProps) {
       .then(({ showCar }) => {
         if (!current || !canvas.current) return;
         view.current = showCar(canvas.current, body, {
-          color: color.current,
+          color: currentPaint.current,
           scrolls,
           still: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
         });
@@ -57,11 +61,7 @@ export function CarViewer({ car, brands, scrolls }: CarViewerProps) {
     };
   }, [body, scrolls]);
 
-  function change(next: Look) {
-    setLook(next);
-    saveLook(car.id, next);
-    view.current?.setPaint(next.color);
-  }
+  useEffect(() => view.current?.setPaint(paint), [paint]);
 
   return (
     <div className="car3d">
@@ -85,21 +85,21 @@ export function CarViewer({ car, brands, scrolls }: CarViewerProps) {
       </div>
       <div className="car3d-controls">
         <div className="car3d-colors" role="group" aria-label="Color">
-          {COLORS.map(({ name, value }) => (
+          {Object.entries(COLORS).map(([color, { name, paint }]) => (
             <button
-              key={value}
+              key={color}
               type="button"
               aria-label={name}
               title={name}
-              aria-pressed={look.color === value}
-              style={{ background: value }}
-              onClick={() => change({ ...look, color: value })}
+              aria-pressed={look.color === color}
+              style={{ background: paint }}
+              onClick={() => onLookChange({ ...look, color: color as CarColor })}
             />
           ))}
         </div>
         <label>
           Carrocería
-          <select value={body} onChange={(event) => change({ ...look, body: event.target.value as BodyType })}>
+          <select value={body} onChange={(event) => onLookChange({ ...look, body: event.target.value as BodyType })}>
             {Object.entries(BODY_NAMES).map(([value, name]) => (
               <option key={value} value={value}>
                 {name}
@@ -107,6 +107,11 @@ export function CarViewer({ car, brands, scrolls }: CarViewerProps) {
             ))}
           </select>
         </label>
+        {error && (
+          <p className="error" role="alert">
+            No se ha guardado el cambio. {error}
+          </p>
+        )}
         <p>Es un modelo orientativo según la carrocería, no una copia exacta de tu coche.</p>
       </div>
     </div>

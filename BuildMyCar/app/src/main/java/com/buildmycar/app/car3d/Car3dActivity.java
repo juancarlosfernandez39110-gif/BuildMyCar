@@ -3,6 +3,7 @@ package com.buildmycar.app.car3d;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
+import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -18,6 +19,7 @@ import com.buildmycar.app.garage.CarBrand;
 import com.buildmycar.app.session.SessionActivity;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.Screens;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.gson.Gson;
 
 import java.util.List;
@@ -29,21 +31,26 @@ public class Car3dActivity extends SessionActivity {
     private static final String EXTRA_ID = "id";
     private static final String EXTRA_BRAND = "brand";
     private static final String EXTRA_MODEL = "model";
+    private static final String EXTRA_COLOR = "color";
+    private static final String EXTRA_BODY = "body";
 
     private ActivityCar3dBinding binding;
+    private Car3dViewModel model;
     private boolean pageReady;
     @Nullable
     private List<CarBrand> brands;
 
     /** Lo que la página necesita saber del coche. */
-    private record PageCar(long id, String brand, String model) {
+    private record PageCar(String brand, String model, @Nullable String color, @Nullable String body) {
     }
 
     public static Intent of(Context context, long id, Car car) {
         return new Intent(context, Car3dActivity.class)
                 .putExtra(EXTRA_ID, id)
                 .putExtra(EXTRA_BRAND, car.brand())
-                .putExtra(EXTRA_MODEL, car.model());
+                .putExtra(EXTRA_MODEL, car.model())
+                .putExtra(EXTRA_COLOR, car.color())
+                .putExtra(EXTRA_BODY, car.body());
     }
 
     @Override
@@ -53,8 +60,15 @@ public class Car3dActivity extends SessionActivity {
         binding.toolbar.setTitle(getString(R.string.car_title,
                 getIntent().getStringExtra(EXTRA_BRAND), getIntent().getStringExtra(EXTRA_MODEL)));
         binding.toolbar.setNavigationOnClickListener(view -> finish());
+        model = ApiViewModel.of(this, Car3dViewModel.class);
         openPage();
-        ApiViewModel.of(this, Car3dViewModel.class).brands.observe(this, result -> {
+        model.saving.observe(this, result -> {
+            if (result.error() != null && !closedByServer(result.error())) {
+                Snackbar.make(binding.getRoot(), getString(R.string.look_not_saved, result.error().message(this)),
+                        Snackbar.LENGTH_LONG).show();
+            }
+        });
+        model.brands.observe(this, result -> {
             if (result.isLoading() || result.error() != null && closedByServer(result.error())) {
                 return;
             }
@@ -93,7 +107,17 @@ public class Car3dActivity extends SessionActivity {
                 return true;
             }
         });
+        binding.page.addJavascriptInterface(new PageListener(), "app");
         binding.page.loadUrl(PAGE);
+    }
+
+    /** Lo que la página puede pedir a la app. Llama desde otro hilo. */
+    private final class PageListener {
+
+        @JavascriptInterface
+        public void saveLook(String color, @Nullable String body) {
+            runOnUiThread(() -> model.save(getIntent().getLongExtra(EXTRA_ID, 0), new CarLook(color, body)));
+        }
     }
 
     private void showCar() {
@@ -101,8 +125,10 @@ public class Car3dActivity extends SessionActivity {
             return;
         }
         Gson gson = new Gson();
-        PageCar car = new PageCar(getIntent().getLongExtra(EXTRA_ID, 0),
-                getIntent().getStringExtra(EXTRA_BRAND), getIntent().getStringExtra(EXTRA_MODEL));
+        CarLook look = model.lookOr(new CarLook(
+                getIntent().getStringExtra(EXTRA_COLOR), getIntent().getStringExtra(EXTRA_BODY)));
+        PageCar car = new PageCar(getIntent().getStringExtra(EXTRA_BRAND), getIntent().getStringExtra(EXTRA_MODEL),
+                look.color(), look.body());
         binding.page.evaluateJavascript("openCar(" + gson.toJson(car) + "," + gson.toJson(brands) + ")", null);
     }
 

@@ -16,6 +16,10 @@ public final class Car {
     @Nullable
     private final String notes;
     @Nullable
+    private String color;
+    @Nullable
+    private String body;
+    @Nullable
     private Long coverPhotoId;
 
     public Car(String brand, String model, Integer year, String engine, @Nullable String licensePlate,
@@ -58,6 +62,18 @@ public final class Car {
     @Nullable
     public String notes() {
         return notes;
+    }
+
+    /** Color elegido para el coche en 3D, o null si no se ha elegido. */
+    @Nullable
+    public String color() {
+        return color;
+    }
+
+    /** Carrocería elegida para el coche en 3D, o null si es la de su modelo. */
+    @Nullable
+    public String body() {
+        return body;
     }
 
     /** Id de la foto más reciente, o null si no tiene. */

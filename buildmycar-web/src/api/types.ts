@@ -37,6 +37,9 @@ export interface Car {
   engine: string;
   licensePlate: string | null;
   notes: string | null;
+  /** Aspecto elegido para el coche en 3D; null si no se ha elegido. */
+  color: string | null;
+  body: string | null;
   coverPhotoId: number | null;
 }
 
