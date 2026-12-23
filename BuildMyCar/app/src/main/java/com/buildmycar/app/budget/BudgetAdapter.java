@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.DiffUtil;
@@ -19,7 +20,12 @@ import com.google.android.material.color.MaterialColors;
 /** Tarjetas con las cifras de un presupuesto. */
 public final class BudgetAdapter extends ListAdapter<BudgetAdapter.Card, BudgetAdapter.Holder> {
 
-    public record Card(String title, BudgetTotals totals) {
+    /** Sin dibujo, icon es 0. */
+    public record Card(String title, BudgetTotals totals, @DrawableRes int icon) {
+
+        public Card(String title, BudgetTotals totals) {
+            this(title, totals, 0);
+        }
     }
 
     private static final DiffUtil.ItemCallback<Card> DIFF = new DiffUtil.ItemCallback<>() {
@@ -61,6 +67,7 @@ public final class BudgetAdapter extends ListAdapter<BudgetAdapter.Card, BudgetA
         Card card = getItem(position);
         BudgetTotals totals = card.totals();
         binding.title.setText(card.title());
+        binding.title.setCompoundDrawablesRelativeWithIntrinsicBounds(card.icon(), 0, 0, 0);
         binding.planned.setText(Numbers.formatCost(totals.plannedTotal()));
         binding.spent.setText(Numbers.formatCost(totals.spentTotal()));
         binding.margin.setText(Numbers.formatCost(totals.margin()));
@@ -73,7 +80,7 @@ public final class BudgetAdapter extends ListAdapter<BudgetAdapter.Card, BudgetA
         } else {
             binding.usedBar.setVisibility(View.VISIBLE);
             // La barra se queda llena al pasar del 100 %; el texto dice cuánto.
-            binding.usedBar.setProgress(totals.usedPercent().min(Numbers.HUNDRED).intValue());
+            binding.usedBar.setPercent(totals.usedPercent().floatValue());
             binding.used.setText(context.getString(R.string.budget_used,
                     Numbers.formatPercent(totals.usedPercent())));
         }

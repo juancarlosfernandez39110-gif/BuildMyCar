@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Como photo_background, para las fotos pequeñas de las listas. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0"
+                android:endColor="#0A0704"
+                android:gradientRadius="75%"
+                android:startColor="#3A2807"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item
+        android:width="96dp"
+        android:height="38dp"
+        android:drawable="@drawable/night_car"
+        android:gravity="center" />
+</layer-list>

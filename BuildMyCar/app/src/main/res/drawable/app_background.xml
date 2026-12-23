@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo de todas las pantallas: la luz del techo del taller cae desde arriba. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/background" />
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0"
+                android:endColor="#00000000"
+                android:gradientRadius="420dp"
+                android:startColor="#2B1D05"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

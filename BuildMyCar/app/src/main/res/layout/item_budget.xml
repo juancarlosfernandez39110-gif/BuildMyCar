@@ -16,6 +16,8 @@
             android:id="@+id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:drawablePadding="12dp"
+            android:gravity="center_vertical"
             android:textAppearance="?attr/textAppearanceTitleMedium" />
 
         <LinearLayout
@@ -64,21 +66,20 @@
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
         </LinearLayout>
 
-        <com.google.android.material.progressindicator.LinearProgressIndicator
+        <com.buildmycar.app.ui.SegmentedBar
             android:id="@+id/used_bar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="16dp"
             android:layout_marginTop="12dp"
-            android:importantForAccessibility="no"
-            android:max="100" />
+            android:importantForAccessibility="no" />
 
         <TextView
             android:id="@+id/used"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textAppearance="?attr/textAppearanceBodySmall"
-            android:textColor="?attr/colorOnSurfaceVariant" />
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorPrimary" />
 
         <LinearLayout
             android:layout_width="match_parent"

@@ -57,6 +57,11 @@ public final class RowAdapter extends ListAdapter<Row, RowAdapter.Holder> {
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         Row row = getItem(position);
         holder.title.setText(row.title());
+        // El diseño grande no tiene sitio para el dibujo.
+        if (holder.icon != null) {
+            holder.icon.setImageResource(row.icon());
+            holder.icon.setVisibility(row.icon() == 0 ? View.GONE : View.VISIBLE);
+        }
         showOptional(holder.subtitle, row.subtitle());
         showOptional(holder.detail, row.detail());
         holder.cover.setVisibility(row.cover() == null ? View.GONE : View.VISIBLE);
@@ -73,10 +78,12 @@ public final class RowAdapter extends ListAdapter<Row, RowAdapter.Holder> {
         view.setVisibility(text == null ? View.GONE : View.VISIBLE);
     }
 
-    /** Los dos diseños de fila tienen las mismas vistas. */
+    /** Los dos diseños de fila tienen las mismas vistas, salvo el dibujo. */
     public static final class Holder extends RecyclerView.ViewHolder {
 
         final ImageView cover;
+        @Nullable
+        final ImageView icon;
         final TextView title;
         final TextView subtitle;
         final TextView detail;
@@ -84,6 +91,7 @@ public final class RowAdapter extends ListAdapter<Row, RowAdapter.Holder> {
         Holder(View root) {
             super(root);
             cover = root.findViewById(R.id.cover);
+            icon = root.findViewById(R.id.icon);
             title = root.findViewById(R.id.title);
             subtitle = root.findViewById(R.id.subtitle);
             detail = root.findViewById(R.id.detail);

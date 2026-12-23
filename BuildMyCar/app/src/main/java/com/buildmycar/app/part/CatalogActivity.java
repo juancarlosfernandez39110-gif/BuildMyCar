@@ -94,7 +94,7 @@ public class CatalogActivity extends ListActivity {
     private Row toRow(Part part) {
         String category = getString(part.category().label);
         return new Row(part.id(), part.fullName(), part.isOwn() ? getString(R.string.own_part, category) : category,
-                priceOf(part));
+                priceOf(part), part.category().icon);
     }
 
     private String priceOf(Part part) {

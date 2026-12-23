@@ -1,8 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Se ve mientras no hay foto; la foto lo tapa entero. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@color/surface_high" />
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0"
+                android:endColor="#0A0704"
+                android:gradientRadius="75%"
+                android:startColor="#3A2807"
+                android:type="radial" />
+        </shape>
+    </item>
     <item
-        android:drawable="@drawable/ic_car"
+        android:width="300dp"
+        android:height="120dp"
+        android:drawable="@drawable/night_car"
         android:gravity="center" />
 </layer-list>

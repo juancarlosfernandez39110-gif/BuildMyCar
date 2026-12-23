@@ -5,12 +5,15 @@
     <color name="on_accent">#000000</color>
 
     <color name="background">#000000</color>
-    <color name="surface">#141416</color>
-    <color name="surface_high">#1E1E21</color>
-    <color name="surface_highest">#2A2A2E</color>
-    <color name="outline">#6F6F76</color>
-    <color name="outline_soft">#2A2A2E</color>
-    <color name="text">#F4F4F5</color>
-    <color name="text_soft">#A9A9B0</color>
+    <color name="surface">#14110C</color>
+    <color name="surface_high">#1E1911</color>
+    <color name="surface_highest">#30291C</color>
+    <color name="outline">#7A705E</color>
+    <color name="outline_soft">#30291C</color>
+    <color name="text">#F7F4EE</color>
+    <color name="text_soft">#B5AC9B</color>
+    <!-- Filo de luz de las tarjetas y brillo de la barra del presupuesto. -->
+    <color name="edge">#47FFB300</color>
+    <color name="light">#FFD980</color>
     <color name="error">#FF6B6B</color>
 </resources>

@@ -47,7 +47,7 @@ public class ProjectActivity extends ListActivity {
                 modification.plannedTotal(), modification.actualCost(), modification.actualTotal());
         String subtitle = getString(R.string.modification_subtitle,
                 getString(modification.status().label), getString(modification.category().label));
-        return new Row(modification.id(), modification.name(), subtitle, costs);
+        return new Row(modification.id(), modification.name(), subtitle, costs, modification.category().icon);
     }
 
     @Override
