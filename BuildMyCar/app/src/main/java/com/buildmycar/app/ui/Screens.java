@@ -27,11 +27,15 @@ public final class Screens {
     }
 
     public static void confirmDelete(AppCompatActivity activity, int title, int message, Runnable delete) {
+        confirm(activity, title, message, R.string.delete, delete);
+    }
+
+    public static void confirm(AppCompatActivity activity, int title, int message, int action, Runnable onConfirm) {
         new MaterialAlertDialogBuilder(activity)
                 .setTitle(title)
                 .setMessage(message)
                 .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.delete, (dialog, which) -> delete.run())
+                .setPositiveButton(action, (dialog, which) -> onConfirm.run())
                 .show();
     }
 }

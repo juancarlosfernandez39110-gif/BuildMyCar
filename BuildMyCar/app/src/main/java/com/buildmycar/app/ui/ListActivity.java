@@ -27,10 +27,6 @@ public abstract class ListActivity extends LoadingActivity {
 
     protected abstract void addItem();
 
-    /** Solo se llama en las pantallas con menú. */
-    protected void onMenuItem(int itemId) {
-    }
-
     /** Solo se llama en las pantallas que muestran un presupuesto. */
     protected void openBudget() {
     }
@@ -41,11 +37,7 @@ public abstract class ListActivity extends LoadingActivity {
 
     protected final void createList(@MenuRes int menu, @StringRes int addText) {
         createList(addText);
-        binding.toolbar.inflateMenu(menu);
-        binding.toolbar.setOnMenuItemClickListener(item -> {
-            onMenuItem(item.getItemId());
-            return true;
-        });
+        createMenu(menu);
     }
 
     protected final void createList(@StringRes int addText) {

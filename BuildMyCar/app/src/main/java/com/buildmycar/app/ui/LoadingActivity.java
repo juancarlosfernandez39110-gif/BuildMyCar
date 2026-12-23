@@ -2,6 +2,8 @@ package com.buildmycar.app.ui;
 
 import android.view.View;
 
+import androidx.annotation.IdRes;
+import androidx.annotation.MenuRes;
 import androidx.annotation.StringRes;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -28,6 +30,23 @@ public abstract class LoadingActivity extends SessionActivity {
         Screens.show(this, binding.getRoot());
         binding.list.setAdapter(content);
         binding.toolbar.setNavigationOnClickListener(view -> finish());
+    }
+
+    protected final void createMenu(@MenuRes int menu) {
+        binding.toolbar.inflateMenu(menu);
+        binding.toolbar.setOnMenuItemClickListener(item -> {
+            onMenuItem(item.getItemId());
+            return true;
+        });
+    }
+
+    /** Solo se llama en las pantallas con menú. */
+    protected void onMenuItem(int itemId) {
+    }
+
+    /** Para las opciones que dependen de los datos. */
+    protected final void showMenuItem(@IdRes int item, boolean visible) {
+        binding.toolbar.getMenu().findItem(item).setVisible(visible);
     }
 
     /** Coloca un buscador fijo sobre la lista. */

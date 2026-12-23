@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/view_as_others"
+        android:title="@string/view_as_others" />
+    <item
+        android:id="@+id/unshare"
+        android:title="@string/unshare" />
+</menu>

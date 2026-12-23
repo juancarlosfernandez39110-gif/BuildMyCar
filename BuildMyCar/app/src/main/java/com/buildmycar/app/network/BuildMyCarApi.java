@@ -11,6 +11,15 @@ import com.buildmycar.app.part.PartSearch;
 import com.buildmycar.app.part.PartToAdd;
 import com.buildmycar.app.photo.Photo;
 import com.buildmycar.app.project.Project;
+import com.buildmycar.app.social.Build;
+import com.buildmycar.app.social.BuildSearch;
+import com.buildmycar.app.social.ModerationDecision;
+import com.buildmycar.app.social.OwnProfile;
+import com.buildmycar.app.social.OwnProfileStatus;
+import com.buildmycar.app.social.Profile;
+import com.buildmycar.app.social.Report;
+import com.buildmycar.app.social.ReportedItem;
+import com.buildmycar.app.social.Sharing;
 
 import java.util.List;
 
@@ -127,4 +136,48 @@ public interface BuildMyCarApi {
 
     @GET("api/projects/{id}/budget")
     Call<Budget> projectBudget(@Path("id") long id);
+
+    @GET("api/profile")
+    Call<OwnProfileStatus> ownProfile();
+
+    @PUT("api/profile")
+    Call<OwnProfile> saveProfile(@Body OwnProfile profile);
+
+    @DELETE("api/profile")
+    Call<Void> deleteProfile();
+
+    @GET("api/projects/{id}/sharing")
+    Call<Sharing> sharing(@Path("id") long projectId);
+
+    @PUT("api/projects/{id}/sharing")
+    Call<Sharing> share(@Path("id") long projectId, @Body Sharing sharing);
+
+    @DELETE("api/projects/{id}/sharing")
+    Call<Void> unshare(@Path("id") long projectId);
+
+    /** Builds compartidos por los usuarios. Sin texto, los últimos. */
+    @GET("api/builds")
+    Call<BuildSearch> builds(@Query("search") String search);
+
+    @GET("api/builds/{id}")
+    Call<Build> build(@Path("id") long id);
+
+    @GET("api/profiles/{username}")
+    Call<Profile> profile(@Path("username") String username);
+
+    @POST("api/builds/{id}/reports")
+    Call<Void> reportBuild(@Path("id") long id, @Body Report report);
+
+    @POST("api/profiles/{username}/reports")
+    Call<Void> reportProfile(@Path("username") String username, @Body Report report);
+
+    /** Solo para moderadores, como las dos siguientes. */
+    @GET("api/moderation/reports")
+    Call<List<ReportedItem>> reports();
+
+    @PUT("api/moderation/builds/{id}")
+    Call<Void> decideBuild(@Path("id") long id, @Body ModerationDecision decision);
+
+    @PUT("api/moderation/profiles/{username}")
+    Call<Void> decideProfile(@Path("username") String username, @Body ModerationDecision decision);
 }

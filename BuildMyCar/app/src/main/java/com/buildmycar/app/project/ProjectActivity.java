@@ -4,18 +4,17 @@ import android.content.Intent;
 
 import com.buildmycar.app.R;
 import com.buildmycar.app.budget.BudgetActivity;
+import com.buildmycar.app.modification.CostText;
 import com.buildmycar.app.modification.Modification;
 import com.buildmycar.app.modification.ModificationFormActivity;
 import com.buildmycar.app.part.CatalogActivity;
 import com.buildmycar.app.photo.PhotosActivity;
+import com.buildmycar.app.social.SharingFormActivity;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.ListActivity;
-import com.buildmycar.app.ui.Numbers;
 import com.buildmycar.app.ui.Row;
 import com.buildmycar.app.ui.Screens;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-
-import java.math.BigDecimal;
 
 /** Un proyecto con sus modificaciones. */
 public class ProjectActivity extends ListActivity {
@@ -42,21 +41,11 @@ public class ProjectActivity extends ListActivity {
     }
 
     private Row toRow(Modification modification) {
-        String planned = getString(R.string.modification_planned,
-                costs(modification.quantity(), modification.plannedCost(), modification.plannedTotal()));
-        String costs = modification.actualCost() == null ? planned
-                : planned + "\n" + getString(R.string.modification_actual,
-                        costs(modification.quantity(), modification.actualCost(), modification.actualTotal()));
+        String costs = CostText.of(this, modification.quantity(), modification.plannedCost(),
+                modification.plannedTotal(), modification.actualCost(), modification.actualTotal());
         String subtitle = getString(R.string.modification_subtitle,
                 getString(modification.status().label), getString(modification.category().label));
         return new Row(modification.id(), modification.name(), subtitle, costs);
-    }
-
-    /** Con varias unidades muestra también el total, que es lo que suma en el presupuesto. */
-    private String costs(int quantity, BigDecimal unitCost, BigDecimal total) {
-        return quantity == 1 ? Numbers.formatCost(unitCost)
-                : getString(R.string.modification_units, quantity, Numbers.formatCost(unitCost),
-                        Numbers.formatCost(total));
     }
 
     @Override
@@ -96,6 +85,8 @@ public class ProjectActivity extends ListActivity {
     protected void onMenuItem(int itemId) {
         if (itemId == R.id.edit) {
             startActivity(new Intent(this, ProjectFormActivity.class).putExtra(ProjectFormActivity.EXTRA_ID, id));
+        } else if (itemId == R.id.share) {
+            startActivity(new Intent(this, SharingFormActivity.class).putExtra(SharingFormActivity.EXTRA_ID, id));
         } else {
             Screens.confirmDelete(this, R.string.delete_project_title, R.string.delete_project_message, this::delete);
         }

@@ -4,8 +4,6 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.widget.Toast;
 
 import com.buildmycar.app.R;
@@ -15,6 +13,7 @@ import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.ListActivity;
 import com.buildmycar.app.ui.Numbers;
 import com.buildmycar.app.ui.Row;
+import com.buildmycar.app.ui.SearchWatcher;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.time.format.DateTimeFormatter;
@@ -26,7 +25,6 @@ import java.util.stream.Stream;
 public class CatalogActivity extends ListActivity {
 
     private static final String EXTRA_PROJECT_ID = "projectId";
-    private static final long SEARCH_DELAY_MS = 300;
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("d/M/yyyy");
 
     private final Runnable search = this::load;
@@ -52,24 +50,12 @@ public class CatalogActivity extends ListActivity {
         filters = ViewPartFiltersBinding.inflate(getLayoutInflater());
         showFilters(filters.getRoot());
 
-        filters.search.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence text, int start, int count, int after) {
+        filters.search.addTextChangedListener(new SearchWatcher(typed -> {
+            if (!typed.equals(model.text)) {
+                model.text = typed;
+                searchAfter(SearchWatcher.DELAY_MS);
             }
-
-            @Override
-            public void onTextChanged(CharSequence text, int start, int before, int count) {
-            }
-
-            @Override
-            public void afterTextChanged(Editable text) {
-                String typed = text.toString().trim();
-                if (!typed.equals(model.text)) {
-                    model.text = typed;
-                    searchAfter(SEARCH_DELAY_MS);
-                }
-            }
-        });
+        }));
 
         filters.categoryFilter.setSimpleItems(Stream.concat(Stream.of(R.string.all_categories),
                 Stream.of(ModificationCategory.values()).map(category -> category.label))

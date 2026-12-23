@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
@@ -17,7 +18,7 @@ import java.util.Objects;
 import java.util.function.LongConsumer;
 
 /** Cronología: cada foto con su fecha y su momento. */
-final class PhotoAdapter extends ListAdapter<Photo, PhotoAdapter.Holder> {
+public final class PhotoAdapter extends ListAdapter<Photo, PhotoAdapter.Holder> {
 
     /** Una foto muy alta o muy alargada se recorta para que no ocupe toda la pantalla ni quede diminuta. */
     private static final float MIN_RATIO = 0.75f;
@@ -36,11 +37,24 @@ final class PhotoAdapter extends ListAdapter<Photo, PhotoAdapter.Holder> {
         }
     };
 
+    @Nullable
     private final LongConsumer onClick;
+    @Nullable
+    private final Long buildId;
 
     PhotoAdapter(LongConsumer onClick) {
+        this(onClick, null);
+    }
+
+    private PhotoAdapter(@Nullable LongConsumer onClick, @Nullable Long buildId) {
         super(DIFF);
         this.onClick = onClick;
+        this.buildId = buildId;
+    }
+
+    /** Fotos de un build compartido: solo se miran. */
+    public static PhotoAdapter ofBuild(long buildId) {
+        return new PhotoAdapter(null, buildId);
     }
 
     @NonNull
@@ -61,11 +75,13 @@ final class PhotoAdapter extends ListAdapter<Photo, PhotoAdapter.Holder> {
                 : context.getString(R.string.photo_of_project, stage, photo.projectName()));
         binding.image.setRatio(Math.min(MAX_RATIO, Math.max(MIN_RATIO, photo.ratio())));
         binding.image.setContentDescription(context.getString(R.string.photo_description, stage, date));
-        PhotoLoader.of(binding.image).show(binding.image, photo.id(), PhotoLoader.IMAGE);
-        binding.getRoot().setOnClickListener(view -> onClick.accept(photo.id()));
+        PhotoLoader.of(binding.image).show(binding.image, buildId, photo.id(), PhotoLoader.IMAGE);
+        if (onClick != null) {
+            binding.getRoot().setOnClickListener(view -> onClick.accept(photo.id()));
+        }
     }
 
-    static final class Holder extends RecyclerView.ViewHolder {
+    public static final class Holder extends RecyclerView.ViewHolder {
 
         final ItemPhotoBinding binding;
 

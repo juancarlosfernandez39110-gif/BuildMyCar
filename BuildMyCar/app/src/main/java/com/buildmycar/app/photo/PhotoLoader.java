@@ -33,6 +33,11 @@ public final class PhotoLoader {
 
     /** Con photoId null deja la vista vacía, con su fondo. */
     public void show(ImageView view, @Nullable Long photoId, String size) {
+        show(view, null, photoId, size);
+    }
+
+    /** Con buildId, la foto es de un build compartido, quizá de otro usuario. */
+    public void show(ImageView view, @Nullable Long buildId, @Nullable Long photoId, String size) {
         if (photoId == null) {
             Glide.with(view).clear(view);
             return;
@@ -40,7 +45,8 @@ public final class PhotoLoader {
         LazyHeaders headers = new LazyHeaders.Builder()
                 .addHeader("Authorization", "Bearer " + session.token())
                 .build();
-        Glide.with(view).load(new GlideUrl(apiUrl + "api/photos/" + photoId + "/" + size, headers)).into(view);
+        String parent = buildId == null ? "" : "builds/" + buildId + "/";
+        Glide.with(view).load(new GlideUrl(apiUrl + "api/" + parent + "photos/" + photoId + "/" + size, headers)).into(view);
     }
 
     /** Al cerrar la sesión no deben quedar fotos del usuario en el dispositivo. */
