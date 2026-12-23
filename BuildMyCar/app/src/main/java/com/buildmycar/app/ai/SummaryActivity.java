@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 
 import com.buildmycar.app.R;
+import com.buildmycar.app.subscription.SubscriptionActivity;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.LoadingActivity;
 import com.buildmycar.app.ui.TextAdapter;
@@ -36,11 +37,24 @@ public class SummaryActivity extends LoadingActivity {
     }
 
     private void showStatus(AiStatus status) {
-        if (status.isAvailable()) {
-            text.setText(getString(R.string.ai_summary_help) + "\n\n" + getString(R.string.ai_privacy));
+        // Con el resumen ya en pantalla, lo que cambie de la suscripción no debe borrarlo.
+        boolean written = model.summary.getValue() != null && model.summary.getValue().isSuccess();
+        if (status.canAsk()) {
+            String left = AiTexts.requestsLeft(this, status);
+            if (!written) {
+                text.setText(getString(R.string.ai_summary_help) + "\n\n" + getString(R.string.ai_privacy)
+                        + (left == null ? "" : "\n\n" + left));
+            }
             showAddButton(R.string.create_summary, this::ask);
+            return;
+        }
+        if (!written) {
+            text.setText(AiTexts.whyNot(this, status));
+        }
+        if (status.isAvailable()) {
+            showAddButton(R.string.see_plans, () -> startActivity(new Intent(this, SubscriptionActivity.class)));
         } else {
-            text.setText(getString(R.string.ai_unavailable));
+            setAddButtonVisible(false);
         }
     }
 

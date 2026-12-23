@@ -27,6 +27,10 @@ import com.buildmycar.api.ai.AiUnavailableException;
 import com.buildmycar.api.auth.EmailAlreadyRegisteredException;
 import com.buildmycar.api.part.ReadOnlyPartException;
 import com.buildmycar.api.photo.InvalidImageException;
+import com.buildmycar.api.subscription.MonthlyLimitReachedException;
+import com.buildmycar.api.subscription.PurchaseRejectedException;
+import com.buildmycar.api.subscription.StoreUnavailableException;
+import com.buildmycar.api.subscription.SubscriptionRequiredException;
 
 /** Convierte los errores en respuestas "problem+json" con textos en español y sin detalles internos. */
 @RestControllerAdvice
@@ -61,6 +65,26 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
 	@ExceptionHandler
 	ProblemDetail handleAiUnavailable(AiUnavailableException ex) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
+	}
+
+	@ExceptionHandler
+	ProblemDetail handleSubscriptionRequired(SubscriptionRequiredException ex) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.PAYMENT_REQUIRED, ex.getMessage());
+	}
+
+	@ExceptionHandler
+	ProblemDetail handleMonthlyLimitReached(MonthlyLimitReachedException ex) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.TOO_MANY_REQUESTS, ex.getMessage());
+	}
+
+	@ExceptionHandler
+	ProblemDetail handlePurchaseRejected(PurchaseRejectedException ex) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+	}
+
+	@ExceptionHandler
+	ProblemDetail handleStoreUnavailable(StoreUnavailableException ex) {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
 	}
 

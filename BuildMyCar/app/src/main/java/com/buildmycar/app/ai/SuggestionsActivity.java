@@ -9,6 +9,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.buildmycar.app.R;
 import com.buildmycar.app.databinding.ViewSuggestionsFormBinding;
+import com.buildmycar.app.subscription.SubscriptionActivity;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.FormActivity;
 import com.buildmycar.app.ui.ListActivity;
@@ -45,8 +46,7 @@ public class SuggestionsActivity extends ListActivity {
 
         observe(model.status, this::load, status -> showState());
         model.suggestions.observe(this, result -> showState());
-        observe(model.suggestions, () -> model.retryAsk(projectId()), result -> {
-        });
+        observe(model.suggestions, () -> model.retryAsk(projectId()), result -> load());
         observe(model.adding, () -> model.retryAdd(projectId()), modification -> {
             model.markAdded();
             showState();
@@ -75,18 +75,22 @@ public class SuggestionsActivity extends ListActivity {
     /** Enseña el formulario o las ideas, nunca los dos: juntos no caben en un móvil. */
     private void showState() {
         Suggestions result = model.changingGoal ? null : model.result();
-        form.getRoot().setVisibility(model.isAvailable() && result == null ? View.VISIBLE : View.GONE);
+        boolean canAsk = model.canAsk();
+        form.getRoot().setVisibility(canAsk && result == null ? View.VISIBLE : View.GONE);
         form.ask.setEnabled(!model.suggestions.isRunning());
         setAddButtonVisible(result != null);
         if (result != null) {
+            showAddButton(R.string.change_goal, this::addItem);
             setHeader(result.advice());
             showRows(result.suggestions().stream().map(this::toRow).collect(Collectors.toList()),
                     describeTotal(result), false);
             return;
         }
-        boolean disabled = model.status.getValue() != null && model.status.getValue().isSuccess()
-                && !model.isAvailable();
-        setHeader(disabled ? getString(R.string.ai_unavailable) : null);
+        AiStatus status = model.latestStatus();
+        if (status != null && status.isAvailable() && !canAsk) {
+            showAddButton(R.string.see_plans, () -> startActivity(new Intent(this, SubscriptionActivity.class)));
+        }
+        setHeader(status == null ? null : canAsk ? AiTexts.requestsLeft(this, status) : AiTexts.whyNot(this, status));
         showRows(List.of(), null, false);
     }
 

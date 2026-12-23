@@ -19,12 +19,21 @@ const answer = {
   total: 260,
   overBudget: 60,
 };
+const subscription = {
+  plan: 'BASIC',
+  monthlyLimit: 30,
+  remaining: 27,
+  until: '2027-01-23T12:00:00Z',
+  renews: true,
+  nextPlan: null,
+};
+const active = { available: true, subscriptionRequired: true, subscription };
 const plain = (text: string | null | undefined) => text?.replace(/\u00a0/g, ' ');
 const posts = (calls: { method: string }[]) => calls.filter((call) => call.method === 'POST');
 
 test('pide ideas y añade solo la pieza elegida, con sus unidades', async () => {
   const calls = fakeApi({
-    'GET /ai': { available: true },
+    'GET /ai': active,
     'POST /projects/2/ai/suggestions': answer,
     'POST /projects/2/parts': reply(201, modification),
   });
@@ -45,7 +54,7 @@ test('pide ideas y añade solo la pieza elegida, con sus unidades', async () => 
 });
 
 test('un presupuesto mal escrito no gasta una petición', async () => {
-  const calls = fakeApi({ 'GET /ai': { available: true } });
+  const calls = fakeApi({ 'GET /ai': active });
   open('/proyectos/2/ideas');
   await userEvent.type(await screen.findByLabelText(/Presupuesto/), 'mucho');
   await userEvent.click(screen.getByRole('button', { name: 'Pedir ideas' }));
@@ -56,7 +65,7 @@ test('un presupuesto mal escrito no gasta una petición', async () => {
 
 test('el resumen se pide al pulsar, no al abrir la pantalla', async () => {
   const calls = fakeApi({
-    'GET /ai': { available: true },
+    'GET /ai': active,
     'POST /projects/2/ai/summary': { summary: 'Vas por buen camino.' },
   });
   open('/proyectos/2/resumen');
@@ -68,9 +77,35 @@ test('el resumen se pide al pulsar, no al abrir la pantalla', async () => {
   await screen.findByText('Vas por buen camino.');
 });
 
+test('después de cada petición se actualizan las que quedan', async () => {
+  let remaining = 27;
+  fakeApi({
+    'GET /ai': () => ({ ...active, subscription: { ...subscription, remaining } }),
+    'POST /projects/2/ai/summary': () => {
+      remaining -= 1;
+      return { summary: 'Vas por buen camino.' };
+    },
+  });
+  open('/proyectos/2/resumen');
+  await screen.findByText(/Plan Básico: te quedan 27 de 30 peticiones.*Se renueva el 23 de enero de 2027/);
+
+  await userEvent.click(screen.getByRole('button', { name: 'Crear resumen' }));
+
+  await screen.findByText(/te quedan 26 de 30/);
+  await screen.findByText('Vas por buen camino.');
+});
+
+test.each(['ideas', 'resumen'])('sin suscripción, %s explica dónde contratarla', async (page) => {
+  fakeApi({ 'GET /ai': { ...active, subscription: null } });
+  open(`/proyectos/2/${page}`);
+
+  await screen.findByText(/son para suscriptores.*app de Android/);
+  expect(within(screen.getByRole('main')).queryByRole('button')).toBeNull();
+});
+
 test('el límite diario se explica', async () => {
   fakeApi({
-    'GET /ai': { available: true },
+    'GET /ai': active,
     'POST /projects/2/ai/summary': () => reply(429, { detail: 'Has llegado al límite' }),
   });
   open('/proyectos/2/resumen');

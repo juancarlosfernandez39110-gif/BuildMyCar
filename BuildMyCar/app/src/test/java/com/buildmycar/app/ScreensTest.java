@@ -39,6 +39,8 @@ import com.buildmycar.app.part.PartFormActivity;
 import com.buildmycar.app.photo.PhotoFormActivity;
 import com.buildmycar.app.photo.PhotosActivity;
 import com.buildmycar.app.project.ProjectActivity;
+import com.buildmycar.app.subscription.Shop;
+import com.buildmycar.app.subscription.SubscriptionActivity;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -671,7 +673,7 @@ public class ScreensTest {
 
     @Test
     public void suggestionsAreAskedForAndOnlyTheChosenOneIsAdded() {
-        respond("GET /api/ai", 200, "{\"available\":true}");
+        respond("GET /api/ai", 200, aiStatus(subscription("BASIC", 27, null)));
         respond("POST /api/projects/3/ai/suggestions", 200, SUGGESTIONS);
         respond("POST /api/projects/3/parts", 201, MODIFICATION);
         Activity project = open(ProjectActivity.class, new Intent().putExtra(ProjectActivity.EXTRA_ID, 3L));
@@ -708,7 +710,7 @@ public class ScreensTest {
 
     @Test
     public void suggestionsWithoutGoalOrWithAWrongBudgetAreNotSent() {
-        respond("GET /api/ai", 200, "{\"available\":true}");
+        respond("GET /api/ai", 200, aiStatus(subscription("BASIC", 27, null)));
         Activity screen = open(SuggestionsActivity.class, SuggestionsActivity.of(app, 3));
         waitUntil(() -> screen.findViewById(R.id.ask).isShown());
 
@@ -722,7 +724,7 @@ public class ScreensTest {
 
     @Test
     public void rotatingKeepsTheSuggestionsWithoutAskingAgain() {
-        respond("GET /api/ai", 200, "{\"available\":true}");
+        respond("GET /api/ai", 200, aiStatus(subscription("BASIC", 27, null)));
         respond("POST /api/projects/3/ai/suggestions", 200, SUGGESTIONS);
         ActivityController<SuggestionsActivity> controller = Robolectric.buildActivity(
                 SuggestionsActivity.class, SuggestionsActivity.of(app, 3)).setup();
@@ -740,7 +742,7 @@ public class ScreensTest {
 
     @Test
     public void summaryIsOnlyCreatedOnRequest() {
-        respond("GET /api/ai", 200, "{\"available\":true}");
+        respond("GET /api/ai", 200, aiStatus(subscription("BASIC", 27, null)));
         respond("POST /api/projects/3/ai/summary", 200, "{\"summary\":\"Vas por buen camino.\"}");
         Activity project = open(ProjectActivity.class, new Intent().putExtra(ProjectActivity.EXTRA_ID, 3L));
         chooseMenu(project, R.id.ai_summary);
@@ -765,6 +767,149 @@ public class ScreensTest {
         Activity summary = open(SummaryActivity.class, SummaryActivity.of(app, 3));
         waitUntilListContains(summary, app.getString(R.string.ai_unavailable));
         assertFalse(isVisible(summary, R.id.add));
+    }
+
+    @Test
+    public void withoutSubscriptionTheAiScreensOfferThePlans() {
+        respond("GET /api/ai", 200, aiStatus("null"));
+
+        Activity suggestions = open(SuggestionsActivity.class, SuggestionsActivity.of(app, 3));
+        waitUntilListContains(suggestions, app.getString(R.string.ai_needs_subscription));
+        assertFalse(suggestions.findViewById(R.id.ask).isShown());
+        suggestions.findViewById(R.id.add).performClick();
+        assertOpened(suggestions, SubscriptionActivity.class);
+
+        Activity summary = open(SummaryActivity.class, SummaryActivity.of(app, 3));
+        waitUntilListContains(summary, app.getString(R.string.ai_needs_subscription));
+        summary.findViewById(R.id.add).performClick();
+        assertOpened(summary, SubscriptionActivity.class);
+        assertNull(findRequest("POST"));
+    }
+
+    @Test
+    public void requestsLeftAreShownAndWhenSpentThePlansAreOffered() {
+        respond("GET /api/ai", 200, aiStatus(subscription("BASIC", 27, null)));
+        waitUntilListContains(open(SuggestionsActivity.class, SuggestionsActivity.of(app, 3)),
+                "Te quedan 27 de 30 peticiones este mes.");
+
+        respond("GET /api/ai", 200, aiStatus(subscription("BASIC", 0, null)));
+        Activity spent = open(SuggestionsActivity.class, SuggestionsActivity.of(app, 3));
+        waitUntilListContains(spent, "Has gastado las 30 peticiones de este mes.");
+        assertFalse(spent.findViewById(R.id.ask).isShown());
+    }
+
+    @Test
+    public void planIsBoughtAndConfirmedByTheServer() {
+        respond("GET /api/ai", 200, aiStatus("null"));
+        respond("PUT /api/ai/subscription", 200, subscription("PREMIUM", 70, null));
+        Activity garage = open(GarageActivity.class, new Intent());
+        chooseMenu(garage, R.id.subscription);
+        Activity screen = open(SubscriptionActivity.class, assertOpened(garage, SubscriptionActivity.class));
+        waitUntilListContains(screen, "Básico · 4,99\u00a0€ al mes");
+        waitUntilListContains(screen, "70 peticiones a la IA cada mes");
+        assertFalse(isVisible(screen, R.id.add));
+
+        row(screen, 2).performClick();
+        assertEquals("ai_premium", app.shop.bought);
+        assertEquals("cuenta-1", app.shop.buyer);
+        assertNull(app.shop.change);
+        assertNull("Hasta pagar no se activa nada", findRequest("PUT"));
+
+        respond("GET /api/ai", 200, aiStatus(subscription("PREMIUM", 70, null)));
+        app.shop.listener.onBought(new Shop.Owned("ai_premium", "compra-1", "cuenta-1", false));
+        waitUntilListContains(screen, "Tienes el plan Premium.");
+        assertEquals("compra-1", bodyOf(nextRequest("PUT")).get("purchaseToken").getAsString());
+        assertTrue(isVisible(screen, R.id.add));
+    }
+
+    @Test
+    public void changingPlanReplacesTheCurrentOneAfterAWarning() {
+        app.shop.owned.add(new Shop.Owned("ai_basic", "compra-1", "cuenta-1", true));
+        respond("GET /api/ai", 200, aiStatus(subscription("BASIC", 5, null)));
+        Activity screen = open(SubscriptionActivity.class, new Intent());
+        waitUntilListContains(screen, "Tu plan");
+
+        row(screen, 2).performClick();
+        assertNull(app.shop.bought);
+        assertTrue(messageOf(ShadowDialog.getLatestDialog()).contains("Pagas 9,99\u00a0€ ahora"));
+        ShadowDialog.getLatestDialog().findViewById(android.R.id.button1).performClick();
+        waitUntil(() -> app.shop.change != null);
+
+        assertEquals("ai_premium", app.shop.bought);
+        assertEquals("compra-1", app.shop.change.from().token());
+        assertTrue(app.shop.change.now());
+        assertNull("La compra ya estaba confirmada", findRequest("PUT"));
+    }
+
+    @Test
+    public void goingDownAPlanWaitsUntilItRenews() {
+        app.shop.owned.add(new Shop.Owned("ai_premium", "compra-1", "cuenta-1", true));
+        respond("GET /api/ai", 200, aiStatus(subscription("PREMIUM", 5, null)));
+        Activity screen = open(SubscriptionActivity.class, new Intent());
+        waitUntilListContains(screen, "Tu plan");
+        row(screen, 1).performClick();
+        assertTrue(messageOf(ShadowDialog.getLatestDialog()).contains("hasta el 23 de enero de 2027"));
+        ShadowDialog.getLatestDialog().findViewById(android.R.id.button1).performClick();
+        waitUntil(() -> app.shop.change != null);
+        assertFalse(app.shop.change.now());
+
+        respond("GET /api/ai", 200, aiStatus(subscription("PREMIUM", 5, "BASIC")));
+        waitUntilListContains(open(SubscriptionActivity.class, new Intent()),
+                "El 23 de enero de 2027 cambia al plan Básico.");
+    }
+
+    @Test
+    public void nobodyPaysTwice() {
+        respond("GET /api/ai", 200, aiStatus("null"));
+        app.shop.owned.add(new Shop.Owned("ai_basic", "compra-1", "otra-cuenta", true));
+        Activity otherAccount = open(SubscriptionActivity.class, new Intent());
+        waitUntilListContains(otherAccount, "Básico");
+        row(otherAccount, 2).performClick();
+        assertEquals(app.getString(R.string.purchase_of_other_account),
+                messageOf(ShadowDialog.getLatestDialog()));
+
+        app.shop.owned.clear();
+        respond("GET /api/ai", 200, aiStatus(subscription("BASIC", 5, null)));
+        Activity otherPhone = open(SubscriptionActivity.class, new Intent());
+        waitUntilListContains(otherPhone, "Tu plan");
+        row(otherPhone, 2).performClick();
+        assertEquals(app.getString(R.string.purchase_on_other_phone), messageOf(ShadowDialog.getLatestDialog()));
+
+        assertNull(app.shop.bought);
+        assertNull(findRequest("PUT"));
+    }
+
+    @Test
+    public void purchaseThatDidNotReachTheServerIsSentAgain() {
+        app.shop.owned.add(new Shop.Owned("ai_basic", "compra-1", "cuenta-1", false));
+        respond("GET /api/ai", 200, aiStatus("null"));
+        respond("PUT /api/ai/subscription", 200, subscription("BASIC", 30, null));
+
+        open(SubscriptionActivity.class, new Intent());
+
+        waitUntil(() -> findRequest("PUT") != null);
+        assertEquals("compra-1", bodyOf(nextRequest("PUT")).get("purchaseToken").getAsString());
+    }
+
+    @Test
+    public void withoutStoreNoPlanIsOffered() {
+        respond("GET /api/ai", 200, "{\"available\":false,\"subscriptionRequired\":true}");
+
+        waitUntilListContains(open(SubscriptionActivity.class, new Intent()),
+                app.getString(R.string.subscription_unavailable));
+    }
+
+    private static String aiStatus(String subscription) {
+        return "{\"available\":true,\"subscriptionRequired\":true,\"subscription\":" + subscription
+                + ",\"store\":{\"accountId\":\"cuenta-1\",\"plans\":["
+                + "{\"plan\":\"BASIC\",\"productId\":\"ai_basic\",\"monthlyLimit\":30},"
+                + "{\"plan\":\"PREMIUM\",\"productId\":\"ai_premium\",\"monthlyLimit\":70}]}}";
+    }
+
+    private static String subscription(String plan, int remaining, String nextPlan) {
+        return "{\"plan\":\"" + plan + "\",\"monthlyLimit\":" + (plan.equals("BASIC") ? 30 : 70)
+                + ",\"remaining\":" + remaining + ",\"until\":\"2027-01-23T12:00:00Z\",\"renews\":true,\"nextPlan\":"
+                + (nextPlan == null ? "null" : "\"" + nextPlan + "\"") + "}";
     }
 
     private static String photo(long id, String stage, String takenOn, String projectName) {

@@ -54,7 +54,7 @@ Si encuentras un problema importante fuera del alcance, comunícalo y espera ins
 
 **Android:** Java, Android Studio, XML, Material Components, Retrofit.
 **Backend:** Java, Spring Boot, Maven (con Maven Wrapper), Spring Web, Spring Data JPA, Hibernate, Spring Security, JWT, Bean Validation, JUnit 5.
-**IA:** Claude, con el SDK oficial de Anthropic para Java, solo en el backend y opcional.
+**IA:** Claude, con el SDK oficial de Anthropic para Java, solo en el backend y opcional. Suscripción con Google Play Billing; el backend comprueba cada compra con Google.
 **Base de datos:** MySQL 8, Flyway.
 **Web:** React, TypeScript, Vite, React Router, Vitest.
 

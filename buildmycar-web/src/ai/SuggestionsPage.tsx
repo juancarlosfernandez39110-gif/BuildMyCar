@@ -7,11 +7,20 @@ import { Form, INVALID_COST, TextArea, TextField } from '../ui/Form';
 import { formatCost, parseCost } from '../ui/format';
 import { useRouteId } from '../ui/useRouteId';
 import { useSubmit } from '../ui/useSubmit';
-import { AiPage, AiWarning } from './AiPage';
+import { AiPage, AiWarning, useRefreshRequests } from './AiPage';
 
 /** Propone piezas para un objetivo. No añade ninguna hasta que el usuario lo pide. */
 export function SuggestionsPage() {
   const projectId = useRouteId();
+  return (
+    <AiPage title="Ideas con IA" projectId={projectId}>
+      <Ideas projectId={projectId} />
+    </AiPage>
+  );
+}
+
+function Ideas({ projectId }: { projectId: number }) {
+  const refreshRequests = useRefreshRequests();
   const form = useSubmit();
   const [goal, setGoal] = useState('');
   const [budget, setBudget] = useState('');
@@ -26,12 +35,16 @@ export function SuggestionsPage() {
     }
     form.run(async () => {
       setResult(undefined);
-      setResult(await api.post<Suggestions>(`/projects/${projectId}/ai/suggestions`, { goal, budget: amount }));
+      try {
+        setResult(await api.post<Suggestions>(`/projects/${projectId}/ai/suggestions`, { goal, budget: amount }));
+      } finally {
+        refreshRequests();
+      }
     });
   }
 
   return (
-    <AiPage title="Ideas con IA" projectId={projectId}>
+    <>
       <Form form={form} onSubmit={ask} submitLabel="Pedir ideas">
         <TextArea
           label="¿Qué quieres conseguir?"
@@ -56,7 +69,7 @@ export function SuggestionsPage() {
         </p>
       </Form>
       {result && <Result result={result} projectId={projectId} />}
-    </AiPage>
+    </>
   );
 }
 

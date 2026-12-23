@@ -6,3 +6,10 @@ app:
     # Las pruebas nunca llaman a la IA real, aunque el ordenador tenga una clave.
     api-key: ""
     daily-limit: 3
+  subscription:
+    plans:
+      basic:
+        monthly-limit: 2
+      premium:
+        monthly-limit: 4
+    credentials: ""

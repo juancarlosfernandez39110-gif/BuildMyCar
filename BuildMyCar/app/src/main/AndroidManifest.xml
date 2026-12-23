@@ -32,5 +32,6 @@
         <activity android:name=".part.PartFormActivity" />
         <activity android:name=".ai.SuggestionsActivity" />
         <activity android:name=".ai.SummaryActivity" />
+        <activity android:name=".subscription.SubscriptionActivity" />
     </application>
 </manifest>

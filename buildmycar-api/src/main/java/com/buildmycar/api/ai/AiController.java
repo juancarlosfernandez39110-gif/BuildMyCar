@@ -23,8 +23,8 @@ public class AiController {
 	}
 
 	@GetMapping("/ai")
-	public AiStatusResponse status() {
-		return ai.status();
+	public AiStatusResponse status(@CurrentUserId Long userId) {
+		return ai.status(userId);
 	}
 
 	@PostMapping("/projects/{projectId}/ai/suggestions")

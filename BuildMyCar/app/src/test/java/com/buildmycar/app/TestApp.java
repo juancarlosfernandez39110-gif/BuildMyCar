@@ -1,5 +1,7 @@
 package com.buildmycar.app;
 
+import com.buildmycar.app.subscription.Shop;
+
 import java.io.IOException;
 import java.io.UncheckedIOException;
 
@@ -9,6 +11,7 @@ import mockwebserver3.MockWebServer;
 public class TestApp extends BuildMyCarApp {
 
     public final MockWebServer server = new MockWebServer();
+    final FakeShop shop = new FakeShop();
 
     @Override
     protected String apiUrl() {
@@ -18,6 +21,12 @@ public class TestApp extends BuildMyCarApp {
             throw new UncheckedIOException(ex);
         }
         return server.url("/").toString();
+    }
+
+    @Override
+    public Shop openShop(Shop.Listener listener) {
+        shop.listener = listener;
+        return shop;
     }
 
     @Override

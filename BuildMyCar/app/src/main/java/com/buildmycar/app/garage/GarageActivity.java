@@ -4,6 +4,7 @@ import android.content.Intent;
 
 import com.buildmycar.app.R;
 import com.buildmycar.app.part.CatalogActivity;
+import com.buildmycar.app.subscription.SubscriptionActivity;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.ListActivity;
 import com.buildmycar.app.ui.Row;
@@ -45,6 +46,8 @@ public class GarageActivity extends ListActivity {
     protected void onMenuItem(int itemId) {
         if (itemId == R.id.catalog) {
             startActivity(new Intent(this, CatalogActivity.class));
+        } else if (itemId == R.id.subscription) {
+            startActivity(new Intent(this, SubscriptionActivity.class));
         } else {
             model.logout();
         }

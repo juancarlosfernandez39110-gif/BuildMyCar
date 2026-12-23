@@ -153,17 +153,43 @@ El catálogo se carga desde un archivo al arrancar: ver [`catalog.md`](../docume
 
 | Petición | Datos | Respuesta |
 |---|---|---|
-| `GET /api/ai` | — | 200 con `available`: si este servidor tiene la IA activada |
+| `GET /api/ai` | — | 200 con `available` (si este servidor tiene la IA activada), `subscriptionRequired`, `subscription` y `store` (ver «Suscripción a la IA») |
 | `POST /api/projects/{id}/ai/suggestions` | `goal`; `budget`, opcional | 200 con `advice`, `suggestions`, `total` y `overBudget` |
 | `POST /api/projects/{id}/ai/summary` | — | 200 con `summary` |
 
 - **Son opcionales y están apagadas** mientras `ANTHROPIC_API_KEY` esté vacía en `.env`. Así no se gasta nada: responden 503, la app y la web avisan, y el resto funciona igual.
 - **Para activarlas**, crea una cuenta y una clave en <https://platform.claude.com>, pégala en `ANTHROPIC_API_KEY` y reinicia la API. Desde entonces **cada petición cuesta dinero** (cálculo sin medir: unos 5 céntimos con Claude Opus 5.6). Si tu ordenador ya tiene una variable de entorno con ese nombre, también las activa.
-- Cada usuario puede hacer 20 peticiones al día (`AI_DAILY_LIMIT`); después responde 429. Cuentan también las que fallan. `AI_MODEL` cambia el modelo.
+- Son solo para suscriptores: sin suscripción responden 402. Para probar la IA en tu ordenador sin Google Play, pon `AI_SUBSCRIPTION_REQUIRED=false`; no lo hagas en un servidor público, porque cualquiera gastaría tu dinero.
+- Además del límite del plan, cada usuario puede hacer 20 peticiones al día (`AI_DAILY_LIMIT`); después responde 429. En el límite diario cuentan también las que fallan. `AI_MODEL` cambia el modelo.
 - Las ideas solo contienen piezas del catálogo o personales del usuario. La IA elige cuáles, cuántas y por qué; nombres, precios y totales salen de la base de datos. No se añade nada al proyecto: para eso está `POST /api/projects/{projectId}/parts`.
 - `overBudget` es lo que el total supera a `budget`; 0 si no lo supera o no se indicó.
 - Se envían a Anthropic la marca, el modelo, el año y el motor del coche, el proyecto con sus modificaciones y costes, el objetivo y las piezas disponibles. No se envían el correo, la matrícula, las notas ni las fotos. Con este modelo, Anthropic conserva los datos 30 días.
 - Si el proyecto no existe o es de otro usuario, responde 404. No se guardan ni las preguntas ni las respuestas.
+
+## Suscripción a la IA
+
+| Plan | Precio al mes | Peticiones por mes pagado | Producto en Google Play |
+|---|---|---|---|
+| Básico | 4,99 € | 30 (`AI_BASIC_LIMIT`) | `ai_basic` |
+| Premium | 9,99 € | 70 (`AI_PREMIUM_LIMIT`) | `ai_premium` |
+
+| Petición | Datos | Respuesta |
+|---|---|---|
+| `PUT /api/ai/subscription` | `purchaseToken`, el que Google Play da a la app | 200 con `plan`, `monthlyLimit`, `remaining`, `until`, `renews` y `nextPlan` |
+
+- La paga el usuario en la app con Google Play. El servidor no ve datos de pago: pregunta a Google si la compra es válida y solo entonces da acceso. La web usa la misma suscripción.
+- Rechaza con 409 las compras de otra cuenta, sin pagar o terminadas. Si Google no responde, 503; quien ya tenía acceso lo conserva hasta la fecha pagada.
+- Cada pago empieza un mes con todas las peticiones. Las que no se gastan se pierden y las que fallan no se descuentan. Al agotarlas, la IA responde 429.
+- Subir de plan se paga en el momento y empieza otro mes. Bajar de plan se aplica al renovarse.
+- El servidor vuelve a preguntar a Google como mucho cada hora de uso, así que una devolución puede tardar una hora en notarse.
+
+**Para activarla:**
+
+1. Crea una cuenta en [Google Play Console](https://play.google.com/console) (25 $, una sola vez) y configura los cobros.
+2. Sube la app y crea las suscripciones `ai_basic` y `ai_premium`, cada una con un plan básico mensual que se renueve solo. **Los precios se ponen ahí**; la app enseña los que tenga Google Play.
+3. Crea una cuenta de servicio y dale permisos sobre pedidos y suscripciones, como explica [la guía de Google](https://developers.google.com/android-publisher/getting_started). Descarga su clave en JSON y guárdala fuera del repositorio.
+4. Escribe la ruta de ese archivo en `GOOGLE_PLAY_CREDENTIALS`, dentro de `.env`, y reinicia la API. Sin ella, nadie puede suscribirse.
+5. Antes de publicar, compra con una cuenta de prueba de Google Play, que no paga.
 
 ## Pruebas
 

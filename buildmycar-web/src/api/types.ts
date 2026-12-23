@@ -100,8 +100,24 @@ export interface Photo {
   height: number;
 }
 
+export const PLANS = { BASIC: 'Básico', PREMIUM: 'Premium' };
+export type Plan = keyof typeof PLANS;
+
+export interface Subscription {
+  plan: Plan;
+  monthlyLimit: number;
+  remaining: number;
+  /** Momento en que se renueva o, si no se renueva, en que termina. */
+  until: string;
+  renews: boolean;
+  /** Plan al que cambia al renovarse. */
+  nextPlan: Plan | null;
+}
+
 export interface AiStatus {
   available: boolean;
+  subscriptionRequired: boolean;
+  subscription: Subscription | null;
 }
 
 export interface Suggestion {

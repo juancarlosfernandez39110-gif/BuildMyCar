@@ -43,6 +43,7 @@ dependencies {
     implementation(libs.retrofit.gson)
     implementation(libs.okhttp)
     implementation(libs.glide)
+    implementation(libs.billing)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
