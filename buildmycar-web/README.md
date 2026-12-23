@@ -43,7 +43,7 @@ De momento solo funciona en tu ordenador: publicarla en internet está pendiente
 - `src/ui/`: piezas comunes (formularios, ventanas, formatos).
 - `src/styles.css`: diseño. Los colores son los de la app Android.
 - `src/ui/NightCar.tsx` y `src/ui/CategoryIcon.tsx`: el taller y el coche de la entrada, y los dibujos de cada categoría. Son propios; la letra de los títulos es Saira, gratuita (licencia OFL).
-- El resto, una carpeta por tema: `auth`, `garage`, `project`, `modification`, `budget`, `part`, `photo`, `ai`, `social` y `car3d` (el coche en 3D, con Three.js).
+- El resto, una carpeta por tema: `auth`, `garage`, `project`, `modification`, `budget`, `part`, `photo`, `ai`, `social`, `video` (el vídeo del antes y el después) y `car3d` (el coche en 3D, con Three.js).
 
 El navegador pide los datos a la propia web, en `/api`, y Vite los reenvía a la API (`vite.config.ts`). Así la API no necesita permisos especiales para la web.
 

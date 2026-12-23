@@ -22,6 +22,7 @@ import { ProfilePage } from './social/ProfilePage';
 import { SharingPage } from './social/SharingPage';
 import { Header } from './ui/Header';
 import { Page } from './ui/Page';
+import { VideoPage } from './video/VideoPage';
 
 export function App() {
   const token = useToken();
@@ -49,6 +50,7 @@ export function App() {
         <Route path="/proyectos/:id/compartir" element={<SharingPage />} />
         <Route path="/proyectos/:id/fotos" element={<PhotosPage of="project" />} />
         <Route path="/proyectos/:id/fotos/nueva" element={<PhotoFormPage of="project" />} />
+        <Route path="/proyectos/:id/video" element={<VideoPage />} />
         <Route path="/proyectos/:id/modificaciones/nueva" element={<ModificationFormPage />} />
         <Route path="/proyectos/:id/piezas" element={<CatalogPage choosing />} />
         <Route path="/proyectos/:id/ideas" element={<SuggestionsPage />} />
