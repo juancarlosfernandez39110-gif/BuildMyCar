@@ -5,6 +5,10 @@
         android:title="@string/view_profile"
         android:visible="false" />
     <item
+        android:id="@+id/qr"
+        android:title="@string/qr_poster"
+        android:visible="false" />
+    <item
         android:id="@+id/edit_sharing"
         android:title="@string/edit_sharing"
         android:visible="false" />

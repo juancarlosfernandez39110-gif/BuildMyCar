@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Builds del mismo modelo, en la ficha del coche -->
+    <string name="similar_title">Otros %1$s %2$s</string>
+    <string name="similar_empty">Todavía nadie más ha compartido un build de un %1$s %2$s.</string>
+    <string name="similar_failed">No se han podido cargar los builds de otros usuarios.</string>
+    <string name="similar_more">Hay más. Búscalos en «Explorar».</string>
+    <string name="similar_subtitle">%1$s · %2$d · \@%3$s</string>
+    <string name="similar_without_parts">Todavía sin modificaciones</string>
+    <string name="similar_more_parts">%1$s y %2$d más</string>
+    <string name="similar_costs">%1$s gastados de %2$s previstos</string>
+    <string name="similar_costs_hidden">No enseña los costes</string>
+
+    <!-- Cartel con el QR de un build -->
+    <string name="qr_poster">Cartel con QR</string>
+    <string name="qr_create">Crear QR</string>
+    <string name="qr_print">Imprimir cartel</string>
+    <string name="qr_cancel">Anular QR</string>
+    <string name="qr_cancel_title">¿Anular este QR?</string>
+    <string name="qr_cancel_message">Los carteles que ya hayas impreso dejarán de funcionar para siempre. Después puedes crear otro QR.</string>
+    <string name="qr_local">Este QR todavía no funciona en el móvil de otra persona. BuildMyCar aún no está publicada en internet. Cuando lo esté, el QR cambiará: espera a entonces para imprimir el cartel.</string>
+    <string name="qr_help">Quien escanee el QR verá este build sin tener cuenta: el coche, tu nombre de usuario, las modificaciones y las fotos, pero no los costes. No verá nada más de ti. Puedes anular el QR cuando quieras.</string>
+    <string name="qr_help_costs">Quien escanee el QR verá este build sin tener cuenta: el coche, tu nombre de usuario, las modificaciones y las fotos, y también los costes, porque los enseñas. No verá nada más de ti. Puedes anular el QR cuando quieras.</string>
+    <string name="qr_description">Cartel de %1$s con su código QR</string>
+    <string name="qr_call">Escanéame y mira qué lleva</string>
+    <string name="qr_foot">\@%1$s en BuildMyCar</string>
+</resources>

@@ -20,6 +20,10 @@ public class SocialRuleException extends RuntimeException {
 		return new SocialRuleException(HttpStatus.CONFLICT, "Crea tu perfil público antes de compartir un proyecto");
 	}
 
+	static SocialRuleException notShared() {
+		return new SocialRuleException(HttpStatus.CONFLICT, "Comparte el proyecto antes de crear su QR");
+	}
+
 	static SocialRuleException ownContent() {
 		return new SocialRuleException(HttpStatus.CONFLICT, "No puedes denunciar tu propio contenido");
 	}
