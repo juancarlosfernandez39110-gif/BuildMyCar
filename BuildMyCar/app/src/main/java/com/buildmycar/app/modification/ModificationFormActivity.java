@@ -4,10 +4,9 @@ import android.text.method.DigitsKeyListener;
 import android.view.View;
 import android.widget.EditText;
 
-import androidx.lifecycle.ViewModelProvider;
-
 import com.buildmycar.app.R;
 import com.buildmycar.app.databinding.ActivityModificationFormBinding;
+import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.FormActivity;
 import com.buildmycar.app.ui.Numbers;
 import com.buildmycar.app.ui.Screens;
@@ -25,7 +24,7 @@ public class ModificationFormActivity extends FormActivity<Modification> {
     @Override
     protected void createScreen() {
         binding = ActivityModificationFormBinding.inflate(getLayoutInflater());
-        model = new ViewModelProvider(this).get(ModificationFormViewModel.class);
+        model = ApiViewModel.of(this, ModificationFormViewModel.class);
         createForm(binding.getRoot(), binding.toolbar, binding.progress, binding.save, binding.error,
                 Map.of("name", binding.nameLayout, "category", binding.categoryLayout, "status", binding.statusLayout,
                         "quantity", binding.quantityLayout, "plannedCost", binding.plannedCostLayout,

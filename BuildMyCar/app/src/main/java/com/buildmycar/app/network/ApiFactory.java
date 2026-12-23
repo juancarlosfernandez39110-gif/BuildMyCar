@@ -1,5 +1,8 @@
 package com.buildmycar.app.network;
 
+import android.os.Handler;
+import android.os.Looper;
+
 import com.buildmycar.app.session.SessionStore;
 
 import okhttp3.OkHttpClient;
@@ -26,6 +29,7 @@ public final class ApiFactory {
         return new Retrofit.Builder()
                 .baseUrl(url)
                 .client(client)
+                .callbackExecutor(new Handler(Looper.getMainLooper())::post)
                 .addConverterFactory(GsonConverterFactory.create())
                 .build()
                 .create(BuildMyCarApi.class);

@@ -2,11 +2,10 @@ package com.buildmycar.app.project;
 
 import android.content.Intent;
 
-import androidx.lifecycle.ViewModelProvider;
-
 import com.buildmycar.app.R;
 import com.buildmycar.app.modification.Modification;
 import com.buildmycar.app.modification.ModificationFormActivity;
+import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.ListActivity;
 import com.buildmycar.app.ui.Numbers;
 import com.buildmycar.app.ui.Row;
@@ -23,9 +22,8 @@ public class ProjectActivity extends ListActivity {
     @Override
     protected void createScreen() {
         id = getIntent().getLongExtra(EXTRA_ID, 0);
-        model = new ViewModelProvider(this).get(ProjectViewModel.class);
+        model = ApiViewModel.of(this, ProjectViewModel.class);
         createList(R.menu.project, R.string.add_modification);
-        showBackButton();
         observe(model.project, this::load, project -> setTitle(project.name()));
         observeList(model.modifications, R.string.modifications_empty, this::toRow);
         observe(model.deleting, this::delete, nothing -> finish());

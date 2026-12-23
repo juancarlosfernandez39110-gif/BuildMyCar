@@ -1,9 +1,8 @@
 package com.buildmycar.app.garage;
 
-import androidx.lifecycle.ViewModelProvider;
-
 import com.buildmycar.app.R;
 import com.buildmycar.app.databinding.ActivityCarFormBinding;
+import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.FormActivity;
 import com.buildmycar.app.ui.Numbers;
 
@@ -20,7 +19,7 @@ public class CarFormActivity extends FormActivity<Car> {
                 Map.of("brand", binding.brandLayout, "model", binding.modelLayout, "year", binding.yearLayout,
                         "engine", binding.engineLayout, "licensePlate", binding.licensePlateLayout,
                         "notes", binding.notesLayout),
-                new ViewModelProvider(this).get(CarFormViewModel.class), R.string.add_car, R.string.edit_car);
+                ApiViewModel.of(this, CarFormViewModel.class), R.string.add_car, R.string.edit_car);
     }
 
     @Override

@@ -42,6 +42,7 @@ public abstract class ListActivity extends SessionActivity {
         binding.list.setAdapter(new ConcatAdapter(header, rows, emptyMessage));
         binding.add.setText(addText);
         binding.add.setOnClickListener(view -> addItem());
+        binding.toolbar.setNavigationOnClickListener(view -> finish());
         binding.toolbar.inflateMenu(menu);
         binding.toolbar.setOnMenuItemClickListener(item -> {
             onMenuItem(item.getItemId());
@@ -49,10 +50,8 @@ public abstract class ListActivity extends SessionActivity {
         });
     }
 
-    protected final void showBackButton() {
-        binding.toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
-        binding.toolbar.setNavigationContentDescription(R.string.back);
-        binding.toolbar.setNavigationOnClickListener(view -> finish());
+    protected final void hideBackButton() {
+        binding.toolbar.setNavigationIcon(null);
     }
 
     @Override

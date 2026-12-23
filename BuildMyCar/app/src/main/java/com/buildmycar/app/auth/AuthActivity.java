@@ -6,13 +6,13 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.lifecycle.ViewModelProvider;
 
 import com.buildmycar.app.BuildMyCarApp;
 import com.buildmycar.app.R;
 import com.buildmycar.app.databinding.ActivityAuthBinding;
 import com.buildmycar.app.garage.GarageActivity;
 import com.buildmycar.app.network.ApiResult;
+import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.FormErrors;
 import com.buildmycar.app.ui.Screens;
 
@@ -32,7 +32,7 @@ public class AuthActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityAuthBinding.inflate(getLayoutInflater());
         Screens.show(this, binding.getRoot());
-        model = new ViewModelProvider(this).get(AuthViewModel.class);
+        model = ApiViewModel.of(this, AuthViewModel.class);
         errors = new FormErrors(Map.of("email", binding.emailLayout, "password", binding.passwordLayout),
                 binding.error);
 

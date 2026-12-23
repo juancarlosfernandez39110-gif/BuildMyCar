@@ -39,12 +39,14 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.shadows.ShadowDialog;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
 import java.util.function.BooleanSupplier;
 
 import mockwebserver3.Dispatcher;
@@ -75,7 +77,7 @@ public class ScreensTest {
             public MockResponse dispatch(RecordedRequest request) {
                 requests.add(request);
                 MockResponse response = responses.get(request.getMethod() + " " + request.getUrl().encodedPath());
-                return response == null ? new MockResponse(404) : response;
+                return response == null ? new MockResponse.Builder().code(404).build() : response;
             }
         });
         respond("GET /api/cars", 200, "[" + CAR + "]");
@@ -371,11 +373,11 @@ public class ScreensTest {
 
     /** Las respuestas llegan por otro hilo: deja trabajar a la pantalla hasta que se cumpla la condición. */
     private static void waitUntil(BooleanSupplier condition) {
-        long limit = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+        Instant limit = Instant.now().plusSeconds(10);
         while (!condition.getAsBoolean()) {
-            assertTrue("La pantalla no ha llegado al estado esperado", System.nanoTime() < limit);
-            shadowOf(Looper.getMainLooper()).idleFor(20, TimeUnit.MILLISECONDS);
-            Thread.yield();
+            assertTrue("La pantalla no ha llegado al estado esperado", Instant.now().isBefore(limit));
+            shadowOf(Looper.getMainLooper()).idle();
+            LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(10));
         }
     }
 

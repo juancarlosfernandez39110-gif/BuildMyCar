@@ -3,7 +3,7 @@
 Actualizar al cerrar cada tarea. Máximo ~30 líneas.
 
 ## Fase actual
-Fase 2 — Garaje (servidor terminado).
+Fase 3 — Proyectos y modificaciones (servidor y app Android terminados).
 
 ## Terminado
 - [x] Definición de contexto y reglas (`AGENTS.md`, `context.md`).
@@ -13,16 +13,21 @@ Fase 2 — Garaje (servidor terminado).
 - [x] Base de `buildmycar-api`: Spring Boot, Maven Wrapper, MySQL, Flyway y Docker Compose. Arranque en `buildmycar-api/README.md`.
 - [x] Tabla `users`, registro, login y cierre de sesión con JWT. Rutas en `buildmycar-api/README.md`.
 - [x] Garaje: tabla `cars` y rutas para añadir, ver, editar y borrar coches propios. Rutas en `buildmycar-api/README.md`.
+- [x] Proyectos y modificaciones: tablas `projects` y `modifications`, y sus rutas en `buildmycar-api/README.md`.
+- [x] Decisión: al borrar un coche se borran sus proyectos y modificaciones.
+- [x] App Android en `BuildMyCar/`: cuenta, garaje, ficha del coche, proyectos y modificaciones.
 
 ## En curso
 - Nada.
 
 ## Siguiente
-1. Fase 3 — Proyectos y modificaciones, cuando el propietario apruebe pasar de fase.
+1. Fase 4 — Presupuestos, cuando el propietario apruebe pasar de fase.
 
 ## Decisiones pendientes del propietario
 - Eslogan, paleta de colores y logotipo.
 - Tecnología de la web (decidir antes de esa fase).
 
 ## Problemas conocidos
+- La app no se ha probado todavía en un emulador ni en un móvil, solo con pruebas automáticas.
+- La app usa los colores por defecto de Material y no tiene icono propio hasta definir paleta y logotipo.
 - El login no limita los intentos fallidos: resolver antes de publicar la API.
