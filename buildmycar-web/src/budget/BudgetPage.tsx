@@ -1,5 +1,6 @@
 import { api } from '../api/client';
 import { CATEGORIES, type Budget } from '../api/types';
+import { CategoryIcon } from '../ui/CategoryIcon';
 import { Page, Pending } from '../ui/Page';
 import { useLoad } from '../ui/useLoad';
 import { useRouteId } from '../ui/useRouteId';
@@ -23,7 +24,12 @@ export function BudgetPage({ of }: { of: 'car' | 'project' }) {
       <BudgetCard title="Total" totals={budget.data.total} />
       <div className="budgets">
         {budget.data.categories.map(({ category, total }) => (
-          <BudgetCard key={category} title={CATEGORIES[category]} totals={total} />
+          <BudgetCard
+            key={category}
+            title={CATEGORIES[category]}
+            icon={<CategoryIcon category={category} />}
+            totals={total}
+          />
         ))}
       </div>
     </Page>

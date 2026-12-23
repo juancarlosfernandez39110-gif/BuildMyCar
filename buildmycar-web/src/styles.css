@@ -3,18 +3,20 @@
   --accent: #ffb300;
   --on-accent: #000;
   --background: #000;
-  --surface: #141416;
-  --surface-high: #1e1e21;
-  --surface-highest: #2a2a2e;
-  --outline: #6f6f76;
-  --text: #f4f4f5;
-  --text-soft: #a9a9b0;
+  --surface: #14110c;
+  --surface-high: #1e1911;
+  --surface-highest: #30291c;
+  --outline: #7a705e;
+  --text: #f7f4ee;
+  --text-soft: #b5ac9b;
+  --light: #ffd980;
   --error: #ff6b6b;
-  --radius: 12px;
-  --title: 'Roboto Condensed Variable', 'Arial Narrow', sans-serif;
+  --radius: 10px;
+  --title: 'Saira Variable', 'Segoe UI', sans-serif;
 
   color-scheme: dark;
-  background: var(--background);
+  /* La luz del techo del taller cae desde arriba. */
+  background: radial-gradient(1100px 620px at 50% 0, #2b1d05, #0a0704 62%, var(--background)) no-repeat var(--background);
   color: var(--text);
   font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
   accent-color: var(--accent);
@@ -54,6 +56,7 @@ h3,
 legend {
   font-family: var(--title);
   font-weight: 700;
+  font-stretch: 112%;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -107,7 +110,8 @@ textarea {
 
 /* Cabecera */
 .header {
-  border-bottom: 1px solid var(--surface-highest);
+  position: relative;
+  z-index: 2;
 }
 
 .header-row,
@@ -153,7 +157,96 @@ textarea {
 }
 
 .header nav > .active {
-  box-shadow: inset 0 -2px var(--accent);
+  box-shadow: 0 2px var(--accent);
+}
+
+/* Entrada: el taller de noche, con el formulario a la derecha o, en el móvil, debajo del coche. */
+.auth {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.auth .page {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth h1 {
+  font-size: clamp(2.2rem, 1.8rem + 1.6vw, 3rem);
+}
+
+.studio-ceiling,
+.studio-car {
+  display: block;
+  width: 100%;
+  animation: lights-on 0.9s steps(1) both;
+}
+
+.studio-ceiling {
+  height: clamp(110px, 24vh, 230px);
+}
+
+.studio-car {
+  animation-delay: 0.35s;
+  overflow: visible;
+}
+
+/* Los tubos parpadean al encenderse y se quedan fijos. */
+@keyframes lights-on {
+  0% {
+    opacity: 0.15;
+  }
+  25% {
+    opacity: 0.8;
+  }
+  40% {
+    opacity: 0.3;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 859px) {
+  .auth .page {
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 860px) {
+  .auth {
+    display: grid;
+    grid-template-columns: 1fr minmax(380px, 460px);
+    align-items: center;
+  }
+
+  .studio {
+    display: contents;
+  }
+
+  .studio-ceiling {
+    position: absolute;
+    top: 0;
+  }
+
+  .studio-car {
+    padding-left: 3vw;
+    margin-top: 20vh;
+  }
+
+  .auth .page {
+    margin-top: 12vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Página */
@@ -243,18 +336,21 @@ textarea {
 
 /* Botones y enlaces */
 .button {
+  --glow: 0 0 24px rgb(255 179 0 / 28%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   padding: 0.5rem 1.25rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--accent);
+  box-shadow: var(--glow);
   color: var(--on-accent);
   font-weight: 600;
   text-align: center;
   cursor: pointer;
+  transition: background 0.15s;
 }
 
 .button:hover {
@@ -262,15 +358,17 @@ textarea {
 }
 
 .button-quiet {
+  --glow: inset 0 1px rgb(255 217 128 / 18%);
   background: var(--surface-highest);
   color: var(--text);
 }
 
 .button-quiet:hover {
-  background: #38383d;
+  background: #42382a;
 }
 
 .button-danger {
+  --glow: none;
   background: var(--error);
 }
 
@@ -312,12 +410,15 @@ button:disabled {
   overflow: hidden;
   border: 0;
   border-radius: var(--radius);
-  background: var(--surface);
+  background: linear-gradient(var(--surface-high), var(--surface));
+  /* Filo de luz en el borde de arriba. */
+  box-shadow: inset 0 1px rgb(255 217 128 / 28%);
+  transition: box-shadow 0.2s;
 }
 
 a.card:hover,
 button.card:hover {
-  background: var(--surface-high);
+  box-shadow: inset 0 0 0 1px var(--accent), 0 8px 32px rgb(255 179 0 / 16%);
 }
 
 .card-body {
@@ -326,17 +427,49 @@ button.card:hover {
 
 .garage {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
   gap: 1.5rem;
 }
 
 .car-card {
+  position: relative;
   height: 100%;
 }
 
 .car-card .photo {
-  aspect-ratio: 16 / 9;
-  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.car-card .photo img {
+  transition: scale 0.4s ease-out;
+}
+
+.car-card:hover .photo img {
+  scale: 1.04;
+}
+
+/* El nombre va sobre la parte baja de la foto, oscurecida para que se lea. */
+.car-card .card-body {
+  position: absolute;
+  inset: auto 0 0;
+  padding-top: 4rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 72%) 45%, rgb(0 0 0 / 88%));
+}
+
+.car-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 179 0 / 28%);
+}
+
+.car-card:hover::after {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.car-card .soft {
+  color: #ddd6c8;
 }
 
 .list {
@@ -356,10 +489,56 @@ button.card:hover {
 }
 
 .modification {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+@media (min-width: 560px) {
+  .modification {
+    grid-template-columns: 34px 1fr auto;
+  }
+}
+
+@media (max-width: 559px) {
+  .modification .costs {
+    grid-column: 2;
+  }
+}
+
+.category-icon {
+  width: 34px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Testigo de cada estado: apagado, con el borde encendido, encendido o tachado. */
+.status::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 0.5rem;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+}
+
+.status-PURCHASED::before {
+  border-color: var(--accent);
+}
+
+.status-INSTALLED::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.status-DISCARDED {
+  text-decoration: line-through;
 }
 
 .costs {
@@ -385,7 +564,7 @@ button.card:hover {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: var(--surface-high);
+  background: radial-gradient(circle at 50% 0, #3a2807, #0a0704 75%);
 }
 
 .photo img {
@@ -398,18 +577,112 @@ button.card:hover {
   place-content: stretch;
 }
 
-.photo svg {
-  width: 48px;
-  fill: var(--outline);
+.night-car {
+  width: 100%;
+  height: 100%;
+}
+
+.photo:has(.night-car) {
+  place-content: stretch;
+}
+
+/* Foto a todo el ancho de la ventana, que se funde con el fondo, y el título encima. */
+.hero {
+  display: grid;
+  margin: -2rem calc(50% - 50vw) 0;
+}
+
+.hero > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.hero .page-head {
+  z-index: 1;
+  align-self: end;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+  /* El espacio vacío de encima de la foto deja pasar los clics. */
+  pointer-events: none;
+}
+
+.hero .page-head a,
+.hero .page-head button,
+.hero dialog {
+  pointer-events: auto;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 1.4rem + 3.4vw, 4.25rem);
+}
+
+.hero h1,
+.hero .subtitle,
+.hero .back {
+  text-shadow: 0 1px 12px #000, 0 0 3px #000;
+}
+
+.hero .back {
+  color: var(--text);
+}
+
+.subtitle {
+  margin-top: 0.35rem;
 }
 
 .cover {
   position: relative;
-  aspect-ratio: 21 / 9;
-  min-height: 220px;
-  width: 100%;
-  border-radius: var(--radius);
+  height: clamp(300px, 58vh, 600px);
   overflow: hidden;
+}
+
+.cover .photo img {
+  object-position: 50% 60%;
+}
+
+.cover > .photo {
+  mask-image: linear-gradient(#000 45%, transparent);
+}
+
+@media (min-width: 860px) {
+  /* La cabecera queda encima de la foto. */
+  .hero {
+    margin-top: calc(-2rem - 74px);
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 150px;
+    background: linear-gradient(rgb(0 0 0 / 85%), transparent);
+    pointer-events: none;
+  }
+
+  .cover {
+    height: clamp(400px, 68vh, 680px);
+  }
+
+  .header:has(+ .page .hero) nav > * {
+    color: var(--text);
+  }
+}
+
+/* En pantallas estrechas los botones van debajo de la foto, para no taparla. */
+@media (max-width: 859px) {
+  .hero .page-head .actions {
+    width: 100%;
+  }
+
+  .hero .page-head {
+    margin-top: 180px;
+  }
+
+  .cover {
+    height: 300px;
+  }
 }
 
 .cover .photo {
@@ -418,15 +691,25 @@ button.card:hover {
 }
 
 .button-over {
+  --glow: none;
   position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  background: var(--surface-highest);
+  z-index: 2;
+  top: 1rem;
+  right: clamp(1rem, 4vw, 2rem);
+  background: rgb(20 17 12 / 80%);
+  box-shadow: inset 0 0 0 1px rgb(255 179 0 / 45%);
   color: var(--text);
 }
 
 .button-over:hover {
-  background: #38383d;
+  background: var(--surface-highest);
+}
+
+@media (min-width: 860px) {
+  .button-over {
+    top: 5.5rem;
+    right: max(2rem, calc(50vw - 590px + 2rem));
+  }
 }
 
 .comparison {
@@ -466,6 +749,7 @@ button.card:hover {
 }
 
 .timeline li::before {
+  box-shadow: 0 0 12px var(--accent);
   content: '';
   position: absolute;
   top: 0.5rem;
@@ -513,6 +797,21 @@ button.card:hover {
   font-size: 1.3rem;
 }
 
+.budget h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.budget h2 .category-icon {
+  width: 26px;
+}
+
+.used {
+  color: var(--accent);
+  font: 700 1.15rem/1.4 var(--title);
+}
+
 .budget dt {
   color: var(--text-soft);
 }
@@ -527,17 +826,20 @@ button.card:hover {
 }
 
 .bar {
-  height: 6px;
-  margin: 0.5rem 0 0.25rem;
-  overflow: hidden;
-  border-radius: 3px;
+  /* Veinte segmentos inclinados, como las luces de cambio de marcha. */
+  height: 16px;
+  margin: 0.6rem 0 0.4rem;
   background: var(--surface-highest);
+  mask-image: repeating-linear-gradient(104deg, #000 0 calc(5% - 4px), transparent calc(5% - 3px) 5%);
 }
 
 .bar > div {
   height: 100%;
-  border-radius: inherit;
-  background: var(--accent);
+  background: linear-gradient(90deg, #d98f00, var(--accent) 60%, var(--light));
+}
+
+.bar-over > div {
+  background: linear-gradient(90deg, var(--accent), var(--error) 85%);
 }
 
 .budgets {
@@ -579,10 +881,25 @@ button.card:hover {
   gap: 0.75rem;
 }
 
+.part .category-icon {
+  grid-row: 1 / 4;
+  margin-top: 0.1rem;
+}
+
+.part > :not(svg) {
+  grid-column: 2;
+}
+
+.part-price {
+  margin-top: 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .part {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-content: start;
+  gap: 0.2rem 1rem;
   width: 100%;
   height: 100%;
   text-align: left;
@@ -616,8 +933,8 @@ button.card:hover {
   min-height: 48px;
   padding: 0.65rem 0.9rem;
   border: 1px solid var(--outline);
-  border-radius: 6px;
-  background: var(--background);
+  border-radius: 8px;
+  background: rgb(0 0 0 / 60%);
 }
 
 .field textarea {
@@ -676,7 +993,7 @@ button.card:hover {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   border: 1px solid var(--outline);
-  border-radius: 999px;
+  border-radius: 8px;
   overflow: hidden;
 }
 

@@ -1,4 +1,4 @@
-import '@fontsource-variable/roboto-condensed';
+import '@fontsource-variable/saira/wdth.css';
 import './styles.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
