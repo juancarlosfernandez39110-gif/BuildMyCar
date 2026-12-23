@@ -4,6 +4,7 @@
 
 - Coste previsto: lo que el usuario estima gastar.
 - Coste real: lo que finalmente pagó (puede estar vacío mientras no se compre).
+- El coste real es obligatorio para pasar una modificación a PURCHASED o INSTALLED, y no se puede vaciar mientras siga en uno de esos estados. Puede ser 0 (por ejemplo, una pieza regalada). Se valida en el backend.
 - Cantidad: número de unidades (por defecto 1).
 
 ## Totales
