@@ -7,6 +7,7 @@ import com.buildmycar.app.ai.SuggestionsQuery;
 import com.buildmycar.app.auth.Credentials;
 import com.buildmycar.app.auth.Session;
 import com.buildmycar.app.budget.Budget;
+import com.buildmycar.app.car3d.CarLook;
 import com.buildmycar.app.garage.Car;
 import com.buildmycar.app.garage.CarBrand;
 import com.buildmycar.app.homologation.Guide;
@@ -65,6 +66,9 @@ public interface BuildMyCarApi {
 
     @PUT("api/cars/{id}")
     Call<Car> updateCar(@Path("id") long id, @Body Car car);
+
+    @PUT("api/cars/{id}/look")
+    Call<Car> changeCarLook(@Path("id") long id, @Body CarLook look);
 
     @DELETE("api/cars/{id}")
     Call<Void> deleteCar(@Path("id") long id);

@@ -5,12 +5,16 @@ import java.time.temporal.ChronoUnit;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 import org.hibernate.annotations.Formula;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "cars")
@@ -41,6 +45,17 @@ public class Car {
 	@Column(length = 2000)
 	private String notes;
 
+	@Enumerated(EnumType.STRING)
+	@JdbcTypeCode(SqlTypes.VARCHAR)
+	@Column(length = 20)
+	private CarColor color;
+
+	/** Null si se usa la carrocería habitual del modelo. */
+	@Enumerated(EnumType.STRING)
+	@JdbcTypeCode(SqlTypes.VARCHAR)
+	@Column(length = 20)
+	private CarBody body;
+
 	@Column(nullable = false, updatable = false)
 	private Instant createdAt;
 
@@ -59,12 +74,21 @@ public class Car {
 	}
 
 	public void update(CarRequest data) {
+		if (!data.brand().equals(brand) || !data.model().equals(model)) {
+			// La carrocería elegida era la del modelo anterior.
+			this.body = null;
+		}
 		this.brand = data.brand();
 		this.model = data.model();
 		this.year = data.year();
 		this.engine = data.engine();
 		this.licensePlate = data.licensePlate();
 		this.notes = data.notes();
+	}
+
+	public void changeLook(CarLookRequest look) {
+		this.color = look.color();
+		this.body = look.body();
 	}
 
 	public Long getId() {
@@ -97,6 +121,14 @@ public class Car {
 
 	public String getNotes() {
 		return notes;
+	}
+
+	public CarColor getColor() {
+		return color;
+	}
+
+	public CarBody getBody() {
+		return body;
 	}
 
 	public Instant getCreatedAt() {

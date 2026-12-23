@@ -35,6 +35,13 @@ public class CarService {
 	}
 
 	@Transactional
+	public CarResponse changeLook(Long userId, Long carId, CarLookRequest look) {
+		Car car = findOwned(userId, carId);
+		car.changeLook(look);
+		return CarResponse.from(car);
+	}
+
+	@Transactional
 	public void delete(Long userId, Long carId) {
 		cars.delete(findOwned(userId, carId));
 	}
