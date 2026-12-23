@@ -3,6 +3,7 @@ package com.buildmycar.app.ui;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -11,7 +12,8 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.buildmycar.app.databinding.ItemRowBinding;
+import com.buildmycar.app.R;
+import com.buildmycar.app.photo.PhotoLoader;
 
 import java.util.function.LongConsumer;
 
@@ -36,19 +38,28 @@ final class RowAdapter extends ListAdapter<Row, RowAdapter.Holder> {
         this.onClick = onClick;
     }
 
+    @Override
+    public int getItemViewType(int position) {
+        Row.Cover cover = getItem(position).cover();
+        return cover != null && cover.large() ? R.layout.item_row_large : R.layout.item_row;
+    }
+
     @NonNull
     @Override
-    public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new Holder(ItemRowBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
+    public Holder onCreateViewHolder(@NonNull ViewGroup parent, int layout) {
+        return new Holder(LayoutInflater.from(parent.getContext()).inflate(layout, parent, false));
     }
 
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         Row row = getItem(position);
-        holder.binding.title.setText(row.title());
-        showOptional(holder.binding.subtitle, row.subtitle());
-        showOptional(holder.binding.detail, row.detail());
-        holder.binding.getRoot().setOnClickListener(view -> onClick.accept(row.id()));
+        holder.title.setText(row.title());
+        showOptional(holder.subtitle, row.subtitle());
+        showOptional(holder.detail, row.detail());
+        holder.cover.setVisibility(row.cover() == null ? View.GONE : View.VISIBLE);
+        PhotoLoader.of(holder.cover).show(holder.cover, row.cover() == null ? null : row.cover().photoId(),
+                getItemViewType(position) == R.layout.item_row_large ? PhotoLoader.IMAGE : PhotoLoader.THUMBNAIL);
+        holder.itemView.setOnClickListener(view -> onClick.accept(row.id()));
     }
 
     private static void showOptional(TextView view, @Nullable String text) {
@@ -56,13 +67,20 @@ final class RowAdapter extends ListAdapter<Row, RowAdapter.Holder> {
         view.setVisibility(text == null ? View.GONE : View.VISIBLE);
     }
 
+    /** Los dos diseños de fila tienen las mismas vistas. */
     static final class Holder extends RecyclerView.ViewHolder {
 
-        final ItemRowBinding binding;
+        final ImageView cover;
+        final TextView title;
+        final TextView subtitle;
+        final TextView detail;
 
-        Holder(ItemRowBinding binding) {
-            super(binding.getRoot());
-            this.binding = binding;
+        Holder(View root) {
+            super(root);
+            cover = root.findViewById(R.id.cover);
+            title = root.findViewById(R.id.title);
+            subtitle = root.findViewById(R.id.subtitle);
+            detail = root.findViewById(R.id.detail);
         }
     }
 }

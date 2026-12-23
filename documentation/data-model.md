@@ -10,13 +10,15 @@ El modelo evolucionará por fases: crear cada tabla solo cuando su fase la neces
 - Fase 3: projects, modifications
 - Fase 4: (sin tablas nuevas; cálculos sobre modifications)
 - Fase 5: parts (con propietario opcional; la marca es un texto de la pieza)
-- Fase 6: photos
+- Fase 6: photos, photo_files (las imágenes, aparte para que listar fotos no las lea)
 - Fase 9: tablas sociales (por definir)
 
 ## Reglas
 
 - Cada coche pertenece a un usuario; proyectos, modificaciones y fotos se acceden siempre a través de su coche y su usuario.
 - Al borrar un coche se borran sus proyectos, y al borrar un proyecto, sus modificaciones. La app avisa antes.
+- Cada foto pertenece a un coche y, si se hizo para un proyecto, también a él. Al borrar el coche se borra; al borrar solo el proyecto, se queda en el coche.
+- Momentos de una foto: BEFORE, DURING, AFTER. La portada de un coche o proyecto es su foto más reciente; no se guarda.
 - Categorías de una modificación (lista fija): ENGINE, EXHAUST, TRANSMISSION, SUSPENSION, BRAKES, WHEELS, EXTERIOR, INTERIOR, ELECTRONICS, OTHER.
 - Importes en `DECIMAL`.
 - Una modificación creada desde una pieza copia su nombre, categoría y precio, y no queda enlazada a ella.

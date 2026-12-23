@@ -1,7 +1,5 @@
 package com.buildmycar.app.ui;
 
-import android.view.View;
-
 import androidx.annotation.MenuRes;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
@@ -19,6 +17,7 @@ import java.util.stream.Collectors;
 /** Pantalla con cabecera opcional, lista y botón de añadir. */
 public abstract class ListActivity extends LoadingActivity {
 
+    private final CoverAdapter cover = new CoverAdapter(this::openPhotos);
     private final TextAdapter header = new TextAdapter();
     private final BudgetAdapter budget = new BudgetAdapter(this::openBudget);
     private final RowAdapter rows = new RowAdapter(this::openItem);
@@ -36,6 +35,10 @@ public abstract class ListActivity extends LoadingActivity {
     protected void openBudget() {
     }
 
+    /** Solo se llama en las pantallas con foto de portada. */
+    protected void openPhotos() {
+    }
+
     protected final void createList(@MenuRes int menu, @StringRes int addText) {
         createList(addText);
         binding.toolbar.inflateMenu(menu);
@@ -46,14 +49,17 @@ public abstract class ListActivity extends LoadingActivity {
     }
 
     protected final void createList(@StringRes int addText) {
-        createContent(new ConcatAdapter(header, budget, rows, footer));
-        binding.add.setVisibility(View.VISIBLE);
-        binding.add.setText(addText);
-        binding.add.setOnClickListener(view -> addItem());
+        createContent(new ConcatAdapter(cover, header, budget, rows, footer));
+        showAddButton(addText, this::addItem);
     }
 
     protected final void hideBackButton() {
         binding.toolbar.setNavigationIcon(null);
+    }
+
+    /** Foto de portada sobre la lista; con null, invita a añadir la primera. */
+    protected final void setCover(@Nullable Long photoId) {
+        cover.show(photoId);
     }
 
     protected final void setHeader(String text) {

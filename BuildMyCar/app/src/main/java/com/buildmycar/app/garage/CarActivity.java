@@ -4,6 +4,7 @@ import android.content.Intent;
 
 import com.buildmycar.app.R;
 import com.buildmycar.app.budget.BudgetActivity;
+import com.buildmycar.app.photo.PhotosActivity;
 import com.buildmycar.app.project.ProjectActivity;
 import com.buildmycar.app.project.ProjectFormActivity;
 import com.buildmycar.app.ui.ApiViewModel;
@@ -30,12 +31,14 @@ public class CarActivity extends ListActivity {
         createList(R.menu.car, R.string.add_project);
         observe(model.car, this::load, this::showCar);
         observeList(model.projects, R.string.projects_empty,
-                project -> new Row(project.id(), project.name(), null, null));
+                project -> new Row(project.id(), project.name(), null, null,
+                        new Row.Cover(project.coverPhotoId(), false)));
         observeBudget(model.budget);
         observe(model.deleting, this::delete, nothing -> finish());
     }
 
     private void showCar(Car car) {
+        setCover(car.coverPhotoId());
         setTitle(getString(R.string.car_title, car.brand(), car.model()));
         setHeader(Stream.of(getString(R.string.car_subtitle, car.year(), car.engine()), car.licensePlate(), car.notes())
                 .filter(Objects::nonNull)
@@ -55,6 +58,11 @@ public class CarActivity extends ListActivity {
     @Override
     protected void openBudget() {
         startActivity(BudgetActivity.ofCar(this, id));
+    }
+
+    @Override
+    protected void openPhotos() {
+        startActivity(PhotosActivity.ofCar(this, id));
     }
 
     @Override

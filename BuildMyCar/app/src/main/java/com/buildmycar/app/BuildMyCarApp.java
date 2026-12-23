@@ -4,18 +4,22 @@ import android.app.Application;
 
 import com.buildmycar.app.network.ApiFactory;
 import com.buildmycar.app.network.BuildMyCarApi;
+import com.buildmycar.app.photo.PhotoLoader;
 import com.buildmycar.app.session.SessionStore;
 
 public class BuildMyCarApp extends Application {
 
     private SessionStore session;
     private BuildMyCarApi api;
+    private PhotoLoader photos;
 
     @Override
     public void onCreate() {
         super.onCreate();
         session = new SessionStore(this);
-        api = ApiFactory.create(apiUrl(), session);
+        String url = apiUrl();
+        api = ApiFactory.create(url, session);
+        photos = new PhotoLoader(url, session);
     }
 
     /** Las pruebas la cambian por un servidor simulado. */
@@ -29,5 +33,9 @@ public class BuildMyCarApp extends Application {
 
     public BuildMyCarApi api() {
         return api;
+    }
+
+    public PhotoLoader photos() {
+        return photos;
     }
 }

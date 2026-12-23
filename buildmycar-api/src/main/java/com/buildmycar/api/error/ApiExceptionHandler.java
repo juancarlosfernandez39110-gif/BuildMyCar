@@ -18,10 +18,13 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import com.buildmycar.api.auth.EmailAlreadyRegisteredException;
 import com.buildmycar.api.part.ReadOnlyPartException;
+import com.buildmycar.api.photo.InvalidImageException;
 
 /** Convierte los errores en respuestas "problem+json" con textos en español y sin detalles internos. */
 @RestControllerAdvice
@@ -42,6 +45,11 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler
 	ProblemDetail handleReadOnlyPart(ReadOnlyPartException ex) {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());
+	}
+
+	@ExceptionHandler
+	ProblemDetail handleInvalidImage(InvalidImageException ex) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
 	}
 
 	@ExceptionHandler
@@ -70,7 +78,9 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 			HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		Map<String, String> errors = new LinkedHashMap<>();
 		for (FieldError error : ex.getBindingResult().getFieldErrors()) {
-			errors.putIfAbsent(error.getField(), error.getDefaultMessage());
+			// Si el dato ni siquiera se puede leer, el mensaje de Spring está en inglés y da detalles internos.
+			errors.putIfAbsent(error.getField(),
+					error.isBindingFailure() ? "El valor no es válido" : error.getDefaultMessage());
 		}
 		ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, "Revisa los datos enviados");
 		problem.setProperty("errors", errors);
@@ -81,6 +91,20 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 	protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex,
 			HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, "El contenido enviado no es válido");
+		return handleExceptionInternal(ex, problem, headers, status, request);
+	}
+
+	@Override
+	protected ResponseEntity<Object> handleMissingServletRequestPart(MissingServletRequestPartException ex,
+			HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+		ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, "Falta la foto");
+		return handleExceptionInternal(ex, problem, headers, status, request);
+	}
+
+	@Override
+	protected ResponseEntity<Object> handleMaxUploadSizeExceededException(MaxUploadSizeExceededException ex,
+			HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+		ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, "La foto no puede superar los 10 MB");
 		return handleExceptionInternal(ex, problem, headers, status, request);
 	}
 }

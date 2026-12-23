@@ -60,9 +60,9 @@ Salvo registro, login y `/actuator/health`, todo exige la cabecera `Authorizatio
 | `POST /api/cars` | datos del coche | 201 con el coche creado |
 | `GET /api/cars/{id}` | — | 200 con la ficha del coche |
 | `PUT /api/cars/{id}` | datos del coche, completos | 200 con el coche actualizado; un campo opcional que no se envía queda vacío |
-| `DELETE /api/cars/{id}` | — | 204; el borrado es definitivo e incluye sus proyectos y modificaciones |
+| `DELETE /api/cars/{id}` | — | 204; el borrado es definitivo e incluye sus proyectos, modificaciones y fotos |
 
-Datos del coche: `brand`, `model`, `year` y `engine` son obligatorios; `licensePlate` y `notes`, opcionales. Las respuestas añaden `id` y `createdAt`. Si el coche no existe o es de otro usuario, responde 404.
+Datos del coche: `brand`, `model`, `year` y `engine` son obligatorios; `licensePlate` y `notes`, opcionales. Las respuestas añaden `id`, `createdAt` y `coverPhotoId` (su foto más reciente, o `null`). Si el coche no existe o es de otro usuario, responde 404.
 
 ## Proyectos y modificaciones
 
@@ -72,12 +72,14 @@ Datos del coche: `brand`, `model`, `year` y `engine` son obligatorios; `licenseP
 | `POST /api/cars/{carId}/projects` | `name` | 201 con el proyecto creado |
 | `GET /api/projects/{id}` | — | 200 con el proyecto |
 | `PUT /api/projects/{id}` | `name` | 200 con el proyecto actualizado |
-| `DELETE /api/projects/{id}` | — | 204; borra también sus modificaciones |
+| `DELETE /api/projects/{id}` | — | 204; borra también sus modificaciones, y sus fotos se quedan en el coche |
 | `GET /api/projects/{projectId}/modifications` | — | 200 con las modificaciones del proyecto |
 | `POST /api/projects/{projectId}/modifications` | datos de la modificación | 201 con la modificación creada |
 | `GET /api/modifications/{id}` | — | 200 con la modificación |
 | `PUT /api/modifications/{id}` | datos de la modificación, completos | 200 con la modificación actualizada |
 | `DELETE /api/modifications/{id}` | — | 204 |
+
+Un proyecto también trae `coverPhotoId`, como los coches.
 
 Datos de una modificación:
 
@@ -125,6 +127,27 @@ Se calculan en cada petición con las reglas de [`budget-rules.md`](../documenta
 - Añadir una pieza a un proyecto crea una modificación `PLANNED` con una copia de su nombre, categoría y precio. Cambiar o borrar después la pieza no altera el proyecto.
 
 El catálogo se carga desde un archivo al arrancar: ver [`catalog.md`](../documentation/catalog.md).
+
+## Fotos
+
+| Petición | Datos | Respuesta |
+|---|---|---|
+| `GET /api/cars/{carId}/photos` | — | 200 con las fotos del coche, incluidas las de sus proyectos |
+| `POST /api/cars/{carId}/photos` | formulario con la foto | 201 con los datos de la foto |
+| `GET /api/projects/{projectId}/photos` | — | 200 con las fotos del proyecto |
+| `POST /api/projects/{projectId}/photos` | formulario con la foto | 201 con los datos de la foto |
+| `GET /api/photos/{id}` | — | 200 con los datos de la foto |
+| `GET /api/photos/{id}/image` | — | 200 con la imagen, de 2048 píxeles de lado como máximo |
+| `GET /api/photos/{id}/thumbnail` | — | 200 con la imagen reducida, de 640 píxeles de lado como máximo |
+| `PUT /api/photos/{id}` | `stage`, `takenOn` | 200 con los datos actualizados; la imagen no se puede cambiar |
+| `DELETE /api/photos/{id}` | — | 204; el borrado es definitivo |
+
+- El formulario es `multipart/form-data` con `file`, `stage` y `takenOn`.
+- `stage`: `BEFORE`, `DURING` o `AFTER`. `takenOn`: día en que se hizo la foto, como `2026-03-14`; no puede ser futuro.
+- `file`: JPEG o PNG de 10 MB y 25 megapíxeles como máximo. Si no vale, responde 400, o 413 si pesa demasiado.
+- El servidor no guarda el archivo recibido, sino una copia en JPEG sin sus datos ocultos (como el lugar donde se hizo). Entre ellos está el giro de la cámara: el cliente debe enviar la foto ya derecha.
+- Las listas van de la foto más reciente a la más antigua. Las respuestas añaden `id`, `carId`, `projectId`, `projectName`, `width`, `height` y `createdAt`.
+- Las imágenes también exigen la cabecera `Authorization`. Lo que no existe o es de otro usuario responde 404.
 
 ## Pruebas
 

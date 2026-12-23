@@ -38,7 +38,7 @@
     <string name="notes">Notas (opcional)</string>
     <string name="invalid_year">Escribe el año con números</string>
     <string name="delete_car_title">¿Borrar este coche?</string>
-    <string name="delete_car_message">También se borrarán sus proyectos y modificaciones. No se pueden recuperar.</string>
+    <string name="delete_car_message">También se borrarán sus proyectos, modificaciones y fotos. No se pueden recuperar.</string>
 
     <!-- Proyectos -->
     <string name="projects_empty">Este coche todavía no tiene proyectos. Crea uno, por ejemplo «Stage 1» o «Estética».</string>
@@ -46,7 +46,7 @@
     <string name="edit_project">Cambiar nombre</string>
     <string name="project_name">Nombre del proyecto</string>
     <string name="delete_project_title">¿Borrar este proyecto?</string>
-    <string name="delete_project_message">También se borrarán sus modificaciones. No se pueden recuperar.</string>
+    <string name="delete_project_message">También se borrarán sus modificaciones, que no se pueden recuperar. Sus fotos se quedan en el coche.</string>
 
     <!-- Modificaciones -->
     <string name="modifications_empty">Este proyecto todavía no tiene modificaciones.</string>
@@ -109,6 +109,24 @@
     <string name="part_url">Enlace (opcional)</string>
     <string name="delete_part_title">¿Borrar esta pieza?</string>
     <string name="delete_part_message">Los proyectos donde ya la has añadido no cambian.</string>
+
+    <!-- Fotos -->
+    <string name="photos">Fotos y progreso</string>
+    <string name="add_first_photo">Añadir la primera foto</string>
+    <string name="photos_empty">Todavía no hay fotos. Añade una de cómo está el coche ahora, para poder comparar después.</string>
+    <string name="add_photo">Añadir foto</string>
+    <string name="edit_photo">Editar foto</string>
+    <string name="before_and_after">Antes y después</string>
+    <string name="stage_before">Antes</string>
+    <string name="stage_during">En proceso</string>
+    <string name="stage_after">Después</string>
+    <string name="photo_stage">¿Qué momento muestra?</string>
+    <string name="photo_date">Fecha de la foto</string>
+    <string name="photo_of_project">%1$s · %2$s</string>
+    <string name="photo_description">Foto: %1$s, %2$s</string>
+    <string name="photo_unreadable">No se puede abrir esa foto. Elige otra.</string>
+    <string name="delete_photo_title">¿Borrar esta foto?</string>
+    <string name="delete_photo_message">No se puede recuperar.</string>
 
     <!-- Presupuesto -->
     <string name="budget">Presupuesto</string>

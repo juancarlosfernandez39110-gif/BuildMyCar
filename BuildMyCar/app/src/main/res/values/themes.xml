@@ -1,5 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Colores por defecto de Material hasta que el propietario defina la paleta. -->
-    <style name="Theme.BuildMyCar" parent="Theme.Material3.DayNight.NoActionBar" />
+    <!-- Siempre oscuro, sea cual sea el modo del móvil: el fondo negro es parte de la marca. -->
+    <style name="Theme.BuildMyCar" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="colorPrimaryContainer">@color/accent</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/on_accent</item>
+        <item name="colorSecondaryContainer">@color/surface_highest</item>
+        <item name="colorOnSecondaryContainer">@color/text</item>
+        <item name="colorTertiary">@color/accent</item>
+        <item name="colorOnTertiary">@color/on_accent</item>
+        <item name="colorOnBackground">@color/text</item>
+        <item name="colorSurface">@color/background</item>
+        <item name="colorOnSurface">@color/text</item>
+        <item name="colorSurfaceVariant">@color/surface_highest</item>
+        <item name="colorOnSurfaceVariant">@color/text_soft</item>
+        <item name="colorSurfaceContainerLowest">@color/background</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_highest</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_soft</item>
+        <item name="colorError">@color/error</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.BuildMyCar.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.BuildMyCar.TitleMedium</item>
+        <item name="materialCardViewFilledStyle">@style/Widget.BuildMyCar.Card</item>
+    </style>
+
+    <!-- Títulos estrechos y en negrita, con la letra que ya trae Android. -->
+    <style name="TextAppearance.BuildMyCar.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">sans-serif-condensed</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">26sp</item>
+    </style>
+
+    <style name="TextAppearance.BuildMyCar.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">sans-serif-condensed</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">19sp</item>
+    </style>
+
+    <style name="Widget.BuildMyCar.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/surface</item>
+    </style>
+
+    <style name="Widget.BuildMyCar.StageButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/stage_background</item>
+        <item name="android:textColor">@color/stage_text</item>
+    </style>
+
+    <style name="ShapeAppearance.BuildMyCar.Photo" parent="ShapeAppearance.Material3.Corner.Medium" />
 </resources>

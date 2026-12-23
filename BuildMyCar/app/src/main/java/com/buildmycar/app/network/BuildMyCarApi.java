@@ -9,10 +9,12 @@ import com.buildmycar.app.modification.ModificationCategory;
 import com.buildmycar.app.part.Part;
 import com.buildmycar.app.part.PartSearch;
 import com.buildmycar.app.part.PartToAdd;
+import com.buildmycar.app.photo.Photo;
 import com.buildmycar.app.project.Project;
 
 import java.util.List;
 
+import okhttp3.MultipartBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
@@ -77,6 +79,28 @@ public interface BuildMyCarApi {
 
     @DELETE("api/modifications/{id}")
     Call<Void> deleteModification(@Path("id") long id);
+
+    /** Todas las del coche, incluidas las de sus proyectos, de la más reciente a la más antigua. */
+    @GET("api/cars/{carId}/photos")
+    Call<List<Photo>> carPhotos(@Path("carId") long carId);
+
+    @POST("api/cars/{carId}/photos")
+    Call<Photo> addCarPhoto(@Path("carId") long carId, @Body MultipartBody photo);
+
+    @GET("api/projects/{projectId}/photos")
+    Call<List<Photo>> projectPhotos(@Path("projectId") long projectId);
+
+    @POST("api/projects/{projectId}/photos")
+    Call<Photo> addProjectPhoto(@Path("projectId") long projectId, @Body MultipartBody photo);
+
+    @GET("api/photos/{id}")
+    Call<Photo> photo(@Path("id") long id);
+
+    @PUT("api/photos/{id}")
+    Call<Photo> updatePhoto(@Path("id") long id, @Body Photo photo);
+
+    @DELETE("api/photos/{id}")
+    Call<Void> deletePhoto(@Path("id") long id);
 
     /** Los filtros en null no se envían. */
     @GET("api/parts")

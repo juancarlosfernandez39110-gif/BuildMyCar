@@ -15,6 +15,8 @@ public final class Car {
     private final String licensePlate;
     @Nullable
     private final String notes;
+    @Nullable
+    private Long coverPhotoId;
 
     public Car(String brand, String model, Integer year, String engine, @Nullable String licensePlate,
             @Nullable String notes) {
@@ -56,5 +58,11 @@ public final class Car {
     @Nullable
     public String notes() {
         return notes;
+    }
+
+    /** Id de la foto más reciente, o null si no tiene. */
+    @Nullable
+    public Long coverPhotoId() {
+        return coverPhotoId;
     }
 }

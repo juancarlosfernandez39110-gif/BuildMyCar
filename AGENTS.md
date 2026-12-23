@@ -100,7 +100,8 @@ Detalle en `documentation/budget-rules.md`. Resumen:
 ## 10. Interfaz de usuario
 
 Estilo moderno, visual y cuidado: las fotos del coche son protagonistas.
-Paleta y logotipo: pendientes de definir por el propietario; no inventarlos.
+Paleta: fondo negro y ámbar (#FFB300) para botones, enlaces y barras.
+Logotipo: pendiente de definir por el propietario; no inventarlo.
 Todos los textos visibles, en español.
 
 ## 11. Pruebas y validación

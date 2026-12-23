@@ -10,6 +10,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import org.hibernate.annotations.Formula;
+
 @Entity
 @Table(name = "cars")
 public class Car {
@@ -41,6 +43,10 @@ public class Car {
 
 	@Column(nullable = false, updatable = false)
 	private Instant createdAt;
+
+	/** La foto más reciente del coche; null si no tiene. */
+	@Formula("(SELECT ph.id FROM photos ph WHERE ph.car_id = id ORDER BY ph.taken_on DESC, ph.id DESC LIMIT 1)")
+	private Long coverPhotoId;
 
 	protected Car() {
 	}
@@ -91,5 +97,9 @@ public class Car {
 
 	public Instant getCreatedAt() {
 		return createdAt;
+	}
+
+	public Long getCoverPhotoId() {
+		return coverPhotoId;
 	}
 }

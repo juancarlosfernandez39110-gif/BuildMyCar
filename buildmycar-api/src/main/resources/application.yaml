@@ -19,9 +19,17 @@ spring:
     deserialization:
       # Una cantidad de 1.5 da error en vez de guardarse como 1.
       accept-float-as-int: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      # Un poco más que el archivo, por los demás datos del formulario.
+      max-request-size: 11MB
 
 server:
   port: ${SERVER_PORT:8080}
+  tomcat:
+    # Termina de recibir una foto demasiado grande para poder explicar el error, en vez de cortar la conexión.
+    max-swallow-size: 50MB
 
 app:
   jwt:
