@@ -117,6 +117,49 @@ class CarApiTests {
 	}
 
 	@Test
+	void lookIsSavedAndEditingTheCarKeepsIt() throws Exception {
+		Long id = create(owner, IBIZA);
+		send(get("/api/cars/{id}", id), owner)
+				.andExpect(jsonPath("$.color").value(nullValue()))
+				.andExpect(jsonPath("$.body").value(nullValue()));
+
+		send(put("/api/cars/{id}/look", id), owner, """
+				{"color": "RED", "body": "ESTATE"}""").andExpect(status().isOk());
+		send(put("/api/cars/{id}", id), owner, IBIZA).andExpect(status().isOk());
+
+		send(get("/api/cars/{id}", id), owner)
+				.andExpect(jsonPath("$.model").value("Ibiza"))
+				.andExpect(jsonPath("$.color").value("RED"))
+				.andExpect(jsonPath("$.body").value("ESTATE"));
+	}
+
+	@Test
+	void changingTheModelForgetsTheChosenBody() throws Exception {
+		Long id = create(owner, IBIZA);
+		send(put("/api/cars/{id}/look", id), owner, """
+				{"color": "RED", "body": "ESTATE"}""").andExpect(status().isOk());
+
+		send(put("/api/cars/{id}", id), owner, CIVIC)
+				.andExpect(jsonPath("$.color").value("RED"))
+				.andExpect(jsonPath("$.body").value(nullValue()));
+	}
+
+	@Test
+	void lookNeedsAKnownColorAndTheOwner() throws Exception {
+		Long id = create(owner, IBIZA);
+
+		send(put("/api/cars/{id}/look", id), owner, "{}").andExpect(status().isBadRequest());
+		send(put("/api/cars/{id}/look", id), owner, """
+				{"color": "PINK"}""").andExpect(status().isBadRequest());
+		send(put("/api/cars/{id}/look", id), stranger, """
+				{"color": "RED"}""").andExpect(status().isNotFound());
+		mockMvc.perform(put("/api/cars/{id}/look", id).contentType(MediaType.APPLICATION_JSON).content("""
+				{"color": "RED"}""")).andExpect(status().isUnauthorized());
+
+		send(get("/api/cars/{id}", id), owner).andExpect(jsonPath("$.color").value(nullValue()));
+	}
+
+	@Test
 	void deletedCarDisappears() throws Exception {
 		Long id = create(owner, IBIZA);
 
