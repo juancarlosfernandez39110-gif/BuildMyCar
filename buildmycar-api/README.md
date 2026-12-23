@@ -52,6 +52,18 @@ Para parar la API, pulsa `Ctrl+C`. Para parar MySQL sin perder los datos, `docke
 
 Salvo registro, login y `/actuator/health`, todo exige la cabecera `Authorization: Bearer <accessToken>`; si falta o no vale, responde 401. Los errores llegan como `application/problem+json`, con el texto en `detail` y, si fallan los datos, un mensaje por campo en `errors`.
 
+## Garaje
+
+| Petición | Datos | Respuesta |
+|---|---|---|
+| `GET /api/cars` | — | 200 con la lista de coches del usuario |
+| `POST /api/cars` | datos del coche | 201 con el coche creado |
+| `GET /api/cars/{id}` | — | 200 con la ficha del coche |
+| `PUT /api/cars/{id}` | datos del coche, completos | 200 con el coche actualizado; un campo opcional que no se envía queda vacío |
+| `DELETE /api/cars/{id}` | — | 204; el borrado es definitivo |
+
+Datos del coche: `brand`, `model`, `year` y `engine` son obligatorios; `licensePlate` y `notes`, opcionales. Las respuestas añaden `id` y `createdAt`. Si el coche no existe o es de otro usuario, responde 404.
+
 ## Pruebas
 
 Con Docker abierto: `.\mvnw.cmd test` en Windows o `./mvnw test` en macOS y Linux. Usan un MySQL temporal propio (Testcontainers), así que no tocan tus datos y no necesitan `.env`.
