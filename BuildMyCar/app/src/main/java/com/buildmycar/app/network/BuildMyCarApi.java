@@ -92,6 +92,10 @@ public interface BuildMyCarApi {
     @GET("api/projects/{projectId}/modifications")
     Call<List<Modification>> modifications(@Path("projectId") long projectId);
 
+    /** Las de todos los proyectos del coche. */
+    @GET("api/cars/{carId}/modifications")
+    Call<List<Modification>> carModifications(@Path("carId") long carId);
+
     @POST("api/projects/{projectId}/modifications")
     Call<Modification> createModification(@Path("projectId") long projectId, @Body Modification modification);
 

@@ -5,6 +5,8 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.buildmycar.api.car.CarNotFoundException;
+import com.buildmycar.api.car.CarRepository;
 import com.buildmycar.api.project.ProjectNotFoundException;
 import com.buildmycar.api.project.ProjectRepository;
 
@@ -14,15 +16,26 @@ public class ModificationService {
 
 	private final ModificationRepository modifications;
 	private final ProjectRepository projects;
+	private final CarRepository cars;
 
-	public ModificationService(ModificationRepository modifications, ProjectRepository projects) {
+	public ModificationService(ModificationRepository modifications, ProjectRepository projects,
+			CarRepository cars) {
 		this.modifications = modifications;
 		this.projects = projects;
+		this.cars = cars;
 	}
 
 	public List<ModificationResponse> list(Long userId, Long projectId) {
 		requireOwnedProject(userId, projectId);
 		return modifications.findByProjectIdOrderById(projectId).stream().map(ModificationResponse::from).toList();
+	}
+
+	/** Las de todos los proyectos del coche, por orden de creación. */
+	public List<ModificationResponse> listOfCar(Long userId, Long carId) {
+		if (!cars.existsByIdAndUserId(carId, userId)) {
+			throw new CarNotFoundException();
+		}
+		return modifications.findByCarId(carId).stream().map(ModificationResponse::from).toList();
 	}
 
 	public ModificationResponse get(Long userId, Long modificationId) {

@@ -10,7 +10,7 @@ public interface ModificationRepository extends JpaRepository<Modification, Long
 
 	List<Modification> findByProjectIdOrderById(Long projectId);
 
-	@Query("SELECT m FROM Modification m JOIN Project p ON p.id = m.projectId WHERE p.carId = :carId")
+	@Query("SELECT m FROM Modification m JOIN Project p ON p.id = m.projectId WHERE p.carId = :carId ORDER BY m.id")
 	List<Modification> findByCarId(Long carId);
 
 	/** La modificación, solo si el coche de su proyecto es del usuario. */

@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
-import { car, fakeApi, open, reply, totals } from '../test/fakeApi';
+import { car, fakeApi, modification, open, reply, totals } from '../test/fakeApi';
 import { bodyOf } from './bodyOf';
 
 const scene = vi.hoisted(() => ({ showCar: vi.fn() }));
@@ -11,7 +11,7 @@ const brands = [
   { brand: 'BMW', models: [{ name: '325i E30', body: 'COUPE' }] },
   { brand: 'Citroën', models: [{ name: 'C4', body: 'HATCHBACK' }, { name: 'C4 Cactus', body: 'SUV' }] },
 ];
-const view = { setPaint: vi.fn(), turn: vi.fn(), dispose: vi.fn() };
+const view = { setPaint: vi.fn(), setKit: vi.fn(), turn: vi.fn(), dispose: vi.fn() };
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -24,6 +24,7 @@ function openCar(answers = {}) {
     'GET /cars/1/projects': [],
     'GET /cars/1/budget': { total: totals, categories: [] },
     'GET /car-models': brands,
+    'GET /cars/1/modifications': [],
     ...answers,
   });
   open('/coches/1');
@@ -86,4 +87,32 @@ test('sin la lista de modelos usa la berlina, y avisa si no hay 3D', async () =>
   openCar({ 'GET /car-models': undefined });
   await screen.findByText('Este dispositivo no puede mostrar el coche en 3D.');
   expect(shown()).toEqual(['SEDAN']);
+});
+
+test('enseña las modificaciones del coche y deja compararlas con el coche de serie', async () => {
+  openCar({
+    'GET /cars/1/modifications': [
+      modification,
+      { ...modification, id: 4, name: 'Muelles', category: 'SUSPENSION', status: 'INSTALLED' },
+      { ...modification, id: 5, name: 'Filtro de aire', category: 'ENGINE' },
+    ],
+  });
+  await waitFor(() => expect(shown()).toEqual(['COUPE']));
+  expect(scene.showCar.mock.lastCall?.[2].kit).toMatchObject({ height: -0.03, wheels: {} });
+  screen.getByText('Puesto: Muelles · Llantas BBS.');
+  screen.getByText('No se ve en el 3D: Filtro de aire.');
+
+  await userEvent.click(screen.getByRole('button', { name: 'Instalado' }));
+  expect(view.setKit).toHaveBeenLastCalledWith({ height: -0.03 });
+  await userEvent.click(screen.getByRole('button', { name: 'De serie' }));
+  expect(view.setKit).toHaveBeenLastCalledWith({});
+  // Cambiar de etapa no vuelve a crear el coche: se conserva el ángulo.
+  expect(shown()).toHaveLength(1);
+});
+
+test('si las modificaciones no se cargan, el coche se ve de serie', async () => {
+  openCar({ 'GET /cars/1/modifications': undefined });
+  await waitFor(() => expect(shown()).toEqual(['COUPE']));
+  expect(scene.showCar.mock.lastCall?.[2].kit).toEqual({});
+  expect(screen.queryByRole('button', { name: 'Instalado' })).toBeNull();
 });

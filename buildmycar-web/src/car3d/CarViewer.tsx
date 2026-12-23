@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CarBrand } from '../api/types';
 import type { BodyType } from './bodies';
 import { bodyOf } from './bodyOf';
 import './car3d.css';
+import { type CarModification, type FitStage, fitted } from './kit/kit';
+import { KitControls } from './kit/KitControls';
 import { type CarColor, COLORS, type Look } from './look';
 import type { CarView } from './scene';
 
@@ -21,6 +23,8 @@ const BODY_NAMES: Record<BodyType, string> = {
 interface CarViewerProps {
   car: { brand: string; model: string };
   brands: CarBrand[];
+  /** Las de todos sus proyectos; undefined si no se han podido cargar. */
+  modifications?: CarModification[];
   look: Look;
   onLookChange: (look: Look) => void;
   /** Fallo al guardar el aspecto. */
@@ -30,12 +34,17 @@ interface CarViewerProps {
 }
 
 /** Coche en 3D que se gira con el ratón, el dedo o las flechas, con su color y su carrocería. */
-export function CarViewer({ car, brands, look, onLookChange, error, scrolls }: CarViewerProps) {
+export function CarViewer({ car, brands, modifications, look, onLookChange, error, scrolls }: CarViewerProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const view = useRef<CarView>(undefined);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const body = look.body ?? bodyOf(car, brands);
   const { paint } = COLORS[look.color];
+  const [stage, setStage] = useState<FitStage>('PLANNED');
+  const shown = useMemo(() => fitted(modifications ?? [], stage), [modifications, stage]);
+  const { kit } = shown;
+  const currentKit = useRef(kit);
+  currentKit.current = kit;
   const currentPaint = useRef(paint);
   currentPaint.current = paint;
 
@@ -48,6 +57,7 @@ export function CarViewer({ car, brands, look, onLookChange, error, scrolls }: C
         if (!current || !canvas.current) return;
         view.current = showCar(canvas.current, body, {
           color: currentPaint.current,
+          kit: currentKit.current,
           scrolls,
           still: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
         });
@@ -62,6 +72,7 @@ export function CarViewer({ car, brands, look, onLookChange, error, scrolls }: C
   }, [body, scrolls]);
 
   useEffect(() => view.current?.setPaint(paint), [paint]);
+  useEffect(() => view.current?.setKit(kit), [kit]);
 
   return (
     <div className="car3d">
@@ -84,6 +95,9 @@ export function CarViewer({ car, brands, look, onLookChange, error, scrolls }: C
         )}
       </div>
       <div className="car3d-controls">
+        {modifications && (
+          <KitControls modifications={modifications} stage={stage} onStageChange={setStage} shown={shown} />
+        )}
         <div className="car3d-colors" role="group" aria-label="Color">
           {Object.entries(COLORS).map(([color, { name, paint }]) => (
             <button
@@ -112,7 +126,11 @@ export function CarViewer({ car, brands, look, onLookChange, error, scrolls }: C
             No se ha guardado el cambio. {error}
           </p>
         )}
-        <p>Es un modelo orientativo según la carrocería, no una copia exacta de tu coche.</p>
+        <p>
+          Es un modelo orientativo según la carrocería, no una copia exacta de tu coche.
+          {shown.visible.length > 0 &&
+            ' Las piezas también son genéricas: se reconocen por su nombre y su categoría, sin copiar una marca ni un modelo.'}
+        </p>
       </div>
     </div>
   );

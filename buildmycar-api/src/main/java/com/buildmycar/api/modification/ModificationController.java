@@ -32,6 +32,11 @@ public class ModificationController {
 		return modifications.list(userId, projectId);
 	}
 
+	@GetMapping("/cars/{carId}/modifications")
+	public List<ModificationResponse> listOfCar(@CurrentUserId Long userId, @PathVariable Long carId) {
+		return modifications.listOfCar(userId, carId);
+	}
+
 	@PostMapping("/projects/{projectId}/modifications")
 	@ResponseStatus(HttpStatus.CREATED)
 	public ModificationResponse create(@CurrentUserId Long userId, @PathVariable Long projectId,

@@ -79,6 +79,7 @@ Datos del coche: `brand`, `model`, `year` y `engine` son obligatorios; `licenseP
 | `PUT /api/projects/{id}` | `name` | 200 con el proyecto actualizado |
 | `DELETE /api/projects/{id}` | — | 204; borra también sus modificaciones, y sus fotos se quedan en el coche |
 | `GET /api/projects/{projectId}/modifications` | — | 200 con las modificaciones del proyecto |
+| `GET /api/cars/{carId}/modifications` | — | 200 con las modificaciones de todos los proyectos del coche |
 | `POST /api/projects/{projectId}/modifications` | datos de la modificación | 201 con la modificación creada |
 | `GET /api/modifications/{id}` | — | 200 con la modificación |
 | `PUT /api/modifications/{id}` | datos de la modificación, completos | 200 con la modificación actualizada |

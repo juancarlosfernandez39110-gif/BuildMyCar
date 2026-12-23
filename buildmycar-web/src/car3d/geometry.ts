@@ -113,27 +113,46 @@ function bodyStations({ spec, archRadius }: CarShape) {
   return stations.filter((s, i) => i === 0 || s - stations[i - 1]! > 0.004);
 }
 
+/** Alto del canto redondeado entre el lateral y el capó. */
+const SHOULDER = 0.075;
+
+/** Media anchura del lateral a una altura, con los pasos de rueda algo marcados. */
+export function sideWidth({ spec, deck, halfWidth, archRadius }: CarShape, s: number, z: number, shoulder = deck(s) - SHOULDER) {
+  let y = halfWidth(s) * sideProfile((z - spec.sill) / (shoulder - spec.sill));
+  for (const axle of spec.axles) {
+    const d = Math.hypot(s - axle, z - spec.wheelRadius) - archRadius;
+    y += 0.018 * Math.exp(-((Math.max(0, d) / 0.07) ** 2));
+  }
+  return y;
+}
+
+/** Curva el morro y la zaga de la parte baja. */
+export function lowerBend({ spec, deck }: CarShape) {
+  const faceTop = deck(0);
+  return ([s, y, z]: P): P => {
+    const front = Math.max(0, 1 - s / 0.9) ** 2;
+    const rear = Math.max(0, 1 - (spec.length - s) / 0.7) ** 2;
+    const across = (y / (spec.width / 2)) ** 2;
+    // El morro sobresale a media altura y se retrasa hacia el capó y hacia los bajos.
+    const nose = 0.2 * across + 0.22 * ((z - faceTop * 0.62) / faceTop) ** 2;
+    const tail = 0.13 * across + 0.2 * ((z - deck(spec.length) * 0.72) / faceTop) ** 2;
+    return [s + front * nose - rear * tail, y, z];
+  };
+}
+
 /** Parte baja: laterales, capó, maletero, morro y zaga. */
 export function lowerBody(shape: CarShape) {
-  const { spec, deck, bottom, halfWidth, archRadius } = shape;
+  const { spec, deck, bottom } = shape;
   const rows = bodyStations(shape).map((s) => {
     const toEnd = Math.min(s, spec.length - s);
     const radius = 0.05;
     const drop = toEnd < radius ? radius - Math.sqrt(radius ** 2 - (radius - toEnd) ** 2) : 0;
     const top = deck(s) - drop;
     const low = bottom(s);
-    const width = halfWidth(s);
-    const edge = 0.075;
+    const edge = SHOULDER;
     const shoulder = top - edge;
     const row: P[] = [];
-    const widthAt = (z: number) => {
-      let y = width * sideProfile((z - spec.sill) / (shoulder - spec.sill));
-      for (const axle of spec.axles) {
-        const d = Math.hypot(s - axle, z - spec.wheelRadius) - archRadius;
-        y += 0.018 * Math.exp(-((Math.max(0, d) / 0.07) ** 2));
-      }
-      return y;
-    };
+    const widthAt = (z: number) => sideWidth(shape, s, z, shoulder);
     for (const t of range(SIDE_ROWS)) {
       const z = low + (shoulder - low) * t;
       row.push([s, widthAt(z), z]);
@@ -150,16 +169,7 @@ export function lowerBody(shape: CarShape) {
     return row;
   });
 
-  const faceTop = deck(0);
-  const bend = ([s, y, z]: P): P => {
-    const front = Math.max(0, 1 - s / 0.9) ** 2;
-    const rear = Math.max(0, 1 - (spec.length - s) / 0.7) ** 2;
-    const across = (y / (spec.width / 2)) ** 2;
-    // El morro sobresale a media altura y se retrasa hacia el capó y hacia los bajos.
-    const nose = 0.2 * across + 0.22 * ((z - faceTop * 0.62) / faceTop) ** 2;
-    const tail = 0.13 * across + 0.2 * ((z - deck(spec.length) * 0.72) / faceTop) ** 2;
-    return [s + front * nose - rear * tail, y, z];
-  };
+  const bend = lowerBend(shape);
   const loft = new Loft(shape);
   loft.build(rows, (_, j) => (j < SIDE_ROWS + 3 ? 'side' : 'top'), bend, true);
   return { surfaces: loft.geometries(), underside: underside(rows, bend, spec.length) };
