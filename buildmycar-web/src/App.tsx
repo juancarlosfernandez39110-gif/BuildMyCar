@@ -1,0 +1,61 @@
+import { Route, Routes, useLocation } from 'react-router';
+import { AuthPage } from './auth/AuthPage';
+import { BudgetPage } from './budget/BudgetPage';
+import { CarFormPage } from './garage/CarFormPage';
+import { CarPage } from './garage/CarPage';
+import { GaragePage } from './garage/GaragePage';
+import { ModificationFormPage } from './modification/ModificationFormPage';
+import { CatalogPage } from './part/CatalogPage';
+import { PartFormPage } from './part/PartFormPage';
+import { PhotoFormPage } from './photo/PhotoFormPage';
+import { PhotosPage } from './photo/PhotosPage';
+import { ProjectFormPage } from './project/ProjectFormPage';
+import { ProjectPage } from './project/ProjectPage';
+import { useToken } from './session/session';
+import { Header } from './ui/Header';
+import { Page } from './ui/Page';
+
+export function App() {
+  const token = useToken();
+  const { pathname } = useLocation();
+
+  if (!token) {
+    return <AuthPage />;
+  }
+  // Con la clave, cada dirección empieza de cero y nunca enseña un momento los datos de la anterior.
+  return (
+    <>
+      <Header key={token} />
+      <Routes key={`${token} ${pathname}`}>
+        <Route path="/" element={<GaragePage />} />
+        <Route path="/coches/nuevo" element={<CarFormPage />} />
+        <Route path="/coches/:id" element={<CarPage />} />
+        <Route path="/coches/:id/editar" element={<CarFormPage editing />} />
+        <Route path="/coches/:id/presupuesto" element={<BudgetPage of="car" />} />
+        <Route path="/coches/:id/fotos" element={<PhotosPage of="car" />} />
+        <Route path="/coches/:id/fotos/nueva" element={<PhotoFormPage of="car" />} />
+        <Route path="/coches/:id/proyectos/nuevo" element={<ProjectFormPage />} />
+        <Route path="/proyectos/:id" element={<ProjectPage />} />
+        <Route path="/proyectos/:id/editar" element={<ProjectFormPage editing />} />
+        <Route path="/proyectos/:id/presupuesto" element={<BudgetPage of="project" />} />
+        <Route path="/proyectos/:id/fotos" element={<PhotosPage of="project" />} />
+        <Route path="/proyectos/:id/fotos/nueva" element={<PhotoFormPage of="project" />} />
+        <Route path="/proyectos/:id/modificaciones/nueva" element={<ModificationFormPage />} />
+        <Route path="/proyectos/:id/piezas" element={<CatalogPage choosing />} />
+        <Route path="/modificaciones/:id" element={<ModificationFormPage editing />} />
+        <Route path="/fotos/:id" element={<PhotoFormPage />} />
+        <Route path="/catalogo" element={<CatalogPage />} />
+        <Route path="/catalogo/nueva" element={<PartFormPage />} />
+        <Route path="/catalogo/:id" element={<PartFormPage editing />} />
+        <Route
+          path="*"
+          element={
+            <Page title="Esta página no existe" back={{ to: '/', label: 'Mi garaje' }}>
+              <p className="soft">Comprueba la dirección o vuelve a tu garaje.</p>
+            </Page>
+          }
+        />
+      </Routes>
+    </>
+  );
+}

@@ -5,6 +5,7 @@ Aplicación para crear, planificar y gestionar proyectos de modificación de coc
 ## Estructura
 
 - `BuildMyCar/` → aplicación Android ([cómo abrirla](BuildMyCar/README.md)).
+- `buildmycar-web/` → aplicación web ([cómo abrirla](buildmycar-web/README.md)).
 - `buildmycar-api/` → backend Spring Boot ([cómo arrancarlo](buildmycar-api/README.md)).
 - `documentation/` → documentación técnica y funcional.
 - `AGENTS.md` → instrucciones para los agentes.
@@ -14,4 +15,4 @@ Aplicación para crear, planificar y gestionar proyectos de modificación de coc
 
 ## Tecnologías
 
-Android (Java, XML, Material Components, Retrofit) · Spring Boot · MySQL 8 · Flyway · Docker Compose. Web en una fase posterior.
+Android (Java, XML, Material Components, Retrofit) · Spring Boot · MySQL 8 · Flyway · Docker Compose. Web: React, TypeScript y Vite.

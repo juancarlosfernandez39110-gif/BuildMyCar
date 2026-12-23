@@ -10,6 +10,7 @@ description: Pasos para cerrar una fase de BuildMyCar. Úsala cuando el trabajo 
 2. **Ejecuta todas las pruebas** de las partes que hayan cambiado (en Windows, `.\mvnw.cmd` y `.\gradlew.bat`):
    - Servidor, en `buildmycar-api/` y con Docker abierto: `./mvnw test`
    - App, en `BuildMyCar/`: `./gradlew testDebugUnitTest assembleDebug lintDebug`
+   - Web, en `buildmycar-web/`: `npm ci`, `npm test` y `npm run build`
 
    Si algo falla, arréglalo antes de seguir. No desactives ni borres pruebas para que pasen. Si no puedes ejecutar alguna, explica el motivo en el pull request.
 

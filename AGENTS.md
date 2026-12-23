@@ -55,7 +55,7 @@ Si encuentras un problema importante fuera del alcance, comunícalo y espera ins
 **Android:** Java, Android Studio, XML, Material Components, Retrofit.
 **Backend:** Java, Spring Boot, Maven (con Maven Wrapper), Spring Web, Spring Data JPA, Hibernate, Spring Security, JWT, Bean Validation, JUnit 5.
 **Base de datos:** MySQL 8, Flyway.
-**Web (fase posterior):** tecnología por decidir con el propietario antes de empezar esa fase.
+**Web:** React, TypeScript, Vite, React Router, Vitest.
 
 No introduzcas tecnologías nuevas sin explicar su utilidad y obtener autorización si afectan a la arquitectura.
 
@@ -64,7 +64,7 @@ No introduzcas tecnologías nuevas sin explicar su utilidad y obtener autorizaci
 - Nombres técnicos en inglés (clases, métodos, variables, tablas, columnas, endpoints).
 - Clases pequeñas con responsabilidades claras; sin código duplicado.
 - DTOs para la API; nunca exponer entidades JPA en respuestas públicas.
-- La API debe ser independiente del cliente: la misma API servirá a Android y a la futura web.
+- La API debe ser independiente del cliente: la misma API servirá a Android y a la web.
 - Validar entradas y gestionar excepciones correctamente.
 - Estructura de paquetes coherente; comentarios solo si aportan.
 - Sin dependencias innecesarias.
