@@ -1,12 +1,13 @@
 package com.buildmycar.api.modification;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+
+import com.buildmycar.api.money.Money;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,8 +21,6 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "modifications")
 public class Modification {
-
-	private static final int COST_SCALE = 2;
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -46,10 +45,10 @@ public class Modification {
 	@Column(nullable = false)
 	private int quantity;
 
-	@Column(nullable = false, precision = 10, scale = COST_SCALE)
+	@Column(nullable = false, precision = 10, scale = Money.SCALE)
 	private BigDecimal plannedCost;
 
-	@Column(precision = 10, scale = COST_SCALE)
+	@Column(precision = 10, scale = Money.SCALE)
 	private BigDecimal actualCost;
 
 	@Column(nullable = false, updatable = false)
@@ -77,9 +76,8 @@ public class Modification {
 		}
 	}
 
-	/** La validación ya limita los decimales: aquí solo se completan (5 pasa a 5.00), nunca se redondea. */
 	private static BigDecimal cost(BigDecimal value) {
-		return value == null ? null : value.setScale(COST_SCALE, RoundingMode.UNNECESSARY);
+		return value == null ? null : Money.exact(value);
 	}
 
 	public Long getId() {
@@ -112,6 +110,16 @@ public class Modification {
 
 	public BigDecimal getActualCost() {
 		return actualCost;
+	}
+
+	/** Coste previsto de todas las unidades. */
+	public BigDecimal plannedTotal() {
+		return plannedCost.multiply(BigDecimal.valueOf(quantity));
+	}
+
+	/** Coste real de todas las unidades, o null si no se ha pagado nada. */
+	public BigDecimal actualTotal() {
+		return actualCost == null ? null : actualCost.multiply(BigDecimal.valueOf(quantity));
 	}
 
 	public Instant getCreatedAt() {

@@ -3,6 +3,7 @@ package com.buildmycar.app.garage;
 import android.content.Intent;
 
 import com.buildmycar.app.R;
+import com.buildmycar.app.budget.BudgetActivity;
 import com.buildmycar.app.project.ProjectActivity;
 import com.buildmycar.app.project.ProjectFormActivity;
 import com.buildmycar.app.ui.ApiViewModel;
@@ -30,6 +31,7 @@ public class CarActivity extends ListActivity {
         observe(model.car, this::load, this::showCar);
         observeList(model.projects, R.string.projects_empty,
                 project -> new Row(project.id(), project.name(), null, null));
+        observeBudget(model.budget);
         observe(model.deleting, this::delete, nothing -> finish());
     }
 
@@ -48,6 +50,11 @@ public class CarActivity extends ListActivity {
     @Override
     protected void openItem(long projectId) {
         startActivity(new Intent(this, ProjectActivity.class).putExtra(ProjectActivity.EXTRA_ID, projectId));
+    }
+
+    @Override
+    protected void openBudget() {
+        startActivity(BudgetActivity.ofCar(this, id));
     }
 
     @Override

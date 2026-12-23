@@ -3,6 +3,7 @@ package com.buildmycar.app.project;
 import android.content.Intent;
 
 import com.buildmycar.app.R;
+import com.buildmycar.app.budget.BudgetActivity;
 import com.buildmycar.app.modification.Modification;
 import com.buildmycar.app.modification.ModificationFormActivity;
 import com.buildmycar.app.ui.ApiViewModel;
@@ -10,6 +11,8 @@ import com.buildmycar.app.ui.ListActivity;
 import com.buildmycar.app.ui.Numbers;
 import com.buildmycar.app.ui.Row;
 import com.buildmycar.app.ui.Screens;
+
+import java.math.BigDecimal;
 
 /** Un proyecto con sus modificaciones. */
 public class ProjectActivity extends ListActivity {
@@ -26,18 +29,26 @@ public class ProjectActivity extends ListActivity {
         createList(R.menu.project, R.string.add_modification);
         observe(model.project, this::load, project -> setTitle(project.name()));
         observeList(model.modifications, R.string.modifications_empty, this::toRow);
+        observeBudget(model.budget);
         observe(model.deleting, this::delete, nothing -> finish());
     }
 
     private Row toRow(Modification modification) {
-        String planned = Numbers.formatCost(modification.plannedCost());
-        String costs = modification.actualCost() == null
-                ? getString(R.string.modification_planned, modification.quantity(), planned)
-                : getString(R.string.modification_planned_and_actual, modification.quantity(), planned,
-                        Numbers.formatCost(modification.actualCost()));
+        String planned = getString(R.string.modification_planned,
+                costs(modification.quantity(), modification.plannedCost(), modification.plannedTotal()));
+        String costs = modification.actualCost() == null ? planned
+                : planned + "\n" + getString(R.string.modification_actual,
+                        costs(modification.quantity(), modification.actualCost(), modification.actualTotal()));
         String subtitle = getString(R.string.modification_subtitle,
                 getString(modification.status().label), getString(modification.category().label));
         return new Row(modification.id(), modification.name(), subtitle, costs);
+    }
+
+    /** Con varias unidades muestra también el total, que es lo que suma en el presupuesto. */
+    private String costs(int quantity, BigDecimal unitCost, BigDecimal total) {
+        return quantity == 1 ? Numbers.formatCost(unitCost)
+                : getString(R.string.modification_units, quantity, Numbers.formatCost(unitCost),
+                        Numbers.formatCost(total));
     }
 
     @Override
@@ -49,6 +60,11 @@ public class ProjectActivity extends ListActivity {
     protected void openItem(long modificationId) {
         startActivity(new Intent(this, ModificationFormActivity.class)
                 .putExtra(ModificationFormActivity.EXTRA_ID, modificationId));
+    }
+
+    @Override
+    protected void openBudget() {
+        startActivity(BudgetActivity.ofProject(this, id));
     }
 
     @Override

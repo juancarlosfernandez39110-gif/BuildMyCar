@@ -2,6 +2,7 @@ package com.buildmycar.app.network;
 
 import com.buildmycar.app.auth.Credentials;
 import com.buildmycar.app.auth.Session;
+import com.buildmycar.app.budget.Budget;
 import com.buildmycar.app.garage.Car;
 import com.buildmycar.app.modification.Modification;
 import com.buildmycar.app.project.Project;
@@ -71,4 +72,10 @@ public interface BuildMyCarApi {
 
     @DELETE("api/modifications/{id}")
     Call<Void> deleteModification(@Path("id") long id);
+
+    @GET("api/cars/{id}/budget")
+    Call<Budget> carBudget(@Path("id") long id);
+
+    @GET("api/projects/{id}/budget")
+    Call<Budget> projectBudget(@Path("id") long id);
 }

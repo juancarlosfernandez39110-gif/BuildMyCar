@@ -87,7 +87,26 @@ Datos de una modificación:
 - `plannedCost` y `actualCost` son por unidad, en EUR y con 2 decimales como máximo.
 - `actualCost` es obligatorio en `PURCHASED` e `INSTALLED`, no se admite en `PLANNED` y es opcional en `DISCARDED`: si al descartar no se envía, se conserva el que hubiera.
 
+Las respuestas añaden `plannedTotal` y `actualTotal`: el coste de todas las unidades (`actualTotal` es `null` si no hay coste real).
+
 Como con los coches, lo que no existe o es de otro usuario responde 404.
+
+## Presupuestos
+
+| Petición | Respuesta |
+|---|---|
+| `GET /api/projects/{id}/budget` | 200 con el presupuesto del proyecto |
+| `GET /api/cars/{id}/budget` | 200 con el presupuesto del coche, que suma todos sus proyectos |
+
+La respuesta trae `total` y `categories`: una entrada, con `category` y su propio `total`, por cada categoría que tenga modificaciones. Cada `total` incluye:
+
+- `plannedTotal`: total previsto.
+- `spentTotal`: total gastado.
+- `margin`: margen del presupuesto; puede ser negativo.
+- `remainingToBuy`: falta por comprar.
+- `usedPercent`: % usado, con un decimal; `null` si no hay nada previsto.
+
+Se calculan en cada petición con las reglas de [`budget-rules.md`](../documentation/budget-rules.md). Si el proyecto o el coche no existe o es de otro usuario, responde 404.
 
 ## Pruebas
 

@@ -61,8 +61,9 @@
     <string name="invalid_number">Escribe un número entero</string>
     <string name="invalid_cost">Escribe un importe como 120 o 120,50</string>
     <string name="modification_subtitle">%1$s · %2$s</string>
-    <string name="modification_planned">Previsto: %1$d × %2$s</string>
-    <string name="modification_planned_and_actual">Previsto: %1$d × %2$s\nReal: %1$d × %3$s</string>
+    <string name="modification_planned">Previsto: %1$s</string>
+    <string name="modification_actual">Real: %1$s</string>
+    <string name="modification_units">%1$d × %2$s = %3$s</string>
     <string name="delete_modification_title">¿Borrar esta modificación?</string>
     <string name="delete_modification_message">No se puede recuperar. Si solo has cambiado de idea, puedes marcarla como descartada.</string>
 
@@ -81,4 +82,17 @@
     <string name="status_purchased">Comprada</string>
     <string name="status_installed">Instalada</string>
     <string name="status_discarded">Descartada</string>
+
+    <!-- Presupuesto -->
+    <string name="budget">Presupuesto</string>
+    <string name="budget_of_car">Presupuesto del coche</string>
+    <string name="budget_of_project">Presupuesto del proyecto</string>
+    <string name="budget_total">Total</string>
+    <string name="budget_planned">Total previsto</string>
+    <string name="budget_spent">Total gastado</string>
+    <string name="budget_margin">Margen del presupuesto</string>
+    <string name="budget_remaining">Falta por comprar</string>
+    <string name="budget_used">%1$s usado</string>
+    <string name="budget_nothing_planned">Sin coste previsto</string>
+    <string name="budget_show_detail">Ver por categorías</string>
 </resources>

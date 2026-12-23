@@ -7,28 +7,21 @@ import androidx.annotation.StringRes;
 import androidx.recyclerview.widget.ConcatAdapter;
 
 import com.buildmycar.app.R;
-import com.buildmycar.app.databinding.ActivityListBinding;
-import com.buildmycar.app.network.ApiError;
+import com.buildmycar.app.budget.Budget;
+import com.buildmycar.app.budget.BudgetAdapter;
 import com.buildmycar.app.network.ApiRequest;
-import com.buildmycar.app.network.ApiResult;
-import com.buildmycar.app.session.SessionActivity;
-import com.google.android.material.snackbar.Snackbar;
 
 import java.util.List;
-import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/** Pantalla con cabecera opcional, lista y botón de añadir. Se actualiza cada vez que se muestra. */
-public abstract class ListActivity extends SessionActivity {
+/** Pantalla con cabecera opcional, lista y botón de añadir. */
+public abstract class ListActivity extends LoadingActivity {
 
-    private ActivityListBinding binding;
     private final TextAdapter header = new TextAdapter();
+    private final BudgetAdapter budget = new BudgetAdapter(this::openBudget);
     private final RowAdapter rows = new RowAdapter(this::openItem);
     private final TextAdapter emptyMessage = new TextAdapter();
-    private Snackbar failure;
-
-    protected abstract void load();
 
     protected abstract void openItem(long id);
 
@@ -36,13 +29,15 @@ public abstract class ListActivity extends SessionActivity {
 
     protected abstract void onMenuItem(int itemId);
 
+    /** Solo se llama en las pantallas que muestran un presupuesto. */
+    protected void openBudget() {
+    }
+
     protected final void createList(@MenuRes int menu, @StringRes int addText) {
-        binding = ActivityListBinding.inflate(getLayoutInflater());
-        Screens.show(this, binding.getRoot());
-        binding.list.setAdapter(new ConcatAdapter(header, rows, emptyMessage));
+        createContent(new ConcatAdapter(header, budget, rows, emptyMessage));
+        binding.add.setVisibility(View.VISIBLE);
         binding.add.setText(addText);
         binding.add.setOnClickListener(view -> addItem());
-        binding.toolbar.setNavigationOnClickListener(view -> finish());
         binding.toolbar.inflateMenu(menu);
         binding.toolbar.setOnMenuItemClickListener(item -> {
             onMenuItem(item.getItemId());
@@ -54,22 +49,14 @@ public abstract class ListActivity extends SessionActivity {
         binding.toolbar.setNavigationIcon(null);
     }
 
-    @Override
-    protected void onStart() {
-        super.onStart();
-        if (binding != null) {
-            load();
-        }
-    }
-
-    @Override
-    public void setTitle(CharSequence title) {
-        super.setTitle(title);
-        binding.toolbar.setTitle(title);
-    }
-
     protected final void setHeader(String text) {
         header.setText(text);
+    }
+
+    /** Muestra el total sobre la lista, en cuanto hay alguna modificación. */
+    protected final void observeBudget(ApiRequest<Budget> request) {
+        observe(request, this::load, result -> budget.submitList(result.isEmpty() ? List.of()
+                : List.of(new BudgetAdapter.Card(getString(R.string.budget), result.total()))));
     }
 
     protected final <T> void observeList(ApiRequest<List<T>> request, @StringRes int emptyText,
@@ -78,31 +65,5 @@ public abstract class ListActivity extends SessionActivity {
             rows.submitList(items.stream().map(toRow).collect(Collectors.toList()));
             emptyMessage.setText(items.isEmpty() ? getString(emptyText) : null);
         });
-    }
-
-    /** Muestra el progreso y los fallos de una petición, y entrega el resultado si va bien. */
-    protected final <T> void observe(ApiRequest<T> request, Runnable retry, Consumer<T> onSuccess) {
-        request.observe(this, result -> {
-            showProgress(result);
-            if (result.isSuccess()) {
-                onSuccess.accept(result.data());
-            } else if (result.error() != null && !closedByServer(result.error())) {
-                showFailure(result.error(), retry);
-            }
-        });
-    }
-
-    private void showProgress(ApiResult<?> result) {
-        binding.progress.setVisibility(result.isLoading() ? View.VISIBLE : View.INVISIBLE);
-        if (result.isLoading() && failure != null) {
-            failure.dismiss();
-            failure = null;
-        }
-    }
-
-    private void showFailure(ApiError error, Runnable retry) {
-        failure = Snackbar.make(binding.content, error.message(this), Snackbar.LENGTH_INDEFINITE)
-                .setAction(R.string.retry, view -> retry.run());
-        failure.show();
     }
 }
