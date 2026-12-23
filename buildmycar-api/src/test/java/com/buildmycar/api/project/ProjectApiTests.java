@@ -61,6 +61,21 @@ class ProjectApiTests extends ApiTestSupport {
 	}
 
 	@Test
+	void allTheProjectsOfTheUserAreListedWithTheirCar() throws Exception {
+		newProject(owner, car, "Stage 1");
+		newProject(owner, newCar(owner), "Estética");
+		newProject(stranger, newCar(stranger), "Ajeno");
+
+		send(get("/api/projects"), owner)
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$", hasSize(2)))
+				.andExpect(jsonPath("$[0].name").value("Stage 1"))
+				.andExpect(jsonPath("$[0].carBrand").value("SEAT"))
+				.andExpect(jsonPath("$[0].carModel").value("Ibiza"))
+				.andExpect(jsonPath("$[1].name").value("Estética"));
+	}
+
+	@Test
 	void projectCanBeRenamedAndDeleted() throws Exception {
 		Long id = newProject(owner, car, "Stage 1");
 
@@ -116,6 +131,7 @@ class ProjectApiTests extends ApiTestSupport {
 		mockMvc.perform(get("/api/cars/1/projects")).andExpect(status().isUnauthorized());
 		mockMvc.perform(post("/api/cars/1/projects").contentType(MediaType.APPLICATION_JSON).content(STAGE_1))
 				.andExpect(status().isUnauthorized());
+		mockMvc.perform(get("/api/projects")).andExpect(status().isUnauthorized());
 		mockMvc.perform(get("/api/projects/1")).andExpect(status().isUnauthorized());
 		mockMvc.perform(put("/api/projects/1").contentType(MediaType.APPLICATION_JSON).content(STAGE_1))
 				.andExpect(status().isUnauthorized());

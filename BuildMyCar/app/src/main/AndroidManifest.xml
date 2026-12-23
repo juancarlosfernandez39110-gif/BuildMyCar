@@ -31,6 +31,7 @@
         <activity android:name=".photo.PhotoFormActivity" />
         <activity android:name=".part.CatalogActivity" />
         <activity android:name=".part.PartFormActivity" />
+        <activity android:name=".part.WishlistActivity" />
         <activity android:name=".social.ExploreActivity" />
         <activity android:name=".social.BuildActivity" />
         <activity android:name=".social.ProfileActivity" />

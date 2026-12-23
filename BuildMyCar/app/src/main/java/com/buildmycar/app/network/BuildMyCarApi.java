@@ -15,8 +15,10 @@ import com.buildmycar.app.modification.ModificationCategory;
 import com.buildmycar.app.part.Part;
 import com.buildmycar.app.part.PartSearch;
 import com.buildmycar.app.part.PartToAdd;
+import com.buildmycar.app.part.TargetProject;
 import com.buildmycar.app.photo.Photo;
 import com.buildmycar.app.project.Project;
+import com.buildmycar.app.project.ProjectOption;
 import com.buildmycar.app.social.Build;
 import com.buildmycar.app.social.BuildSearch;
 import com.buildmycar.app.social.ModerationDecision;
@@ -79,6 +81,10 @@ public interface BuildMyCarApi {
 
     @POST("api/cars/{carId}/projects")
     Call<Project> createProject(@Path("carId") long carId, @Body Project project);
+
+    /** Todos los del usuario, para elegir uno. */
+    @GET("api/projects")
+    Call<List<ProjectOption>> allProjects();
 
     @GET("api/projects/{id}")
     Call<Project> project(@Path("id") long id);
@@ -149,6 +155,21 @@ public interface BuildMyCarApi {
 
     @POST("api/projects/{projectId}/parts")
     Call<Modification> addPart(@Path("projectId") long projectId, @Body PartToAdd part);
+
+    /** De la última guardada a la primera. */
+    @GET("api/wishlist")
+    Call<List<Part>> wishlist();
+
+    /** Se puede repetir con la misma pieza. */
+    @PUT("api/wishlist/{partId}")
+    Call<Void> saveWish(@Path("partId") long partId);
+
+    @DELETE("api/wishlist/{partId}")
+    Call<Void> removeWish(@Path("partId") long partId);
+
+    /** La pieza sale de la lista y entra en el proyecto. */
+    @POST("api/wishlist/{partId}/move")
+    Call<Modification> moveWish(@Path("partId") long partId, @Body TargetProject project);
 
     @GET("api/ai")
     Call<AiStatus> aiStatus();

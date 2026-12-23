@@ -4,6 +4,9 @@
         android:id="@+id/catalog"
         android:title="@string/catalog" />
     <item
+        android:id="@+id/wishlist"
+        android:title="@string/wishlist" />
+    <item
         android:id="@+id/subscription"
         android:title="@string/subscription" />
     <item

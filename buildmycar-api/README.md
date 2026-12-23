@@ -75,6 +75,7 @@ Datos del coche: `brand`, `model`, `year` y `engine` son obligatorios; `licenseP
 |---|---|---|
 | `GET /api/cars/{carId}/projects` | — | 200 con los proyectos del coche |
 | `POST /api/cars/{carId}/projects` | `name` | 201 con el proyecto creado |
+| `GET /api/projects` | — | 200 con todos los proyectos del usuario: `id`, `name`, `carBrand` y `carModel`, para elegir uno |
 | `GET /api/projects/{id}` | — | 200 con el proyecto |
 | `PUT /api/projects/{id}` | `name` | 200 con el proyecto actualizado |
 | `DELETE /api/projects/{id}` | — | 204; borra también sus modificaciones, y sus fotos se quedan en el coche |
@@ -133,6 +134,18 @@ Se calculan en cada petición con las reglas de [`budget-rules.md`](../documenta
 - Añadir una pieza a un proyecto crea una modificación `PLANNED` con una copia de su nombre, categoría y precio. Cambiar o borrar después la pieza no altera el proyecto.
 
 El catálogo se carga desde un archivo al arrancar: ver [`catalog.md`](../documentation/catalog.md).
+
+## Lista de deseos
+
+| Petición | Datos | Respuesta |
+|---|---|---|
+| `GET /api/wishlist` | — | 200 con las piezas guardadas, de la última a la primera |
+| `PUT /api/wishlist/{partId}` | — | 204; guarda la pieza. Si ya estaba, no cambia nada |
+| `DELETE /api/wishlist/{partId}` | — | 204; la quita de la lista, no del catálogo |
+| `POST /api/wishlist/{partId}/move` | `projectId` | 201 con la modificación creada, como al añadir una pieza a un proyecto; la pieza sale de la lista |
+
+- Admite piezas del catálogo y personales. Las reglas están en [`catalog.md`](../documentation/catalog.md).
+- La pieza que no existe, es personal de otro usuario o, al moverla, no está en la lista responde 404. Si el proyecto no vale, la pieza sigue en la lista.
 
 ## Fotos
 
