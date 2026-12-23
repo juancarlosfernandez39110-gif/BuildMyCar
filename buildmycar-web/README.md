@@ -9,7 +9,7 @@ Aplicación web de BuildMyCar: React, TypeScript y Vite. Usa la misma API, las m
 
 ## Abrir la web
 
-Ejecuta los comandos desde la carpeta `buildmycar-web`. Son los mismos en Windows, macOS y Linux.
+Ejecuta los comandos desde la carpeta `buildmycar-web`. En Windows (PowerShell), escribe `npm.cmd` en vez de `npm`: PowerShell suele bloquear `npm`. La API sigue en su propia ventana, así que abre otra.
 
 1. Instala lo necesario, solo la primera vez y cuando cambie `package.json`:
 
