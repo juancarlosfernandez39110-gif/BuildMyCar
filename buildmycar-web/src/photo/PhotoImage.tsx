@@ -2,12 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from '../api/client';
 import { NightCar } from '../ui/NightCar';
 
+/** Un build compartido: su id o, si se ha abierto con el QR, su código, que no necesita cuenta. */
+export type BuildRef = number | string;
+
+export const buildPath = (build: BuildRef) => `${typeof build === 'string' ? '/public' : ''}/builds/${build}`;
+
 interface PhotoImageProps {
   id: number | null;
   alt: string;
   full?: boolean;
   /** Build compartido al que pertenece la foto; sin él, es una foto propia. */
-  buildId?: number;
+  buildId?: BuildRef;
 }
 
 /**
@@ -31,7 +36,7 @@ export function PhotoImage({ id, alt, full, buildId }: PhotoImageProps) {
           return;
         }
         observer.disconnect();
-        api.image(`${buildId === undefined ? '' : `/builds/${buildId}`}/photos/${id}/${full ? 'image' : 'thumbnail'}`).then(
+        api.image(`${buildId === undefined ? '' : buildPath(buildId)}/photos/${id}/${full ? 'image' : 'thumbnail'}`).then(
           (blob) => {
             if (current) {
               created = URL.createObjectURL(blob);

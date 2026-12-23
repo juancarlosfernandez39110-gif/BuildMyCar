@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { api } from '../api/client';
 import { CATEGORIES, STATUSES, type Build, type BuildModification } from '../api/types';
 import { BudgetCard } from '../budget/BudgetCard';
-import { PhotoImage } from '../photo/PhotoImage';
+import { PhotoImage, type BuildRef } from '../photo/PhotoImage';
 import { Comparison, Timeline } from '../photo/Timeline';
 import { costs } from '../project/ProjectPage';
 import { CategoryIcon } from '../ui/CategoryIcon';
@@ -21,33 +22,60 @@ export function BuildPage() {
   const build = loaded.data;
 
   return (
+    <BuildView
+      build={build}
+      source={id}
+      owner={
+        <Link className="link" to={`/perfiles/${build.username}`}>
+          @{build.username}
+        </Link>
+      }
+      back={{ to: '/explorar', label: 'Explorar' }}
+      actions={
+        build.own ? (
+          <>
+            <Link className="button button-quiet" to={`/builds/${id}/qr`}>
+              Cartel con QR
+            </Link>
+            <Link className="button button-quiet" to={`/proyectos/${id}/compartir`}>
+              Cambiar lo que compartes
+            </Link>
+          </>
+        ) : (
+          <ReportButton path={`/builds/${id}`} />
+        )
+      }
+    />
+  );
+}
+
+interface BuildViewProps {
+  build: Build;
+  /** De dónde se piden sus fotos. */
+  source: BuildRef;
+  owner: ReactNode;
+  back?: { to: string; label: string };
+  actions?: ReactNode;
+}
+
+/** El contenido de un build, igual con cuenta que con el QR. */
+export function BuildView({ build, source, owner, back, actions }: BuildViewProps) {
+  return (
     <Page
       title={build.name}
       subtitle={`${build.brand} ${build.model} · ${build.year} · ${build.engine}`}
       cover={
         build.coverPhotoId !== null && (
           <div className="cover">
-            <PhotoImage id={build.coverPhotoId} alt={`Foto de ${build.name}`} full buildId={id} />
+            <PhotoImage id={build.coverPhotoId} alt={`Foto de ${build.name}`} full buildId={source} />
           </div>
         )
       }
-      back={{ to: '/explorar', label: 'Explorar' }}
-      actions={
-        build.own ? (
-          <Link className="button button-quiet" to={`/proyectos/${id}/compartir`}>
-            Cambiar lo que compartes
-          </Link>
-        ) : (
-          <ReportButton path={`/builds/${id}`} />
-        )
-      }
+      back={back}
+      actions={actions}
     >
       <div className="build-facts">
-        <p>
-          <Link className="link" to={`/perfiles/${build.username}`}>
-            @{build.username}
-          </Link>
-        </p>
+        <p>{owner}</p>
         {build.description && <p className="text">{build.description}</p>}
       </div>
       <div className={build.budget ? 'columns' : 'build-photos'}>
@@ -75,9 +103,9 @@ export function BuildPage() {
       </div>
       {build.photos.length > 0 && (
         <section className="build-photos">
-          <Comparison photos={build.photos} buildId={id} />
+          <Comparison photos={build.photos} buildId={source} />
           <h2>Progreso</h2>
-          <Timeline photos={build.photos} buildId={id} />
+          <Timeline photos={build.photos} buildId={source} />
         </section>
       )}
     </Page>

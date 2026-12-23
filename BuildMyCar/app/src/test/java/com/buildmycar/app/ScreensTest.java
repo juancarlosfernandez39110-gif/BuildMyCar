@@ -50,6 +50,7 @@ import com.buildmycar.app.social.ModerationActivity;
 import com.buildmycar.app.social.OwnProfileActivity;
 import com.buildmycar.app.social.ProfileActivity;
 import com.buildmycar.app.social.ProfileFormActivity;
+import com.buildmycar.app.social.QrActivity;
 import com.buildmycar.app.social.SharingFormActivity;
 import com.buildmycar.app.subscription.Shop;
 import com.buildmycar.app.subscription.SubscriptionActivity;
@@ -67,6 +68,7 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.android.controller.ActivityController;
+import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
 import org.robolectric.shadows.ShadowDialog;
 
@@ -770,6 +772,67 @@ public class ScreensTest {
         JsonObject body = bodyOf(nextRequest("POST"));
         assertEquals("PERSONAL_DATA", body.get("reason").getAsString());
         assertFalse(body.has("details"));
+    }
+
+    @Test
+    @Config(qualifiers = "w400dp-h2000dp")
+    public void carShowsWhatOthersDidWithTheSameModel() {
+        String similar = BUILD_SUMMARY.replace("}", ",\"modifications\":[\"Llantas\",\"Frenos\",\"Escape\",\"Faros\"],"
+                + "\"budget\":%s}");
+        respond("GET /api/cars/7/similar-builds", 200, "{\"builds\":[" + similar.formatted(TOTALS) + ","
+                + similar.replace("\"id\":40", "\"id\":41").formatted("null") + "],\"hasMore\":false}");
+        Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
+
+        waitUntilListContains(car, "Otros SEAT Ibiza");
+        waitUntilListContains(car, "Llantas, Frenos, Escape y 1 más");
+        waitUntilListContains(car, "2.799,98\u00a0€ gastados de 901,00\u00a0€ previstos");
+        waitUntilListContains(car, "No enseña los costes");
+        waitUntilListContains(car, "310,8\u00a0% usado");
+
+        RecyclerView list = car.findViewById(R.id.list);
+        list.getChildAt(list.getChildCount() - 1).performClick();
+        assertEquals(41, assertOpened(car, BuildActivity.class).getLongExtra("id", 0));
+    }
+
+    @Test
+    @Config(qualifiers = "w400dp-h2000dp")
+    public void carIsStillUsableWithoutTheBuildsOfOthers() {
+        Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
+        waitUntilListContains(car, app.getString(R.string.similar_failed));
+        waitUntilListContains(car, "Stage 1");
+
+        respond("GET /api/cars/7/similar-builds", 200, "{\"builds\":[],\"hasMore\":false}");
+        Activity again = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
+        waitUntilListContains(again, "Todavía nadie más ha compartido un build de un SEAT Ibiza.");
+    }
+
+    @Test
+    public void ownerCreatesAndCancelsTheQr() {
+        String own = build("null", "null").replace("\"own\":false", "\"own\":true");
+        respond("GET /api/builds/40", 200, own);
+        respond("GET /api/projects/40/qr", 200, "{\"active\":false,\"url\":null,\"local\":true,\"modules\":null}");
+        String active = "{\"active\":true,\"url\":\"http://localhost:5173/qr/abc\",\"local\":true,"
+                + "\"modules\":[\"10\",\"01\"]}";
+        Activity build = open(BuildActivity.class, BuildActivity.of(app, 40));
+        waitUntilListContains(build, "@ana_e30");
+        chooseMenu(build, R.id.qr);
+        Activity qr = open(QrActivity.class, assertOpened(build, QrActivity.class));
+        waitUntilListContains(qr, "todavía no funciona en el móvil de otra persona");
+        waitUntil(() -> "Crear QR".equals(textOf(qr, R.id.add)));
+        assertNull(qr.findViewById(R.id.poster));
+
+        respond("PUT /api/projects/40/qr", 200, active);
+        respond("GET /api/projects/40/qr", 200, active);
+        qr.findViewById(R.id.add).performClick();
+        waitUntil(() -> qr.findViewById(R.id.poster) != null && "Imprimir cartel".equals(textOf(qr, R.id.add)));
+
+        respond("DELETE /api/projects/40/qr", 204, "");
+        respond("GET /api/projects/40/qr", 200, "{\"active\":false,\"url\":null,\"local\":false,\"modules\":null}");
+        chooseMenu(qr, R.id.cancel_qr);
+        assertNull("No se anula nada antes de confirmar", findRequest("DELETE"));
+        ShadowDialog.getLatestDialog().findViewById(android.R.id.button1).performClick();
+        waitUntil(() -> "Crear QR".equals(textOf(qr, R.id.add)) && qr.findViewById(R.id.poster) == null);
+        assertFalse(listContains(qr, "todavía no funciona"));
     }
 
     @Test

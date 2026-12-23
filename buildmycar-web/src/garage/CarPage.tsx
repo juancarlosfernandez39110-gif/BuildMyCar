@@ -5,6 +5,7 @@ import { BudgetSummary } from '../budget/BudgetCard';
 import { CoverWith3D } from '../car3d/CoverWith3D';
 import { Cover } from '../photo/Cover';
 import { PhotoImage } from '../photo/PhotoImage';
+import { SimilarBuilds } from '../social/SimilarBuilds';
 import { DeleteButton } from '../ui/DeleteButton';
 import { Page, Pending } from '../ui/Page';
 import { useLoad } from '../ui/useLoad';
@@ -90,6 +91,7 @@ export function CarPage() {
           <BudgetSummary budget={budget} to={`/coches/${id}/presupuesto`} />
         </aside>
       </div>
+      <SimilarBuilds car={car} />
     </Page>
   );
 }

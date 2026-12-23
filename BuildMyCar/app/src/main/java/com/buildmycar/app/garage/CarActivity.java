@@ -8,6 +8,7 @@ import com.buildmycar.app.car3d.Car3dActivity;
 import com.buildmycar.app.photo.PhotosActivity;
 import com.buildmycar.app.project.ProjectActivity;
 import com.buildmycar.app.project.ProjectFormActivity;
+import com.buildmycar.app.social.SimilarBuildsSection;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.ListActivity;
 import com.buildmycar.app.ui.Row;
@@ -23,6 +24,7 @@ public class CarActivity extends ListActivity {
     public static final String EXTRA_ID = "id";
 
     private CarViewModel model;
+    private SimilarBuildsSection similarBuilds;
     private long id;
 
     @Override
@@ -30,6 +32,8 @@ public class CarActivity extends ListActivity {
         id = getIntent().getLongExtra(EXTRA_ID, 0);
         model = ApiViewModel.of(this, CarViewModel.class);
         createList(R.menu.car, R.string.add_project);
+        similarBuilds = new SimilarBuildsSection(this);
+        addBelow(similarBuilds.adapter());
         observe(model.car, this::load, this::showCar);
         observeList(model.projects, R.string.projects_empty,
                 project -> new Row(project.id(), project.name(), null, null,
@@ -40,6 +44,7 @@ public class CarActivity extends ListActivity {
 
     private void showCar(Car car) {
         show3dButton(() -> startActivity(Car3dActivity.of(this, id, car)));
+        similarBuilds.setCar(car);
         setCover(car.coverPhotoId());
         setTitle(getString(R.string.car_title, car.brand(), car.model()));
         setHeader(Stream.of(getString(R.string.car_subtitle, car.year(), car.engine()), car.licensePlate(), car.notes())
@@ -50,6 +55,7 @@ public class CarActivity extends ListActivity {
     @Override
     protected void load() {
         model.load(id);
+        similarBuilds.load(id);
     }
 
     @Override

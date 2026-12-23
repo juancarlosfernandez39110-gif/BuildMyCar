@@ -34,6 +34,22 @@ class BuildSearch {
 				.getResultList();
 	}
 
+	/**
+	 * Builds de otros usuarios con el mismo coche. Un modelo vale también si amplía al otro con más palabras: «Golf» y
+	 * «Golf GTI», pero no «A4» y «A45». La base de datos no distingue mayúsculas ni tildes.
+	 */
+	List<BuildSummary> sameModel(String brand, String model, Long viewerId, int limit) {
+		return entityManager.createQuery(VISIBLE + """
+				 AND o.userId <> :viewerId AND c.brand = :brand
+				AND (SUBSTRING(CONCAT(:model, ' '), 1, LENGTH(c.model) + 1) = CONCAT(c.model, ' ')
+					OR SUBSTRING(CONCAT(c.model, ' '), 1, LENGTH(:model) + 1) = CONCAT(:model, ' '))""" + ORDER, BuildSummary.class)
+				.setParameter("viewerId", viewerId)
+				.setParameter("brand", brand)
+				.setParameter("model", model)
+				.setMaxResults(limit)
+				.getResultList();
+	}
+
 	/** Todas las palabras deben aparecer, en cualquier orden, en el proyecto, el coche o el nombre de usuario. */
 	List<BuildSummary> containing(List<String> words, int limit) {
 		StringBuilder jpql = new StringBuilder(VISIBLE);
