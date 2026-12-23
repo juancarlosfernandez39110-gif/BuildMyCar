@@ -5,6 +5,7 @@ import android.content.Context;
 import androidx.annotation.Nullable;
 
 import com.buildmycar.app.R;
+import com.buildmycar.app.photo.UnreadablePhotoException;
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 
@@ -20,6 +21,7 @@ public final class ApiError {
 
     private static final int NO_RESPONSE = 0;
     private static final int UNREADABLE = -1;
+    private static final int UNREADABLE_PHOTO = -2;
     private static final int UNAUTHORIZED = 401;
 
     private final int status;
@@ -33,13 +35,13 @@ public final class ApiError {
         this.fieldErrors = fieldErrors == null ? Collections.emptyMap() : fieldErrors;
     }
 
-    static ApiError noConnection() {
-        return new ApiError(NO_RESPONSE, null, null);
-    }
-
-    /** La respuesta ha llegado, pero no se entiende. */
-    static ApiError unexpected() {
-        return new ApiError(UNREADABLE, null, null);
+    /** La petición no ha terminado. */
+    static ApiError from(Throwable failure) {
+        if (failure instanceof UnreadablePhotoException) {
+            return new ApiError(UNREADABLE_PHOTO, null, null);
+        }
+        // Si no es un fallo de conexión, la respuesta ha llegado, pero no se entiende.
+        return new ApiError(failure instanceof IOException ? NO_RESPONSE : UNREADABLE, null, null);
     }
 
     static ApiError from(Response<?> response) {
@@ -66,6 +68,9 @@ public final class ApiError {
     public String message(Context context) {
         if (status == NO_RESPONSE) {
             return context.getString(R.string.error_connection);
+        }
+        if (status == UNREADABLE_PHOTO) {
+            return context.getString(R.string.photo_unreadable);
         }
         return detail == null ? context.getString(R.string.error_unexpected) : detail;
     }

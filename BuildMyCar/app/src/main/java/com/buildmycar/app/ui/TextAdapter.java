@@ -13,12 +13,12 @@ import com.buildmycar.app.databinding.ItemTextBinding;
 import java.util.Objects;
 
 /** Un único texto que se desplaza con la lista, o nada si es null. */
-final class TextAdapter extends RecyclerView.Adapter<TextAdapter.Holder> {
+public final class TextAdapter extends RecyclerView.Adapter<TextAdapter.Holder> {
 
     @Nullable
     private String text;
 
-    void setText(@Nullable String newText) {
+    public void setText(@Nullable String newText) {
         if (Objects.equals(text, newText)) {
             return;
         }

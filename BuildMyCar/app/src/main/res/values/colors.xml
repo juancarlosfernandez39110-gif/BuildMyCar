@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Color de marca: botones, enlaces y barras de progreso. -->
+    <color name="accent">#FFB300</color>
+    <color name="on_accent">#000000</color>
+
+    <color name="background">#000000</color>
+    <color name="surface">#141416</color>
+    <color name="surface_high">#1E1E21</color>
+    <color name="surface_highest">#2A2A2E</color>
+    <color name="outline">#6F6F76</color>
+    <color name="outline_soft">#2A2A2E</color>
+    <color name="text">#F4F4F5</color>
+    <color name="text_soft">#A9A9B0</color>
+    <color name="error">#FF6B6B</color>
+</resources>

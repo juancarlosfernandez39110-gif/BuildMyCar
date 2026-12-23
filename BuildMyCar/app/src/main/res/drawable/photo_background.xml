@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Se ve mientras no hay foto; la foto lo tapa entero. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/surface_high" />
+    <item
+        android:drawable="@drawable/ic_car"
+        android:gravity="center" />
+</layer-list>

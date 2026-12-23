@@ -41,7 +41,7 @@ public class ProjectService {
 		return ProjectResponse.from(project);
 	}
 
-	/** La base de datos borra también sus modificaciones. */
+	/** La base de datos borra también sus modificaciones y deja sus fotos en el coche. */
 	@Transactional
 	public void delete(Long userId, Long projectId) {
 		projects.delete(findOwned(userId, projectId));

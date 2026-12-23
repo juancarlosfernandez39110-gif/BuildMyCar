@@ -2,6 +2,7 @@ package com.buildmycar.app.ui;
 
 import android.view.View;
 
+import androidx.annotation.StringRes;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.buildmycar.app.R;
@@ -32,6 +33,12 @@ public abstract class LoadingActivity extends SessionActivity {
     /** Coloca un buscador fijo sobre la lista. */
     protected final void showFilters(View filters) {
         binding.filters.addView(filters);
+    }
+
+    protected final void showAddButton(@StringRes int text, Runnable onClick) {
+        binding.add.setVisibility(View.VISIBLE);
+        binding.add.setText(text);
+        binding.add.setOnClickListener(view -> onClick.run());
     }
 
     @Override

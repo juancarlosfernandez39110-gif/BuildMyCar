@@ -3,8 +3,6 @@ package com.buildmycar.app.network;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 
-import java.io.IOException;
-
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -31,8 +29,7 @@ public class ApiRequest<T> extends LiveData<ApiResult<T>> {
 
             @Override
             public void onFailure(@NonNull Call<T> call, @NonNull Throwable failure) {
-                finish(call, ApiResult.error(
-                        failure instanceof IOException ? ApiError.noConnection() : ApiError.unexpected()));
+                finish(call, ApiResult.error(ApiError.from(failure)));
             }
         });
     }

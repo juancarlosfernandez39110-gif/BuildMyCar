@@ -13,6 +13,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 import com.buildmycar.api.user.User;
@@ -55,7 +56,7 @@ public abstract class ApiTestSupport {
 		return send(request.contentType(MediaType.APPLICATION_JSON).content(body), userId);
 	}
 
-	protected ResultActions send(MockHttpServletRequestBuilder request, Long userId) throws Exception {
+	protected ResultActions send(AbstractMockHttpServletRequestBuilder<?> request, Long userId) throws Exception {
 		return mockMvc.perform(request.with(jwt().jwt(token -> token.subject(userId.toString()))));
 	}
 }

@@ -21,7 +21,8 @@ public class GarageActivity extends ListActivity {
         setTitle(getString(R.string.garage));
         observeList(model.cars, R.string.garage_empty, car -> new Row(car.id(),
                 getString(R.string.car_title, car.brand(), car.model()),
-                getString(R.string.car_subtitle, car.year(), car.engine()), car.licensePlate()));
+                getString(R.string.car_subtitle, car.year(), car.engine()), car.licensePlate(),
+                new Row.Cover(car.coverPhotoId(), true)));
         observe(model.logout, model::logout, nothing -> closeSession(false));
     }
 

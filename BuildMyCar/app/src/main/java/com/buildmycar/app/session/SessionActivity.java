@@ -36,7 +36,9 @@ public abstract class SessionActivity extends AppCompatActivity {
     }
 
     protected final void closeSession(boolean expired) {
-        ((BuildMyCarApp) getApplication()).session().close();
+        BuildMyCarApp app = (BuildMyCarApp) getApplication();
+        app.session().close();
+        app.photos().clear(app);
         openLogin(expired);
     }
 

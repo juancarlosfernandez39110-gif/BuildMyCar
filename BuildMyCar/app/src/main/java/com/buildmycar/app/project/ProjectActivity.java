@@ -7,6 +7,7 @@ import com.buildmycar.app.budget.BudgetActivity;
 import com.buildmycar.app.modification.Modification;
 import com.buildmycar.app.modification.ModificationFormActivity;
 import com.buildmycar.app.part.CatalogActivity;
+import com.buildmycar.app.photo.PhotosActivity;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.ListActivity;
 import com.buildmycar.app.ui.Numbers;
@@ -29,10 +30,15 @@ public class ProjectActivity extends ListActivity {
         id = getIntent().getLongExtra(EXTRA_ID, 0);
         model = ApiViewModel.of(this, ProjectViewModel.class);
         createList(R.menu.project, R.string.add_modification);
-        observe(model.project, this::load, project -> setTitle(project.name()));
+        observe(model.project, this::load, this::showProject);
         observeList(model.modifications, R.string.modifications_empty, this::toRow);
         observeBudget(model.budget);
         observe(model.deleting, this::delete, nothing -> finish());
+    }
+
+    private void showProject(Project project) {
+        setTitle(project.name());
+        setCover(project.coverPhotoId());
     }
 
     private Row toRow(Modification modification) {
@@ -67,6 +73,11 @@ public class ProjectActivity extends ListActivity {
     @Override
     protected void openBudget() {
         startActivity(BudgetActivity.ofProject(this, id));
+    }
+
+    @Override
+    protected void openPhotos() {
+        startActivity(PhotosActivity.ofProject(this, id));
     }
 
     @Override

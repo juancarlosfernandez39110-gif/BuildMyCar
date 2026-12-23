@@ -10,6 +10,10 @@ import static org.robolectric.Shadows.shadowOf;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.ExifInterface;
+import android.net.Uri;
 import android.os.Looper;
 import android.view.View;
 import android.widget.AutoCompleteTextView;
@@ -30,6 +34,8 @@ import com.buildmycar.app.garage.GarageActivity;
 import com.buildmycar.app.modification.ModificationFormActivity;
 import com.buildmycar.app.part.CatalogActivity;
 import com.buildmycar.app.part.PartFormActivity;
+import com.buildmycar.app.photo.PhotoFormActivity;
+import com.buildmycar.app.photo.PhotosActivity;
 import com.buildmycar.app.project.ProjectActivity;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.gson.JsonObject;
@@ -37,14 +43,21 @@ import com.google.gson.JsonParser;
 
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.android.controller.ActivityController;
+import org.robolectric.annotation.GraphicsMode;
 import org.robolectric.shadows.ShadowDialog;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -58,6 +71,7 @@ import java.util.function.BooleanSupplier;
 import mockwebserver3.Dispatcher;
 import mockwebserver3.MockResponse;
 import mockwebserver3.RecordedRequest;
+import okio.ByteString;
 
 /** Recorre las pantallas contra un servidor simulado. */
 @RunWith(RobolectricTestRunner.class)
@@ -82,6 +96,12 @@ public class ScreensTest {
             + "\"category\":\"BRAKES\",\"price\":130.00,\"priceCheckedOn\":null,\"url\":null,\"own\":false}";
     private static final String OWN_PART = "{\"id\":13,\"brand\":null,\"name\":\"Soporte casero\","
             + "\"category\":\"OTHER\",\"price\":20.50,\"priceCheckedOn\":null,\"url\":null,\"own\":true}";
+
+    private static final String AFTER_PHOTO = photo(23, "AFTER", "2026-11-20", "\"Stage 1\"");
+    private static final String BEFORE_PHOTO = photo(21, "BEFORE", "2026-03-14", "null");
+
+    @Rule
+    public final TemporaryFolder folder = new TemporaryFolder();
 
     private TestApp app;
     private final Map<String, MockResponse> responses = new HashMap<>();
@@ -270,8 +290,9 @@ public class ScreensTest {
         waitUntilListContains(project, "Margen del presupuesto");
         waitUntilListContains(project, "-1.898,98\u00a0€");
         waitUntilListContains(project, "Falta por comprar");
+        waitUntilListContains(project, app.getString(R.string.add_first_photo));
         waitUntilListContains(project, "310,8\u00a0% usado");
-        row(project, 0).performClick();
+        row(project, 1).performClick();
 
         Activity budget = open(BudgetActivity.class, assertOpened(project, BudgetActivity.class));
         waitUntilListContains(budget, "Total previsto");
@@ -284,7 +305,8 @@ public class ScreensTest {
         Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
 
         waitUntilListContains(car, "310,8\u00a0% usado");
-        row(car, 1).performClick();
+        waitUntilListContains(car, "1234 BCD");
+        row(car, 2).performClick();
 
         open(BudgetActivity.class, assertOpened(car, BudgetActivity.class));
         waitUntil(() -> requests.stream()
@@ -309,7 +331,8 @@ public class ScreensTest {
         waitUntilListContains(project, app.getString(R.string.modifications_empty));
         waitUntil(() -> !isVisible(project, R.id.progress));
 
-        assertEquals(1, ((RecyclerView) project.findViewById(R.id.list)).getAdapter().getItemCount());
+        assertEquals("Solo la portada y el aviso", 2,
+                ((RecyclerView) project.findViewById(R.id.list)).getAdapter().getItemCount());
     }
 
     @Test
@@ -517,6 +540,149 @@ public class ScreensTest {
         JsonObject body = bodyOf(nextRequest("POST"));
         assertEquals("20.50", body.get("price").getAsString());
         assertFalse(body.has("brand"));
+    }
+
+    @Test
+    public void carCoverIsTheNewestPhotoAndOpensThemAll() {
+        respond("GET /api/cars/7", 200, CAR.replace("\"notes\"", "\"coverPhotoId\":23,\"notes\""));
+        respond("GET /api/cars/7/photos", 200, "[]");
+        Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
+
+        waitUntilListContains(car, app.getString(R.string.photos));
+        waitUntil(() -> findPath("/api/photos/23/image") != null);
+        assertEquals("Bearer token-1", findPath("/api/photos/23/image").getHeaders().get("Authorization"));
+
+        row(car, 0).performClick();
+        Activity photos = open(PhotosActivity.class, assertOpened(car, PhotosActivity.class));
+        waitUntilListContains(photos, app.getString(R.string.photos_empty));
+    }
+
+    @Test
+    public void projectShowsOnlyItsOwnPhotos() {
+        respond("GET /api/projects/3/photos", 200, "[" + AFTER_PHOTO + "]");
+        Activity project = open(ProjectActivity.class, new Intent().putExtra(ProjectActivity.EXTRA_ID, 3L));
+        waitUntilListContains(project, app.getString(R.string.add_first_photo));
+
+        row(project, 0).performClick();
+
+        Activity photos = open(PhotosActivity.class, assertOpened(project, PhotosActivity.class));
+        waitUntilListContains(photos, "20 de noviembre de 2026");
+    }
+
+    @Test
+    public void photosShowTheFirstBeforeNextToTheLastAfter() {
+        respond("GET /api/cars/7/photos", 200, "[" + String.join(",", AFTER_PHOTO,
+                photo(22, "BEFORE", "2026-04-01", "null"), BEFORE_PHOTO) + "]");
+        Activity photos = open(PhotosActivity.class, PhotosActivity.ofCar(app, 7));
+
+        waitUntilListContains(photos, app.getString(R.string.before_and_after));
+        waitUntilListContains(photos, "Después · Stage 1");
+
+        assertEquals("14 de marzo de 2026", textOf(photos, R.id.before_date));
+        assertEquals("20 de noviembre de 2026", textOf(photos, R.id.after_date));
+    }
+
+    @Test
+    public void withoutAnAfterThereIsNothingToCompare() {
+        respond("GET /api/cars/7/photos", 200, "[" + BEFORE_PHOTO + "]");
+        Activity photos = open(PhotosActivity.class, PhotosActivity.ofCar(app, 7));
+
+        waitUntilListContains(photos, "14 de marzo de 2026");
+
+        assertNull(photos.findViewById(R.id.before_date));
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    public void newPhotoIsSentReducedUprightAndWithoutHiddenData() throws IOException {
+        respond("POST /api/projects/3/photos", 201, AFTER_PHOTO);
+        Activity form = open(PhotoFormActivity.class, PhotoFormActivity.toAdd(app, sidewaysPhoto(), 3, false));
+
+        waitUntil(() -> textOf(form, R.id.date).equals("3 de febrero de 2025"));
+        form.findViewById(R.id.stage_after).performClick();
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+
+        ByteString body = nextRequest("POST").getBody();
+        String text = body.string(StandardCharsets.ISO_8859_1);
+        assertTrue(text.contains("name=\"stage\""));
+        assertTrue(text.contains("AFTER"));
+        assertTrue(text.contains("2025-02-03"));
+        assertFalse("Los datos ocultos no salen del móvil", text.contains("Exif"));
+        byte[] bytes = body.toByteArray();
+        int start = body.indexOf(ByteString.decodeHex("ffd8ff"));
+        Bitmap sent = BitmapFactory.decodeByteArray(bytes, start, bytes.length - start);
+        assertEquals(1024, sent.getWidth());
+        assertEquals(2048, sent.getHeight());
+    }
+
+    @Test
+    public void unreadablePhotoIsExplained() {
+        Uri missing = Uri.fromFile(new File(folder.getRoot(), "no-existe.jpg"));
+        Activity form = open(PhotoFormActivity.class, PhotoFormActivity.toAdd(app, missing, 7, true));
+
+        form.findViewById(R.id.save).performClick();
+        waitUntil(() -> isVisible(form, R.id.error));
+
+        assertEquals(app.getString(R.string.photo_unreadable), textOf(form, R.id.error));
+        assertFalse(form.isFinishing());
+    }
+
+    @Test
+    public void photoCanBeEdited() {
+        respond("GET /api/photos/21", 200, BEFORE_PHOTO);
+        respond("PUT /api/photos/21", 200, BEFORE_PHOTO);
+        Activity form = open(PhotoFormActivity.class, new Intent().putExtra(PhotoFormActivity.EXTRA_ID, 21L));
+        waitUntil(() -> textOf(form, R.id.date).equals("14 de marzo de 2026"));
+
+        form.findViewById(R.id.date).performClick();
+        shadowOf(Looper.getMainLooper()).idle();
+        ShadowDialog.getLatestDialog().findViewById(com.google.android.material.R.id.confirm_button).performClick();
+        form.findViewById(R.id.stage_during).performClick();
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+
+        JsonObject body = bodyOf(nextRequest("PUT"));
+        assertEquals("DURING", body.get("stage").getAsString());
+        assertEquals("El calendario no cambia de día", "2026-03-14", body.get("takenOn").getAsString());
+    }
+
+    @Test
+    public void deletingAPhotoWarnsFirst() {
+        respond("GET /api/photos/21", 200, BEFORE_PHOTO);
+        respond("DELETE /api/photos/21", 204, "");
+        Activity form = open(PhotoFormActivity.class, new Intent().putExtra(PhotoFormActivity.EXTRA_ID, 21L));
+
+        chooseMenu(form, R.id.delete);
+        assertNull("No se borra nada antes de confirmar", findRequest("DELETE"));
+        ShadowDialog.getLatestDialog().findViewById(android.R.id.button1).performClick();
+        waitUntil(form::isFinishing);
+
+        assertNotNull(findRequest("DELETE"));
+    }
+
+    private static String photo(long id, String stage, String takenOn, String projectName) {
+        return "{\"id\":" + id + ",\"carId\":7,\"projectName\":" + projectName + ",\"stage\":\"" + stage
+                + "\",\"takenOn\":\"" + takenOn + "\",\"width\":1600,\"height\":1067}";
+    }
+
+    /** Foto grande hecha con el móvil girado, con su fecha entre los datos ocultos. */
+    private Uri sidewaysPhoto() throws IOException {
+        File file = folder.newFile("foto.jpg");
+        try (FileOutputStream output = new FileOutputStream(file)) {
+            Bitmap.createBitmap(3000, 1500, Bitmap.Config.ARGB_8888)
+                    .compress(Bitmap.CompressFormat.JPEG, 90, output);
+        }
+        ExifInterface exif = new ExifInterface(file.getPath());
+        exif.setAttribute(ExifInterface.TAG_DATETIME_ORIGINAL, "2025:02:03 18:30:00");
+        exif.setAttribute(ExifInterface.TAG_ORIENTATION, String.valueOf(ExifInterface.ORIENTATION_ROTATE_90));
+        exif.saveAttributes();
+        return Uri.fromFile(file);
+    }
+
+    private RecordedRequest findPath(String path) {
+        return requests.stream().filter(request -> request.getUrl().encodedPath().equals(path)).findFirst()
+                .orElse(null);
     }
 
     private void respondParts(boolean hasMore, String... parts) {

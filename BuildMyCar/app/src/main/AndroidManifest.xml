@@ -26,6 +26,8 @@
         <activity android:name=".project.ProjectFormActivity" />
         <activity android:name=".budget.BudgetActivity" />
         <activity android:name=".modification.ModificationFormActivity" />
+        <activity android:name=".photo.PhotosActivity" />
+        <activity android:name=".photo.PhotoFormActivity" />
         <activity android:name=".part.CatalogActivity" />
         <activity android:name=".part.PartFormActivity" />
     </application>
