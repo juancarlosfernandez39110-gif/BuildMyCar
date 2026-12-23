@@ -5,6 +5,7 @@ import android.app.Application;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.buildmycar.app.homologation.PartHomologation;
 import com.buildmycar.app.modification.Modification;
 import com.buildmycar.app.modification.ModificationCategory;
 import com.buildmycar.app.network.ApiRequest;
@@ -14,6 +15,7 @@ public class CatalogViewModel extends ApiViewModel {
 
     final ApiRequest<PartSearch> parts = new ApiRequest<>();
     final ApiRequest<Modification> adding = new ApiRequest<>();
+    final ApiRequest<PartHomologation> homologation = new ApiRequest<>();
 
     String text = "";
     @Nullable
@@ -29,6 +31,10 @@ public class CatalogViewModel extends ApiViewModel {
 
     void load() {
         parts.run(api.parts(text.isEmpty() ? null : text, category, onlyOwn));
+    }
+
+    void loadHomologation(Part part) {
+        homologation.run(api.partHomologation(part.fullName()));
     }
 
     void add(long projectId, long partId) {

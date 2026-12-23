@@ -13,6 +13,7 @@ Suscripción al Preparador virtual (terminada, pendiente de la revisión del pro
 - [x] Vídeo del antes y el después de un proyecto, en la web y en la app. Ver `documentation/video.md`.
 - [x] Suscripción a la IA: planes Básico (4,99 €) y Premium (9,99 €) con Google Play. Falta conectarla con una cuenta de Google Play Console.
 - [x] Sugerencias de marca y modelo al añadir un coche, en servidor, app y web, con una lista propia.
+- [x] Guía de ITV y homologación por tipo de pieza, en servidor, app y web, basada en el Manual de Reformas vigente. Ver `documentation/homologation.md`.
 - [x] Potencia por euro: CV antes y después de cada mejora y lo que costó cada uno, en servidor, app y web. Ver `documentation/power-rules.md`.
 - [x] Coche en 3D según la carrocería, con color y carrocería guardados en la cuenta, en la web y en la app. Ver `documentation/car-3d.md`.
 - [x] Diseño «Garaje de noche» en la web y la app: taller con luces ámbar, fotos a todo el ancho y dibujos por categoría.
@@ -32,6 +33,7 @@ Suscripción al Preparador virtual (terminada, pendiente de la revisión del pro
 ## Problemas conocidos
 - La IA no se ha probado con respuestas reales, solo simuladas: revisar su calidad y su coste al activarla.
 - La suscripción no se ha probado con Google Play real, solo simulado: hacer compras de prueba antes de publicar.
+- La guía de homologación es orientativa y no la ha revisado un profesional: convendría que la viera un ingeniero o una ITV antes de publicar.
 - 65 de las 85 piezas del catálogo tienen un precio estimado, sin comprobar en una tienda.
 - La app no se ha probado todavía en un emulador ni en un móvil, solo con pruebas automáticas.
 - Los carteles con QR no sirven en otros móviles hasta publicar la web y poner su dirección en `WEB_URL`.
