@@ -10,7 +10,7 @@
 ## Totales
 
 - Total previsto = suma de (coste previsto × cantidad) de las modificaciones no descartadas.
-- Total gastado = suma de (coste real × cantidad) de las modificaciones compradas o instaladas.
+- Total gastado = suma de (coste real × cantidad) de las modificaciones compradas o instaladas, y de las descartadas que tengan coste real (lo ya pagado sigue contando).
 - Margen del presupuesto = total previsto − total gastado. Puede ser negativo.
 - Falta por comprar = suma de (coste previsto × cantidad) de las modificaciones en estado PLANNED.
 - Mostrar siempre los dos datos juntos, con esos nombres; no usar "restante" a secas.
