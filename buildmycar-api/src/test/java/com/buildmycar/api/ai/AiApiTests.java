@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.nullValue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
@@ -14,6 +15,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -21,7 +24,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.ResultActions;
 
@@ -35,6 +40,9 @@ class AiApiTests extends ApiTestSupport {
 	@MockitoBean
 	private AiClient ai;
 
+	@Autowired
+	private JdbcClient jdbc;
+
 	private Long owner;
 	private Long project;
 	private Long part;
@@ -42,6 +50,7 @@ class AiApiTests extends ApiTestSupport {
 	@BeforeEach
 	void prepare() throws Exception {
 		owner = newUser();
+		subscribe(owner, "PREMIUM");
 		Long car = create("/api/cars", owner, """
 				{"brand": "SEAT", "model": "Ibiza", "year": 2004, "engine": "1.9 TDI",
 				 "licensePlate": "1234BCD", "notes": "aparcado en casa"}""");
@@ -117,6 +126,7 @@ class AiApiTests extends ApiTestSupport {
 	@Test
 	void otherUsersCannotUseTheProject() throws Exception {
 		Long stranger = newUser();
+		subscribe(stranger, "PREMIUM");
 
 		suggest(stranger, GOAL).andExpect(status().isNotFound());
 		summarize(stranger).andExpect(status().isNotFound());
@@ -126,7 +136,33 @@ class AiApiTests extends ApiTestSupport {
 
 	@Test
 	void statusSaysWhetherItIsActivated() throws Exception {
-		send(get("/api/ai"), owner).andExpect(status().isOk()).andExpect(jsonPath("$.available").value(true));
+		send(get("/api/ai"), owner).andExpect(status().isOk()).andExpect(jsonPath("$.available").value(true))
+				.andExpect(jsonPath("$.subscriptionRequired").value(true))
+				.andExpect(jsonPath("$.subscription.plan").value("PREMIUM"))
+				.andExpect(jsonPath("$.subscription.remaining").value(4));
+	}
+
+	@Test
+	void withoutSubscriptionNothingIsAsked() throws Exception {
+		Long other = newUser();
+		Long othersProject = newProject(other, newCar(other), "Stage 1");
+
+		send(get("/api/ai"), other).andExpect(jsonPath("$.subscription").value(nullValue()));
+		send(post("/api/projects/{id}/ai/summary", othersProject), other).andExpect(status().isPaymentRequired())
+				.andExpect(jsonPath("$.detail", containsString("suscriptores")));
+
+		verify(ai, never()).ask(any(), any(), any());
+	}
+
+	@Test
+	void eachPlanHasItsMonthlyLimit() throws Exception {
+		jdbc.sql("UPDATE ai_subscriptions SET plan = 'BASIC' WHERE user_id = ?").param(owner).update();
+		suggest(owner, GOAL).andExpect(status().isOk());
+		summarize(owner).andExpect(status().isOk());
+
+		summarize(owner).andExpect(status().isTooManyRequests())
+				.andExpect(jsonPath("$.detail", containsString("2 consultas de este mes")));
+		send(get("/api/ai"), owner).andExpect(jsonPath("$.subscription.remaining").value(0));
 	}
 
 	@Test
@@ -136,10 +172,12 @@ class AiApiTests extends ApiTestSupport {
 		summarize(owner).andExpect(status().isOk());
 
 		summarize(owner).andExpect(status().isTooManyRequests())
-				.andExpect(jsonPath("$.detail", containsString("3 peticiones")));
+				.andExpect(jsonPath("$.detail", containsString("3 consultas")));
 		suggest(owner, GOAL).andExpect(status().isTooManyRequests());
+		send(get("/api/ai"), owner).andExpect(jsonPath("$.subscription.remaining").value(1));
 
 		Long other = newUser();
+		subscribe(other, "PREMIUM");
 		Long othersProject = newProject(other, newCar(other), "Stage 1");
 		send(post("/api/projects/{id}/ai/summary", othersProject), other).andExpect(status().isOk());
 	}
@@ -167,7 +205,7 @@ class AiApiTests extends ApiTestSupport {
 
 		send(get("/api/ai"), owner).andExpect(jsonPath("$.available").value(false));
 		summarize(owner).andExpect(status().isServiceUnavailable())
-				.andExpect(jsonPath("$.detail", containsString("todavía no están activadas")));
+				.andExpect(jsonPath("$.detail", containsString("todavía no está activado")));
 	}
 
 	@Test
@@ -176,6 +214,7 @@ class AiApiTests extends ApiTestSupport {
 
 		summarize(owner).andExpect(status().isServiceUnavailable())
 				.andExpect(jsonPath("$.detail", containsString("no ha podido responder")));
+		send(get("/api/ai"), owner).andExpect(jsonPath("$.subscription.remaining").value(4));
 	}
 
 	@Test
@@ -184,6 +223,15 @@ class AiApiTests extends ApiTestSupport {
 		mockMvc.perform(post("/api/projects/1/ai/summary")).andExpect(status().isUnauthorized());
 		mockMvc.perform(post("/api/projects/1/ai/suggestions").contentType(MediaType.APPLICATION_JSON).content(GOAL))
 				.andExpect(status().isUnauthorized());
+	}
+
+	private void subscribe(Long userId, String plan) {
+		LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
+		jdbc.sql("""
+				INSERT INTO ai_subscriptions
+				(user_id, purchase_token, plan, order_id, access_until, renews, requests, checked_at)
+				VALUES (?, ?, ?, 'pago-1', ?, TRUE, 0, ?)""")
+				.params(userId, "compra-" + userId, plan, now.plusDays(20), now).update();
 	}
 
 	private void answerPlan(PlanAnswer.Choice... choices) {

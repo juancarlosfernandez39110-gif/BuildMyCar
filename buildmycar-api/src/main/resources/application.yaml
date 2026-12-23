@@ -46,3 +46,19 @@ app:
     # Peticiones a la IA de cada usuario al día: cada una cuesta dinero.
     daily-limit: ${AI_DAILY_LIMIT:20}
     timeout: 120s
+  subscription:
+    # La IA es solo para suscriptores. Con false, cualquier usuario gasta tu dinero: úsalo solo para probarla.
+    required: ${AI_SUBSCRIPTION_REQUIRED:true}
+    # Peticiones de cada mes pagado. Los precios (4,99 € y 9,99 €) se ponen en Google Play Console.
+    plans:
+      basic:
+        product-id: ai_basic
+        monthly-limit: ${AI_BASIC_LIMIT:30}
+      premium:
+        product-id: ai_premium
+        monthly-limit: ${AI_PREMIUM_LIMIT:70}
+    # Archivo con la clave de la cuenta de servicio de Google. Sin él, nadie puede suscribirse.
+    credentials: ${GOOGLE_PLAY_CREDENTIALS:}
+    package-name: com.buildmycar.app
+    base-url: https://androidpublisher.googleapis.com
+    timeout: 15s

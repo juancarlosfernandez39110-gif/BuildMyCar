@@ -18,6 +18,7 @@ import com.buildmycar.api.part.PartResponse;
 import com.buildmycar.api.part.PartService;
 import com.buildmycar.api.project.ProjectResponse;
 import com.buildmycar.api.project.ProjectService;
+import com.buildmycar.api.subscription.SubscriptionService;
 
 /**
  * Ayudas de IA sobre un proyecto del usuario del token. No cambian nada: el usuario decide qué añade.
@@ -30,16 +31,18 @@ public class AiService {
 
 	private final AiClient ai;
 	private final AiUsage usage;
+	private final SubscriptionService subscriptions;
 	private final ProjectService projects;
 	private final CarService cars;
 	private final ModificationService modifications;
 	private final BudgetService budgets;
 	private final PartService parts;
 
-	AiService(AiClient ai, AiUsage usage, ProjectService projects, CarService cars,
-			ModificationService modifications, BudgetService budgets, PartService parts) {
+	AiService(AiClient ai, AiUsage usage, SubscriptionService subscriptions, ProjectService projects,
+			CarService cars, ModificationService modifications, BudgetService budgets, PartService parts) {
 		this.ai = ai;
 		this.usage = usage;
+		this.subscriptions = subscriptions;
 		this.projects = projects;
 		this.cars = cars;
 		this.modifications = modifications;
@@ -47,8 +50,9 @@ public class AiService {
 		this.parts = parts;
 	}
 
-	public AiStatusResponse status() {
-		return new AiStatusResponse(ai.isAvailable());
+	public AiStatusResponse status(Long userId) {
+		return new AiStatusResponse(ai.isAvailable(), subscriptions.isRequired(),
+				subscriptions.find(userId).orElse(null), subscriptions.store(userId).orElse(null));
 	}
 
 	public SuggestionsResponse suggest(Long userId, Long projectId, SuggestionsRequest request) {
@@ -74,10 +78,16 @@ public class AiService {
 
 	private <T> T ask(Long userId, String instructions, String question, Class<T> answerType) {
 		if (!ai.isAvailable()) {
-			throw new AiUnavailableException("Las ayudas de IA todavía no están activadas en este servidor");
+			throw new AiUnavailableException("El preparador virtual todavía no está activado en este servidor");
 		}
-		usage.count(userId);
-		return ai.ask(instructions, question, answerType);
+		Runnable giveBack = subscriptions.use(userId);
+		try {
+			usage.count(userId);
+			return ai.ask(instructions, question, answerType);
+		} catch (RuntimeException ex) {
+			giveBack.run();
+			throw ex;
+		}
 	}
 
 	/** La IA puede equivocarse: se descarta lo que no esté entre las piezas ofrecidas, lo repetido y las cantidades absurdas. */

@@ -24,6 +24,8 @@ import com.buildmycar.app.social.Profile;
 import com.buildmycar.app.social.Report;
 import com.buildmycar.app.social.ReportedItem;
 import com.buildmycar.app.social.Sharing;
+import com.buildmycar.app.subscription.PurchaseToSend;
+import com.buildmycar.app.subscription.Subscription;
 
 import java.util.List;
 
@@ -137,6 +139,10 @@ public interface BuildMyCarApi {
 
     @GET("api/ai")
     Call<AiStatus> aiStatus();
+
+    /** Se puede repetir con la misma compra. */
+    @PUT("api/ai/subscription")
+    Call<Subscription> activateSubscription(@Body PurchaseToSend purchase);
 
     @POST("api/projects/{projectId}/ai/suggestions")
     Call<Suggestions> suggestions(@Path("projectId") long projectId, @Body SuggestionsQuery query);

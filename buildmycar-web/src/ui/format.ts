@@ -4,6 +4,7 @@
 const COST = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
 const PERCENT = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 1 });
 const LONG_DATE = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'UTC' });
+const DAY = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long' });
 
 export const formatCost = (cost: number) => COST.format(cost);
 
@@ -12,6 +13,9 @@ export const formatPercent = (percent: number) => PERCENT.format(percent / 100);
 
 /** Recibe un día como 2026-03-14. */
 export const formatDate = (day: string) => LONG_DATE.format(new Date(`${day}T00:00:00Z`));
+
+/** Día de un momento, en la zona horaria del usuario. */
+export const formatDay = (moment: string) => DAY.format(new Date(moment));
 
 /** Importe para editarlo, por ejemplo 120,50. */
 export const costToEdit = (cost: number) => cost.toFixed(2).replace('.', ',');

@@ -3,13 +3,14 @@
 Actualizar al cerrar cada tarea. Máximo ~30 líneas.
 
 ## Fase actual
-Fase 9 — Parte social (terminada, pendiente de la revisión del propietario).
+Suscripción al Preparador virtual (terminada, pendiente de la revisión del propietario). Fases 1 a 9 fusionadas.
 
 ## Terminado
 - [x] Fases 1 a 4: usuarios y sesiones, garaje, proyectos, modificaciones y presupuestos, con servidor y app Android.
 - [x] Fases 5 a 7: catálogo, fotos, diseño negro y ámbar (#FFB300) y web en `buildmycar-web/`.
 - [x] Fase 8: ideas de piezas y resumen de proyecto con IA, en servidor, app y web. Apagadas sin clave.
 - [x] Fase 9: perfil público opcional, compartir proyectos, «Explorar» y denuncias, en servidor, app y web.
+- [x] Suscripción a la IA: planes Básico (4,99 €) y Premium (9,99 €) con Google Play. Falta conectarla con una cuenta de Google Play Console.
 - [x] Skills para los agentes en `.claude/skills/`: cerrar fase, nueva pantalla y actualizar catálogo.
 
 ## Siguiente
@@ -19,9 +20,11 @@ Fase 9 — Parte social (terminada, pendiente de la revisión del propietario).
 - Eslogan y logotipo.
 - Si se publica la web en internet, y dónde.
 - Cuándo activar la IA: necesita una clave de Anthropic y cuesta dinero.
+- Cuándo crear la cuenta de Google Play Console (25 $, una vez) para poder cobrar.
 
 ## Problemas conocidos
 - La IA no se ha probado con respuestas reales, solo simuladas: revisar su calidad y su coste al activarla.
+- La suscripción no se ha probado con Google Play real, solo simulado: hacer compras de prueba antes de publicar.
 - 65 de las 85 piezas del catálogo tienen un precio estimado, sin comprobar en una tienda.
 - La app no se ha probado todavía en un emulador ni en un móvil, solo con pruebas automáticas.
 - La app y la web no tienen icono propio hasta definir el logotipo.

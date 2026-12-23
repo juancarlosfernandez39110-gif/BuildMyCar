@@ -39,5 +39,6 @@
         <activity android:name=".social.ModerationActivity" />
         <activity android:name=".ai.SuggestionsActivity" />
         <activity android:name=".ai.SummaryActivity" />
+        <activity android:name=".subscription.SubscriptionActivity" />
     </application>
 </manifest>

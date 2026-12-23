@@ -6,6 +6,7 @@ import com.buildmycar.app.R;
 import com.buildmycar.app.part.CatalogActivity;
 import com.buildmycar.app.social.ExploreActivity;
 import com.buildmycar.app.social.OwnProfileActivity;
+import com.buildmycar.app.subscription.SubscriptionActivity;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.ListActivity;
 import com.buildmycar.app.ui.Row;
@@ -51,6 +52,8 @@ public class GarageActivity extends ListActivity {
             startActivity(new Intent(this, ExploreActivity.class));
         } else if (itemId == R.id.own_profile) {
             startActivity(new Intent(this, OwnProfileActivity.class));
+        } else if (itemId == R.id.subscription) {
+            startActivity(new Intent(this, SubscriptionActivity.class));
         } else {
             model.logout();
         }
