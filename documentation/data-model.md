@@ -5,7 +5,7 @@ El modelo evolucionará por fases: crear cada tabla solo cuando su fase la neces
 
 ## Entidades previstas por fase
 
-- Fase 1: users
+- Fase 1: users, revoked_tokens (sesiones cerradas antes de caducar)
 - Fase 2: cars
 - Fase 3: projects, modifications
 - Fase 4: (sin tablas nuevas; cálculos sobre modifications)

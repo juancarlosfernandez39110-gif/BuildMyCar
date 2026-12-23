@@ -13,6 +13,14 @@ spring:
     hibernate:
       # El esquema lo crea Flyway; Hibernate solo comprueba que coincide.
       ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
 
 server:
   port: ${SERVER_PORT:8080}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    # Tiempo hasta que el usuario tiene que volver a iniciar sesión.
+    expiration: ${JWT_EXPIRATION:7d}
