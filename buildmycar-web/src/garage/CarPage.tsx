@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router';
 import { api } from '../api/client';
 import type { Budget, Car, Project } from '../api/types';
 import { BudgetSummary } from '../budget/BudgetCard';
+import { CoverWith3D } from '../car3d/CoverWith3D';
 import { Cover } from '../photo/Cover';
 import { PhotoImage } from '../photo/PhotoImage';
 import { DeleteButton } from '../ui/DeleteButton';
@@ -46,11 +47,13 @@ export function CarPage() {
         </>
       }
     >
-      <Cover
-        photoId={car.coverPhotoId}
-        name={carName(car)}
-        to={car.coverPhotoId === null ? `/coches/${id}/fotos/nueva` : `/coches/${id}/fotos`}
-      />
+      <CoverWith3D key={id} car={car}>
+        <Cover
+          photoId={car.coverPhotoId}
+          name={carName(car)}
+          to={car.coverPhotoId === null ? `/coches/${id}/fotos/nueva` : `/coches/${id}/fotos`}
+        />
+      </CoverWith3D>
       <div className="columns">
         <section>
           <div className="section-head">

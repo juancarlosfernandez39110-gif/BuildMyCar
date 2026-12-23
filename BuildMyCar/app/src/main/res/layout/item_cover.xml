@@ -14,6 +14,17 @@
         android:scaleType="centerCrop"
         app:ratio="1.6" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/open_3d"
+        style="@style/Widget.Material3.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/car_3d"
+        android:visibility="gone" />
+
     <!-- Fondo propio para que se lea sobre cualquier foto. -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/open_photos"

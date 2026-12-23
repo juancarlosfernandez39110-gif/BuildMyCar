@@ -22,6 +22,7 @@
         <activity android:name=".auth.AuthActivity" />
         <activity android:name=".garage.CarActivity" />
         <activity android:name=".garage.CarFormActivity" />
+        <activity android:name=".car3d.Car3dActivity" />
         <activity android:name=".project.ProjectActivity" />
         <activity android:name=".project.ProjectFormActivity" />
         <activity android:name=".budget.BudgetActivity" />

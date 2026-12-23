@@ -32,6 +32,7 @@ De momento solo funciona en tu ordenador: publicarla en internet está pendiente
 ## Pruebas
 
 - `npm test` ejecuta las pruebas. No necesitan la API.
+- `npm run build:app` vuelve a generar el coche en 3D que lleva dentro la app Android (`BuildMyCar/app/src/main/assets/car3d/`). Ejecútalo y guarda el resultado siempre que cambies algo de `src/car3d/`.
 - `npm run build` comprueba los tipos y genera la versión final en `dist/`.
 
 ## Cómo está organizada
@@ -41,7 +42,7 @@ De momento solo funciona en tu ordenador: publicarla en internet está pendiente
 - `src/session/`: sesión del usuario.
 - `src/ui/`: piezas comunes (formularios, ventanas, formatos).
 - `src/styles.css`: diseño. Los colores son los de la app Android.
-- El resto, una carpeta por tema: `auth`, `garage`, `project`, `modification`, `budget`, `part`, `photo`, `ai` y `social`.
+- El resto, una carpeta por tema: `auth`, `garage`, `project`, `modification`, `budget`, `part`, `photo`, `ai`, `social` y `car3d` (el coche en 3D, con Three.js).
 
 El navegador pide los datos a la propia web, en `/api`, y Vite los reenvía a la API (`vite.config.ts`). Así la API no necesita permisos especiales para la web.
 

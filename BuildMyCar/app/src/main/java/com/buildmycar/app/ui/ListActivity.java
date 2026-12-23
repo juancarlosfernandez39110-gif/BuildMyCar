@@ -54,6 +54,11 @@ public abstract class ListActivity extends LoadingActivity {
         cover.show(photoId);
     }
 
+    /** Botón sobre la portada que abre el coche en 3D. */
+    protected final void show3dButton(Runnable onClick) {
+        cover.set3dButton(onClick);
+    }
+
     protected final void setHeader(@Nullable String text) {
         header.setText(text);
     }
