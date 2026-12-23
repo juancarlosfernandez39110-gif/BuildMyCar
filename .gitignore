@@ -1,0 +1,37 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+application-local.*
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+google-services.json
+
+# Java y Maven
+target/
+*.class
+*.log
+hs_err_pid*
+
+# Android y Gradle
+.gradle/
+build/
+local.properties
+captures/
+.cxx/
+.externalNativeBuild/
+*.apk
+*.aab
+
+# IDE y sistema operativo
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
