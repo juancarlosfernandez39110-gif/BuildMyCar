@@ -8,6 +8,7 @@ Aplicación para crear, planificar y gestionar proyectos de modificación de coc
 - `buildmycar-api/` → backend Spring Boot ([cómo arrancarlo](buildmycar-api/README.md)).
 - `documentation/` → documentación técnica y funcional.
 - `AGENTS.md` → instrucciones para los agentes.
+- `.claude/skills/` → recetas para tareas concretas: `cerrar-fase`, `nueva-pantalla` y `actualizar-catalogo`.
 - `context.md` → contexto general del proyecto.
 - `STATUS.md` → estado actual del desarrollo.
 
