@@ -21,6 +21,7 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import com.buildmycar.api.auth.EmailAlreadyRegisteredException;
+import com.buildmycar.api.car.CarNotFoundException;
 
 /** Convierte los errores en respuestas "problem+json" con textos en español y sin detalles internos. */
 @RestControllerAdvice
@@ -31,6 +32,11 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler
 	ProblemDetail handleEmailAlreadyRegistered(EmailAlreadyRegisteredException ex) {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+	}
+
+	@ExceptionHandler
+	ProblemDetail handleCarNotFound(CarNotFoundException ex) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
 	}
 
 	@ExceptionHandler
