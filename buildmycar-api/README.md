@@ -147,7 +147,7 @@ El catálogo se carga desde un archivo al arrancar: ver [`catalog.md`](../docume
 - `file`: JPEG o PNG de 10 MB y 25 megapíxeles como máximo. Si no vale, responde 400, o 413 si pesa demasiado.
 - El servidor no guarda el archivo recibido, sino una copia en JPEG sin sus datos ocultos (como el lugar donde se hizo). Entre ellos está el giro de la cámara: el cliente debe enviar la foto ya derecha.
 - Las listas van de la foto más reciente a la más antigua. Las respuestas añaden `id`, `carId`, `projectId`, `projectName`, `width`, `height` y `createdAt`.
-- Las imágenes también exigen la cabecera `Authorization`. Lo que no existe o es de otro usuario responde 404.
+- Las imágenes también exigen la cabecera `Authorization`, y la copia que guarda el navegador solo sirve para esa sesión. Lo que no existe o es de otro usuario responde 404.
 
 ## Pruebas
 

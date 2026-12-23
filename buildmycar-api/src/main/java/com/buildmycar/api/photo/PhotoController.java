@@ -7,6 +7,7 @@ import java.util.List;
 import jakarta.validation.Valid;
 
 import org.springframework.http.CacheControl;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -91,6 +92,8 @@ public class PhotoController {
 		return ResponseEntity.ok()
 				.contentType(MediaType.IMAGE_JPEG)
 				.cacheControl(CacheControl.maxAge(Duration.ofDays(30)).cachePrivate())
+				// Si otro usuario entra en el mismo navegador, no le sirve la copia guardada.
+				.varyBy(HttpHeaders.AUTHORIZATION)
 				.body(image);
 	}
 }

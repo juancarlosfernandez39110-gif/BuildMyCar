@@ -21,7 +21,7 @@ Catálogo propio de marcas y piezas, con carga inicial desde archivos. Buscador.
 Subida de fotos por coche y proyecto, antes y después, cronología del progreso. Diseño visual cuidado.
 
 ## Fase 7 — Aplicación web
-Cliente web sobre la misma API. Tecnología a decidir con el propietario al empezar la fase.
+Cliente web sobre la misma API. React con TypeScript, con lo mismo que ofrece la app Android.
 
 ## Fase 8 — IA
 Ayudas para planificar un build, resumir proyectos y sugerir modificaciones. Alcance a definir al llegar.

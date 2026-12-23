@@ -8,7 +8,7 @@
 
 ## Arquitectura
 
-Android (y web más adelante) → API REST → Spring Boot → MySQL.
+Android y web → API REST → Spring Boot → MySQL.
 Los clientes nunca acceden a MySQL. La API es independiente del cliente para servir a Android y a la web.
 
 Stack completo y normas: ver `AGENTS.md`.
@@ -16,6 +16,7 @@ Stack completo y normas: ver `AGENTS.md`.
 ## Estructura del repositorio
 
 - `BuildMyCar/` → app Android.
+- `buildmycar-web/` → aplicación web (React).
 - `buildmycar-api/` → backend Spring Boot.
 - `documentation/` → documentación detallada (índice en `AGENTS.md`).
 - `AGENTS.md`, `context.md`, `STATUS.md`, `README.md`.
@@ -23,7 +24,7 @@ Stack completo y normas: ver `AGENTS.md`.
 ## Decisiones clave (no cambiar sin autorización)
 
 - Un usuario gestiona sus propios coches y proyectos; no hay multiempresa.
-- Plataformas: Android primero, web después.
+- Plataformas: Android y web, con las mismas cuentas y datos. La web usa React con TypeScript.
 - Catálogo de piezas propio, cargado por el propietario y ofrecido a los usuarios. Los usuarios también pueden añadir piezas personales.
 - Integraciones con catálogos o APIs externas: solo tras comprobar disponibilidad y licencia, en una fase posterior.
 - La parte social (compartir builds) va al final.
