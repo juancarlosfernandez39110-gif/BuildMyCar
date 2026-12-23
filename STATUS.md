@@ -6,10 +6,8 @@ Actualizar al cerrar cada tarea. Máximo ~30 líneas.
 Fase 9 — Parte social (terminada, pendiente de la revisión del propietario).
 
 ## Terminado
-- [x] Fases 1 y 2: base del servidor, registro, login y cierre de sesión, y garaje.
-- [x] Fases 3 y 4: proyectos, modificaciones y presupuestos, y app Android en `BuildMyCar/`.
-- [x] Fases 5 y 6: catálogo y piezas personales; fotos, antes y después, cronología y diseño negro y ámbar (#FFB300).
-- [x] Fase 7: web en `buildmycar-web/` (React con TypeScript), con lo mismo que la app Android.
+- [x] Fases 1 a 4: usuarios y sesiones, garaje, proyectos, modificaciones y presupuestos, con servidor y app Android.
+- [x] Fases 5 a 7: catálogo, fotos, diseño negro y ámbar (#FFB300) y web en `buildmycar-web/`.
 - [x] Fase 9: perfil público opcional, compartir proyectos, «Explorar» y denuncias, en servidor, app y web.
 - [x] Skills para los agentes en `.claude/skills/`: cerrar fase, nueva pantalla y actualizar catálogo.
 
