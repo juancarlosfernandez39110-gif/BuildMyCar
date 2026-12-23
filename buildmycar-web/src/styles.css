@@ -1034,7 +1034,8 @@ dialog h2 {
   margin-bottom: 0.75rem;
 }
 
-dialog p + p {
+dialog p + p,
+dialog p + .field {
   margin-top: 0.75rem;
 }
 
