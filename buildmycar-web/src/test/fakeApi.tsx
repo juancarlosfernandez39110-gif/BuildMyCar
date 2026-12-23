@@ -58,6 +58,8 @@ export const car = {
   engine: '2.5 M20',
   licensePlate: null,
   notes: null,
+  color: null,
+  body: null,
   coverPhotoId: null,
 };
 

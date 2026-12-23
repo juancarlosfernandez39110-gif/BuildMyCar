@@ -1,40 +1,28 @@
 import { BODIES, type BodyType } from './bodies';
 
-export const COLORS = [
-  { name: 'Azul', value: '#1f5fae' },
-  { name: 'Rojo', value: '#9c1c18' },
-  { name: 'Blanco', value: '#e4e4e6' },
-  { name: 'Plata', value: '#8f9399' },
-  { name: 'Negro', value: '#0e0f12' },
-  { name: 'Verde', value: '#1d4a34' },
-  { name: 'Ámbar', value: '#ffb300' },
-];
+/** Mismos nombres que en la API (CarColor). */
+export const COLORS = {
+  BLUE: { name: 'Azul', paint: '#1f5fae' },
+  RED: { name: 'Rojo', paint: '#9c1c18' },
+  WHITE: { name: 'Blanco', paint: '#e4e4e6' },
+  SILVER: { name: 'Plata', paint: '#8f9399' },
+  BLACK: { name: 'Negro', paint: '#0e0f12' },
+  GREEN: { name: 'Verde', paint: '#1d4a34' },
+  AMBER: { name: 'Ámbar', paint: '#ffb300' },
+};
+
+export type CarColor = keyof typeof COLORS;
 
 /** Color y carrocería elegidos para un coche. Sin carrocería, la de su modelo. */
 export interface Look {
-  color: string;
-  body?: BodyType;
+  color: CarColor;
+  body: BodyType | null;
 }
 
-const key = (carId: number) => `buildmycar.car3d.${carId}`;
-
-/** Se guarda solo en este dispositivo. */
-export function readLook(carId: number): Look {
-  const look: Look = { color: COLORS[0]!.value };
-  try {
-    const saved = JSON.parse(localStorage.getItem(key(carId)) ?? '{}');
-    if (COLORS.some(({ value }) => value === saved.color)) look.color = saved.color;
-    if (saved.body in BODIES) look.body = saved.body;
-  } catch {
-    // Sin almacenamiento o con datos estropeados, se usa el aspecto inicial.
-  }
-  return look;
-}
-
-export function saveLook(carId: number, look: Look) {
-  try {
-    localStorage.setItem(key(carId), JSON.stringify(look));
-  } catch {
-    // Sin almacenamiento, la elección dura hasta cerrar la página.
-  }
+/** Aspecto guardado con el coche. Lo que esta versión no conozca se queda en su valor inicial. */
+export function lookOf(car: { color?: string | null; body?: string | null }): Look {
+  return {
+    color: car.color && car.color in COLORS ? (car.color as CarColor) : 'BLUE',
+    body: car.body && car.body in BODIES ? (car.body as BodyType) : null,
+  };
 }

@@ -75,6 +75,7 @@ import org.robolectric.shadows.ShadowDialog;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
@@ -1098,7 +1099,8 @@ public class ScreensTest {
     }
 
     @Test
-    public void theCarOpensIn3dWithItsBody() {
+    public void theCarOpensIn3dWithItsSavedLook() {
+        respond("GET /api/cars/7", 200, CAR.replace("\"notes\"", "\"color\":\"RED\",\"body\":\"ESTATE\",\"notes\""));
         respond("GET /api/car-models", 200,
                 "[{\"brand\":\"SEAT\",\"models\":[{\"name\":\"Ibiza\",\"body\":\"HATCHBACK\"}]}]");
         Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
@@ -1106,7 +1108,7 @@ public class ScreensTest {
         car.findViewById(R.id.open_3d).performClick();
 
         Activity screen = open(Car3dActivity.class, assertOpened(car, Car3dActivity.class));
-        assertEquals("openCar({\"id\":7,\"brand\":\"SEAT\",\"model\":\"Ibiza\"},"
+        assertEquals("openCar({\"brand\":\"SEAT\",\"model\":\"Ibiza\",\"color\":\"RED\",\"body\":\"ESTATE\"},"
                         + "[{\"brand\":\"SEAT\",\"models\":[{\"name\":\"Ibiza\",\"body\":\"HATCHBACK\"}]}])",
                 scriptOnceLoaded(screen));
     }
@@ -1116,7 +1118,25 @@ public class ScreensTest {
         Activity screen = open(Car3dActivity.class,
                 Car3dActivity.of(app, 7, new Car("SEAT", "Ibiza", 2004, "1.9 TDI", null, null)));
 
-        assertEquals("openCar({\"id\":7,\"brand\":\"SEAT\",\"model\":\"Ibiza\"},[])", scriptOnceLoaded(screen));
+        assertEquals("openCar({\"brand\":\"SEAT\",\"model\":\"Ibiza\"},[])", scriptOnceLoaded(screen));
+    }
+
+    @Test
+    public void theLookChosenIn3dIsSavedWithTheCar() throws Exception {
+        respond("PUT /api/cars/7/look", 200, CAR);
+        Activity screen = open(Car3dActivity.class,
+                Car3dActivity.of(app, 7, new Car("SEAT", "Ibiza", 2004, "1.9 TDI", null, null)));
+
+        Object page = shadowOf((WebView) screen.findViewById(R.id.page)).getJavascriptInterface("app");
+        Method save = page.getClass().getMethod("saveLook", String.class, String.class);
+        save.setAccessible(true);
+        save.invoke(page, "GREEN", null);
+
+        RecordedRequest[] sent = new RecordedRequest[1];
+        waitUntil(() -> (sent[0] = findRequest("PUT")) != null);
+        JsonObject body = bodyOf(sent[0]);
+        assertEquals("GREEN", body.get("color").getAsString());
+        assertFalse(body.has("body"));
     }
 
     /** Robolectric no abre páginas: se avisa a la pantalla de que ya está cargada. */

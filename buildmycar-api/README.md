@@ -63,6 +63,7 @@ Salvo registro, login, `/actuator/health` y los builds abiertos con un QR (`/api
 | `POST /api/cars` | datos del coche | 201 con el coche creado |
 | `GET /api/cars/{id}` | — | 200 con la ficha del coche |
 | `PUT /api/cars/{id}` | datos del coche, completos | 200 con el coche actualizado; un campo opcional que no se envía queda vacío |
+| `PUT /api/cars/{id}/look` | `color` y, opcional, `body` | 200 con el coche; guarda el aspecto del coche en 3D: ver [`car-3d.md`](../documentation/car-3d.md) |
 | `DELETE /api/cars/{id}` | — | 204; el borrado es definitivo e incluye sus proyectos, modificaciones y fotos |
 | `GET /api/car-models` | — | 200 con las marcas (`brand`) y sus `models`, cada uno con `name` y `body`, para sugerirlos al añadir un coche: ver [`car-models.md`](../documentation/car-models.md) |
 
