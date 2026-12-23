@@ -790,11 +790,11 @@ public class ScreensTest {
     public void requestsLeftAreShownAndWhenSpentThePlansAreOffered() {
         respond("GET /api/ai", 200, aiStatus(subscription("BASIC", 27, null)));
         waitUntilListContains(open(SuggestionsActivity.class, SuggestionsActivity.of(app, 3)),
-                "Te quedan 27 de 30 peticiones este mes.");
+                "Te quedan 27 de 30 consultas este mes.");
 
         respond("GET /api/ai", 200, aiStatus(subscription("BASIC", 0, null)));
         Activity spent = open(SuggestionsActivity.class, SuggestionsActivity.of(app, 3));
-        waitUntilListContains(spent, "Has gastado las 30 peticiones de este mes.");
+        waitUntilListContains(spent, "Has gastado las 30 consultas de este mes.");
         assertFalse(spent.findViewById(R.id.ask).isShown());
     }
 
@@ -806,7 +806,7 @@ public class ScreensTest {
         chooseMenu(garage, R.id.subscription);
         Activity screen = open(SubscriptionActivity.class, assertOpened(garage, SubscriptionActivity.class));
         waitUntilListContains(screen, "Básico · 4,99\u00a0€ al mes");
-        waitUntilListContains(screen, "70 peticiones a la IA cada mes");
+        waitUntilListContains(screen, "70 consultas cada mes");
         assertFalse(isVisible(screen, R.id.add));
 
         row(screen, 2).performClick();

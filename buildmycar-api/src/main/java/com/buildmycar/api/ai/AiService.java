@@ -78,7 +78,7 @@ public class AiService {
 
 	private <T> T ask(Long userId, String instructions, String question, Class<T> answerType) {
 		if (!ai.isAvailable()) {
-			throw new AiUnavailableException("Las ayudas de IA todavía no están activadas en este servidor");
+			throw new AiUnavailableException("El preparador virtual todavía no está activado en este servidor");
 		}
 		Runnable giveBack = subscriptions.use(userId);
 		try {

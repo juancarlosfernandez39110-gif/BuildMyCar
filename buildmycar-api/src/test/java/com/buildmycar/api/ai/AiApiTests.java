@@ -161,7 +161,7 @@ class AiApiTests extends ApiTestSupport {
 		summarize(owner).andExpect(status().isOk());
 
 		summarize(owner).andExpect(status().isTooManyRequests())
-				.andExpect(jsonPath("$.detail", containsString("2 peticiones a la IA de este mes")));
+				.andExpect(jsonPath("$.detail", containsString("2 consultas de este mes")));
 		send(get("/api/ai"), owner).andExpect(jsonPath("$.subscription.remaining").value(0));
 	}
 
@@ -172,7 +172,7 @@ class AiApiTests extends ApiTestSupport {
 		summarize(owner).andExpect(status().isOk());
 
 		summarize(owner).andExpect(status().isTooManyRequests())
-				.andExpect(jsonPath("$.detail", containsString("3 peticiones")));
+				.andExpect(jsonPath("$.detail", containsString("3 consultas")));
 		suggest(owner, GOAL).andExpect(status().isTooManyRequests());
 		send(get("/api/ai"), owner).andExpect(jsonPath("$.subscription.remaining").value(1));
 
@@ -205,7 +205,7 @@ class AiApiTests extends ApiTestSupport {
 
 		send(get("/api/ai"), owner).andExpect(jsonPath("$.available").value(false));
 		summarize(owner).andExpect(status().isServiceUnavailable())
-				.andExpect(jsonPath("$.detail", containsString("todavía no están activadas")));
+				.andExpect(jsonPath("$.detail", containsString("todavía no está activado")));
 	}
 
 	@Test

@@ -141,12 +141,12 @@
     <string name="budget_nothing_planned">Sin coste previsto</string>
     <string name="budget_show_detail">Ver por categorías</string>
 
-    <!-- Ayudas de IA -->
-    <string name="ai_summary">Resumen con IA</string>
+    <!-- Preparador virtual: el nombre que ve el usuario para la IA -->
+    <string name="ai_summary">Resumen del proyecto</string>
     <string name="ai_summary_help">Un texto corto con lo que llevas hecho, lo que falta y cómo va el dinero.</string>
     <string name="create_summary">Crear resumen</string>
-    <string name="ask_ai">Pedir ideas a la IA</string>
-    <string name="ai_suggestions">Ideas con IA</string>
+    <string name="ask_ai">Pedir ideas a tu preparador</string>
+    <string name="ai_suggestions">Ideas de tu preparador</string>
     <string name="goal">¿Qué quieres conseguir?</string>
     <string name="goal_help">Por ejemplo: que frene mejor y sea más bajo, sin perder comodidad.</string>
     <string name="goal_missing">Cuenta qué quieres conseguir</string>
@@ -157,33 +157,33 @@
     <string name="suggestions_empty">Ninguna pieza del catálogo encaja con lo que buscas.</string>
     <string name="suggestions_total">Total de las ideas: %1$s</string>
     <string name="suggestions_over_budget">Supera tu presupuesto en %1$s.</string>
-    <string name="ai_warning">Lo ha escrito una IA y puede equivocarse.</string>
+    <string name="ai_warning">Tu preparador virtual es una IA y puede equivocarse.</string>
     <string name="check_part">Antes de comprar, comprueba el precio y que la pieza sirve para tu coche.</string>
-    <string name="ai_privacy">Se envían a Anthropic, la empresa de la IA, los datos del coche y del proyecto. No se envían tu correo, la matrícula, las notas ni las fotos. Puede tardar un minuto.</string>
-    <string name="ai_unavailable">Las ayudas de IA todavía no están disponibles. El resto de la app funciona con normalidad.</string>
+    <string name="ai_privacy">Tu preparador es una IA de la empresa Anthropic, que recibe los datos del coche y del proyecto. No se envían tu correo, la matrícula, las notas ni las fotos. Puede tardar un minuto.</string>
+    <string name="ai_unavailable">Tu preparador virtual todavía no está disponible. El resto de la app funciona con normalidad.</string>
 
-    <!-- Suscripción a la IA -->
-    <string name="subscription">Suscripción a la IA</string>
-    <string name="subscription_help">Con una suscripción puedes pedir ideas de piezas y resúmenes de tus proyectos a la IA. Elige un plan.</string>
-    <string name="subscription_terms">Pagas con Google Play. Se renueva cada mes hasta que la canceles en Google Play; si la cancelas, la usas hasta el final del mes pagado.</string>
+    <!-- Suscripción -->
+    <string name="subscription">Preparador virtual</string>
+    <string name="subscription_help">Tu propio preparador, siempre a mano. Te propone piezas para lo que quieres conseguir y te resume cómo va cada proyecto. Elige tu plan.</string>
+    <string name="subscription_terms">Tu preparador es una IA y puede equivocarse.\n\nPagas con Google Play. Se renueva cada mes hasta que la canceles en Google Play; si la cancelas, la usas hasta el final del mes pagado.</string>
     <string name="subscription_unavailable">Todavía no se puede contratar ningún plan.</string>
     <string name="plan_basic">Básico</string>
     <string name="plan_premium">Premium</string>
     <string name="plan_title">%1$s · %2$s al mes</string>
-    <string name="plan_requests">%1$d peticiones a la IA cada mes</string>
+    <string name="plan_requests">%1$d consultas cada mes</string>
     <string name="plan_current">Tu plan</string>
     <string name="subscription_plan">Tienes el plan %1$s.</string>
-    <string name="requests_left">Te quedan %1$d de %2$d peticiones este mes.</string>
-    <string name="requests_spent">Has gastado las %1$d peticiones de este mes.</string>
+    <string name="requests_left">Te quedan %1$d de %2$d consultas este mes.</string>
+    <string name="requests_spent">Has gastado las %1$d consultas de este mes.</string>
     <string name="subscription_renews">Se renueva el %1$s.</string>
     <string name="subscription_ends">Termina el %1$s y no se renovará.</string>
     <string name="subscription_changes">El %1$s cambia al plan %2$s.</string>
     <string name="manage_subscription">Gestionar en Google Play</string>
     <string name="see_plans">Ver planes</string>
-    <string name="ai_needs_subscription">Las ayudas de IA son para suscriptores.</string>
+    <string name="ai_needs_subscription">Tu preparador virtual te espera. Suscríbete para pedirle ideas de piezas y resúmenes de tus proyectos.</string>
     <string name="change_plan">Cambiar plan</string>
     <string name="change_plan_title">¿Cambiar al plan %1$s?</string>
-    <string name="upgrade_message">Pagas %1$s ahora y empieza un mes nuevo con %2$d peticiones. Lo que no has usado del plan anterior alarga la fecha de renovación.</string>
+    <string name="upgrade_message">Pagas %1$s ahora y empieza un mes nuevo con %2$d consultas. Lo que no has usado del plan anterior alarga la fecha de renovación.</string>
     <string name="downgrade_message">Sigues con tu plan hasta el %1$s. Desde ese día pagas %2$s al mes.</string>
     <string name="store_unavailable">Google Play no responde o este móvil no lo tiene. Inténtalo de nuevo más tarde.</string>
     <string name="purchase_failed">No se ha podido hacer la compra. Inténtalo de nuevo más tarde.</string>

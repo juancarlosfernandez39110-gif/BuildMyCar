@@ -4,7 +4,7 @@ package com.buildmycar.api.ai;
 public class AiUnavailableException extends RuntimeException {
 
 	AiUnavailableException() {
-		this("La IA no ha podido responder. Inténtalo de nuevo en unos minutos");
+		this("Tu preparador virtual no ha podido responder. Inténtalo de nuevo en unos minutos");
 	}
 
 	AiUnavailableException(String message) {

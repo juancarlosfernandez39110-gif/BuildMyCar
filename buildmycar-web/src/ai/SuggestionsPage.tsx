@@ -13,7 +13,7 @@ import { AiPage, AiWarning, useRefreshRequests } from './AiPage';
 export function SuggestionsPage() {
   const projectId = useRouteId();
   return (
-    <AiPage title="Ideas con IA" projectId={projectId}>
+    <AiPage title="Ideas de tu preparador" projectId={projectId}>
       <Ideas projectId={projectId} />
     </AiPage>
   );
@@ -64,8 +64,8 @@ function Ideas({ projectId }: { projectId: number }) {
           onChange={setBudget}
         />
         <p className="soft">
-          Se envían a Anthropic, la empresa de la IA, los datos del coche y del proyecto. No se envían tu correo, la
-          matrícula, las notas ni las fotos. Puede tardar un minuto.
+          Tu preparador es una IA de la empresa Anthropic, que recibe los datos del coche y del proyecto. No se envían tu
+          correo, la matrícula, las notas ni las fotos. Puede tardar un minuto.
         </p>
       </Form>
       {result && <Result result={result} projectId={projectId} />}

@@ -31,11 +31,11 @@ export function AiPage({ title, projectId, children }: AiPageProps) {
       {!latest.current ? (
         <LoadState of={status} />
       ) : !available ? (
-        <p className="notice">Las ayudas de IA todavía no están disponibles. El resto funciona con normalidad.</p>
+        <p className="notice">Tu preparador virtual todavía no está disponible. El resto funciona con normalidad.</p>
       ) : subscriptionRequired && !subscription ? (
         <p className="notice">
-          Las ayudas de IA son para suscriptores. Puedes ver los planes y suscribirte en la app de Android, en el menú
-          «Suscripción a la IA». Después podrás usarlas también aquí.
+          Tu preparador virtual te espera: te propone piezas y te resume cómo va cada proyecto. Suscríbete en la app de
+          Android, en el menú «Preparador virtual», y podrás usarlo también aquí.
         </p>
       ) : (
         <Refresh.Provider value={status.reload}>
@@ -51,7 +51,7 @@ function Requests({ subscription }: { subscription: Subscription }) {
   const { plan, remaining, monthlyLimit, until, renews, nextPlan } = subscription;
   return (
     <p className="soft">
-      Plan {PLANS[plan]}: te quedan {remaining} de {monthlyLimit} peticiones este mes.{' '}
+      Plan {PLANS[plan]}: te quedan {remaining} de {monthlyLimit} consultas este mes.{' '}
       {!renews
         ? `Termina el ${formatDay(until)} y no se renovará.`
         : nextPlan
@@ -62,5 +62,5 @@ function Requests({ subscription }: { subscription: Subscription }) {
 }
 
 export function AiWarning() {
-  return <p className="soft">Lo ha escrito una IA y puede equivocarse.</p>;
+  return <p className="soft">Tu preparador virtual es una IA y puede equivocarse.</p>;
 }

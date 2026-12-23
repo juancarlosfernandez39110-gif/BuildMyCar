@@ -87,7 +87,7 @@ test('después de cada petición se actualizan las que quedan', async () => {
     },
   });
   open('/proyectos/2/resumen');
-  await screen.findByText(/Plan Básico: te quedan 27 de 30 peticiones.*Se renueva el 23 de enero de 2027/);
+  await screen.findByText(/Plan Básico: te quedan 27 de 30 consultas.*Se renueva el 23 de enero de 2027/);
 
   await userEvent.click(screen.getByRole('button', { name: 'Crear resumen' }));
 
@@ -99,7 +99,7 @@ test.each(['ideas', 'resumen'])('sin suscripción, %s explica dónde contratarla
   fakeApi({ 'GET /ai': { ...active, subscription: null } });
   open(`/proyectos/2/${page}`);
 
-  await screen.findByText(/son para suscriptores.*app de Android/);
+  await screen.findByText(/Suscríbete en la app de Android/);
   expect(within(screen.getByRole('main')).queryByRole('button')).toBeNull();
 });
 
@@ -118,6 +118,6 @@ test.each(['ideas', 'resumen'])('si la IA no está activada, %s lo dice y no ofr
   fakeApi({ 'GET /ai': { available: false } });
   open(`/proyectos/2/${page}`);
 
-  await screen.findByText(/todavía no están disponibles/);
+  await screen.findByText(/todavía no está disponible/);
   expect(within(screen.getByRole('main')).queryByRole('button')).toBeNull();
 });
