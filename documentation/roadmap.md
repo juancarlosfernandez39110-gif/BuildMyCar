@@ -12,7 +12,7 @@ Varios coches por usuario: marca, modelo, año, motor, matrícula opcional, nota
 Proyectos por coche (por ejemplo "Stage 1", "Estética"). Modificaciones con nombre, categoría, estado (PLANNED, PURCHASED, INSTALLED) y coste. Pantallas Android de gestión.
 
 ## Fase 4 — Presupuestos
-Coste previsto frente a coste real por modificación, por categoría y por proyecto. Totales, restante y porcentaje usado. Reglas en `budget-rules.md`.
+Coste previsto frente a coste real por modificación, por categoría y por proyecto. Totales, margen del presupuesto, falta por comprar y porcentaje usado. Reglas en `budget-rules.md`.
 
 ## Fase 5 — Catálogo de piezas
 Catálogo propio de marcas y piezas, con carga inicial desde archivos. Buscador. Añadir una pieza a un proyecto con snapshot de precio. Piezas personales del usuario. Detalle en `catalog.md`.

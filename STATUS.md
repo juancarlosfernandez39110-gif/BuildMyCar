@@ -8,6 +8,7 @@ Fase 0 — Preparación (sin código todavía).
 ## Terminado
 - [x] Definición de contexto y reglas (`AGENTS.md`, `context.md`).
 - [x] Documentación inicial en `documentation/`.
+- [x] Regla de presupuesto: "restante" se divide en margen del presupuesto y falta por comprar.
 
 ## En curso
 - Nada.
