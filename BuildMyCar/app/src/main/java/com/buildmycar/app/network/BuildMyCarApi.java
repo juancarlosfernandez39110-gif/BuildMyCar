@@ -1,5 +1,9 @@
 package com.buildmycar.app.network;
 
+import com.buildmycar.app.ai.AiStatus;
+import com.buildmycar.app.ai.ProjectSummary;
+import com.buildmycar.app.ai.Suggestions;
+import com.buildmycar.app.ai.SuggestionsQuery;
 import com.buildmycar.app.auth.Credentials;
 import com.buildmycar.app.auth.Session;
 import com.buildmycar.app.budget.Budget;
@@ -121,6 +125,15 @@ public interface BuildMyCarApi {
 
     @POST("api/projects/{projectId}/parts")
     Call<Modification> addPart(@Path("projectId") long projectId, @Body PartToAdd part);
+
+    @GET("api/ai")
+    Call<AiStatus> aiStatus();
+
+    @POST("api/projects/{projectId}/ai/suggestions")
+    Call<Suggestions> suggestions(@Path("projectId") long projectId, @Body SuggestionsQuery query);
+
+    @POST("api/projects/{projectId}/ai/summary")
+    Call<ProjectSummary> summary(@Path("projectId") long projectId);
 
     @GET("api/cars/{id}/budget")
     Call<Budget> carBudget(@Path("id") long id);

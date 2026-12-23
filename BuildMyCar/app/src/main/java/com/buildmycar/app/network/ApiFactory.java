@@ -5,12 +5,16 @@ import android.os.Looper;
 
 import com.buildmycar.app.session.SessionStore;
 
+import java.util.concurrent.TimeUnit;
+
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 public final class ApiFactory {
+
+    private static final int AI_TIMEOUT_SECONDS = 250;
 
     private ApiFactory() {
     }
@@ -23,7 +27,10 @@ public final class ApiFactory {
                     if (token != null) {
                         request.header("Authorization", "Bearer " + token);
                     }
-                    return chain.proceed(request.build());
+                    // La IA tarda mucho más que el resto: el servidor puede esperarla 2 minutos y reintentar una vez.
+                    boolean waitsForAi = chain.request().url().pathSegments().contains("ai");
+                    return (waitsForAi ? chain.withReadTimeout(AI_TIMEOUT_SECONDS, TimeUnit.SECONDS) : chain)
+                            .proceed(request.build());
                 })
                 .build();
         return new Retrofit.Builder()

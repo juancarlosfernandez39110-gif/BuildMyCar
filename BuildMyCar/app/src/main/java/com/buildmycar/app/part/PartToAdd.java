@@ -4,8 +4,10 @@ package com.buildmycar.app.part;
 public final class PartToAdd {
 
     private final long partId;
+    private final int quantity;
 
-    public PartToAdd(long partId) {
+    public PartToAdd(long partId, int quantity) {
         this.partId = partId;
+        this.quantity = quantity;
     }
 }

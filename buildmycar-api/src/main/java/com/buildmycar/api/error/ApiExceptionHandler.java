@@ -22,6 +22,8 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+import com.buildmycar.api.ai.AiLimitReachedException;
+import com.buildmycar.api.ai.AiUnavailableException;
 import com.buildmycar.api.auth.EmailAlreadyRegisteredException;
 import com.buildmycar.api.part.ReadOnlyPartException;
 import com.buildmycar.api.photo.InvalidImageException;
@@ -50,6 +52,16 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler
 	ProblemDetail handleInvalidImage(InvalidImageException ex) {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler
+	ProblemDetail handleAiLimitReached(AiLimitReachedException ex) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.TOO_MANY_REQUESTS, ex.getMessage());
+	}
+
+	@ExceptionHandler
+	ProblemDetail handleAiUnavailable(AiUnavailableException ex) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
 	}
 
 	@ExceptionHandler

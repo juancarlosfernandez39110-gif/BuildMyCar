@@ -30,5 +30,7 @@
         <activity android:name=".photo.PhotoFormActivity" />
         <activity android:name=".part.CatalogActivity" />
         <activity android:name=".part.PartFormActivity" />
+        <activity android:name=".ai.SuggestionsActivity" />
+        <activity android:name=".ai.SummaryActivity" />
     </application>
 </manifest>

@@ -1,4 +1,6 @@
 import { Route, Routes, useLocation } from 'react-router';
+import { SuggestionsPage } from './ai/SuggestionsPage';
+import { SummaryPage } from './ai/SummaryPage';
 import { AuthPage } from './auth/AuthPage';
 import { BudgetPage } from './budget/BudgetPage';
 import { CarFormPage } from './garage/CarFormPage';
@@ -42,6 +44,8 @@ export function App() {
         <Route path="/proyectos/:id/fotos/nueva" element={<PhotoFormPage of="project" />} />
         <Route path="/proyectos/:id/modificaciones/nueva" element={<ModificationFormPage />} />
         <Route path="/proyectos/:id/piezas" element={<CatalogPage choosing />} />
+        <Route path="/proyectos/:id/ideas" element={<SuggestionsPage />} />
+        <Route path="/proyectos/:id/resumen" element={<SummaryPage />} />
         <Route path="/modificaciones/:id" element={<ModificationFormPage editing />} />
         <Route path="/fotos/:id" element={<PhotoFormPage />} />
         <Route path="/catalogo" element={<CatalogPage />} />
