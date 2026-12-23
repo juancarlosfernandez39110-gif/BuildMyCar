@@ -20,6 +20,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.buildmycar.app.auth.AuthActivity;
+import com.buildmycar.app.budget.BudgetActivity;
 import com.buildmycar.app.garage.CarActivity;
 import com.buildmycar.app.garage.CarFormActivity;
 import com.buildmycar.app.garage.GarageActivity;
@@ -62,7 +63,13 @@ public class ScreensTest {
     private static final String PROJECT = "{\"id\":3,\"carId\":7,\"name\":\"Stage 1\"}";
     private static final String MODIFICATION = "{\"id\":5,\"projectId\":3,\"name\":\"Coilovers\","
             + "\"category\":\"SUSPENSION\",\"status\":\"PURCHASED\",\"quantity\":2,\"plannedCost\":450.50,"
-            + "\"actualCost\":1399.99}";
+            + "\"actualCost\":1399.99,\"plannedTotal\":901.00,\"actualTotal\":2799.98}";
+    private static final String TOTALS = "{\"plannedTotal\":901.00,\"spentTotal\":2799.98,\"margin\":-1898.98,"
+            + "\"remainingToBuy\":0.00,\"usedPercent\":310.8}";
+    private static final String BUDGET = "{\"total\":" + TOTALS + ",\"categories\":[{\"category\":\"SUSPENSION\","
+            + "\"total\":" + TOTALS + "}]}";
+    private static final String NO_TOTALS = "{\"plannedTotal\":0.00,\"spentTotal\":0.00,\"margin\":0.00,"
+            + "\"remainingToBuy\":0.00,\"usedPercent\":null}";
 
     private TestApp app;
     private final Map<String, MockResponse> responses = new HashMap<>();
@@ -86,6 +93,8 @@ public class ScreensTest {
         respond("GET /api/projects/3", 200, PROJECT);
         respond("GET /api/projects/3/modifications", 200, "[" + MODIFICATION + "]");
         respond("GET /api/modifications/5", 200, MODIFICATION);
+        respond("GET /api/cars/7/budget", 200, BUDGET);
+        respond("GET /api/projects/3/budget", 200, BUDGET);
     }
 
     @After
@@ -237,7 +246,56 @@ public class ScreensTest {
 
         waitUntilListContains(project, "Coilovers");
         waitUntilListContains(project, "Comprada · Suspensión");
-        waitUntilListContains(project, "Real: 2 × 1.399,99\u00a0€");
+        waitUntilListContains(project, "Real: 2 × 1.399,99\u00a0€ = 2.799,98\u00a0€");
+    }
+
+    @Test
+    public void projectShowsItsBudgetAndOpensTheCategories() {
+        Activity project = open(ProjectActivity.class, new Intent().putExtra(ProjectActivity.EXTRA_ID, 3L));
+
+        waitUntilListContains(project, "Margen del presupuesto");
+        waitUntilListContains(project, "-1.898,98\u00a0€");
+        waitUntilListContains(project, "Falta por comprar");
+        waitUntilListContains(project, "310,8\u00a0% usado");
+        row(project, 0).performClick();
+
+        Activity budget = open(BudgetActivity.class, assertOpened(project, BudgetActivity.class));
+        waitUntilListContains(budget, "Total previsto");
+        waitUntilListContains(budget, "Suspensión");
+        assertFalse("Aquí no hay nada que añadir", isVisible(budget, R.id.add));
+    }
+
+    @Test
+    public void carShowsItsBudget() {
+        Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
+
+        waitUntilListContains(car, "310,8\u00a0% usado");
+        row(car, 1).performClick();
+
+        open(BudgetActivity.class, assertOpened(car, BudgetActivity.class));
+        waitUntil(() -> requests.stream()
+                .filter(request -> request.getUrl().encodedPath().equals("/api/cars/7/budget")).count() == 2);
+    }
+
+    @Test
+    public void budgetWithoutPlannedCostHasNoPercentage() {
+        respond("GET /api/projects/3/budget", 200, "{\"total\":" + NO_TOTALS
+                + ",\"categories\":[{\"category\":\"OTHER\",\"total\":" + NO_TOTALS + "}]}");
+        Activity project = open(ProjectActivity.class, new Intent().putExtra(ProjectActivity.EXTRA_ID, 3L));
+
+        waitUntilListContains(project, app.getString(R.string.budget_nothing_planned));
+    }
+
+    @Test
+    public void projectWithoutModificationsShowsNoBudget() {
+        respond("GET /api/projects/3/modifications", 200, "[]");
+        respond("GET /api/projects/3/budget", 200, "{\"total\":" + NO_TOTALS + ",\"categories\":[]}");
+        Activity project = open(ProjectActivity.class, new Intent().putExtra(ProjectActivity.EXTRA_ID, 3L));
+
+        waitUntilListContains(project, app.getString(R.string.modifications_empty));
+        waitUntil(() -> !isVisible(project, R.id.progress));
+
+        assertEquals(1, ((RecyclerView) project.findViewById(R.id.list)).getAdapter().getItemCount());
     }
 
     @Test

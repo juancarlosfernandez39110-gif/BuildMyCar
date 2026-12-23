@@ -31,6 +31,12 @@ public class NumbersTest {
     }
 
     @Test
+    public void percentagesAreShownInSpanishFormat() {
+        assertEquals("59,7\u00a0%", Numbers.formatPercent(new BigDecimal("59.7")));
+        assertEquals("130\u00a0%", Numbers.formatPercent(new BigDecimal("130.0")));
+    }
+
+    @Test
     public void integersRejectAnythingElse() {
         assertEquals(Integer.valueOf(2004), Numbers.parseInteger("2004"));
         assertNull(Numbers.parseInteger("20a4"));

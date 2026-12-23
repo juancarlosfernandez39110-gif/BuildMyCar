@@ -3,7 +3,7 @@
 Actualizar al cerrar cada tarea. Máximo ~30 líneas.
 
 ## Fase actual
-Fase 3 — Proyectos y modificaciones (servidor y app Android terminados).
+Fase 4 — Presupuestos (servidor y app Android terminados).
 
 ## Terminado
 - [x] Definición de contexto y reglas (`AGENTS.md`, `context.md`).
@@ -16,12 +16,13 @@ Fase 3 — Proyectos y modificaciones (servidor y app Android terminados).
 - [x] Proyectos y modificaciones: tablas `projects` y `modifications`, y sus rutas en `buildmycar-api/README.md`.
 - [x] Decisión: al borrar un coche se borran sus proyectos y modificaciones.
 - [x] App Android en `BuildMyCar/`: cuenta, garaje, ficha del coche, proyectos y modificaciones.
+- [x] Presupuestos por proyecto, por coche y por categoría: rutas en `buildmycar-api/README.md` y pantallas en la app.
 
 ## En curso
 - Nada.
 
 ## Siguiente
-1. Fase 4 — Presupuestos, cuando el propietario apruebe pasar de fase.
+1. Fase 5 — Catálogo de piezas, cuando el propietario apruebe pasar de fase.
 
 ## Decisiones pendientes del propietario
 - Eslogan, paleta de colores y logotipo.

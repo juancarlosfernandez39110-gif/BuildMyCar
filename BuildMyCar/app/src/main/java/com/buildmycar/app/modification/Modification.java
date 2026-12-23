@@ -16,6 +16,10 @@ public final class Modification {
     private final BigDecimal plannedCost;
     @Nullable
     private final BigDecimal actualCost;
+    @Nullable
+    private BigDecimal plannedTotal;
+    @Nullable
+    private BigDecimal actualTotal;
 
     public Modification(String name, ModificationCategory category, ModificationStatus status, Integer quantity,
             BigDecimal plannedCost, @Nullable BigDecimal actualCost) {
@@ -56,5 +60,17 @@ public final class Modification {
     @Nullable
     public BigDecimal actualCost() {
         return actualCost;
+    }
+
+    /** Coste previsto de todas las unidades. Lo calcula la API: null hasta que se guarda. */
+    @Nullable
+    public BigDecimal plannedTotal() {
+        return plannedTotal;
+    }
+
+    /** Coste real de todas las unidades. Lo calcula la API: null si no se ha pagado nada. */
+    @Nullable
+    public BigDecimal actualTotal() {
+        return actualTotal;
     }
 }

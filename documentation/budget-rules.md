@@ -17,7 +17,7 @@
 - Margen del presupuesto = total previsto − total gastado. Puede ser negativo.
 - Falta por comprar = suma de (coste previsto × cantidad) de las modificaciones en estado PLANNED.
 - Mostrar siempre los dos datos juntos, con esos nombres; no usar "restante" a secas.
-- % usado = total gastado / total previsto × 100. Nunca dividir entre cero.
+- % usado = total gastado / total previsto × 100. Se redondea a un decimal. Si el total previsto es cero no se calcula: la app muestra «Sin coste previsto».
 - Totales por proyecto, por categoría y por coche.
 
 Ejemplo: dos piezas previstas a 100 € y una de ellas comprada por 150 €. Total previsto 200 €, total gastado 150 €, margen del presupuesto 50 €, falta por comprar 100 €. Como falta por comprar supera al margen en 50 €, el proyecto acabará 50 € por encima de lo previsto.
@@ -25,7 +25,8 @@ Ejemplo: dos piezas previstas a 100 € y una de ellas comprada por 150 €. Tot
 ## Técnicas
 
 - Java: `BigDecimal`. MySQL: `DECIMAL`. Nunca `float` ni `double`.
-- Definir escala y modo de redondeo en un único lugar y reutilizarlo.
+- Escala y redondeo se definen solo en `Money` (`buildmycar-api`).
+- Los totales los calcula la API en cada petición y no se guardan; los clientes solo los muestran.
 - Moneda inicial: EUR. Los importes se guardan sin símbolo.
 
 ## Histórico

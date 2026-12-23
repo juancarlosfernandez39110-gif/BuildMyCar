@@ -24,6 +24,7 @@
         <activity android:name=".garage.CarFormActivity" />
         <activity android:name=".project.ProjectActivity" />
         <activity android:name=".project.ProjectFormActivity" />
+        <activity android:name=".budget.BudgetActivity" />
         <activity android:name=".modification.ModificationFormActivity" />
     </application>
 </manifest>

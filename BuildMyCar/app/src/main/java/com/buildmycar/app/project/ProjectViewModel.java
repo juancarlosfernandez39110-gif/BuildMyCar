@@ -4,6 +4,7 @@ import android.app.Application;
 
 import androidx.annotation.NonNull;
 
+import com.buildmycar.app.budget.Budget;
 import com.buildmycar.app.modification.Modification;
 import com.buildmycar.app.network.ApiRequest;
 import com.buildmycar.app.ui.ApiViewModel;
@@ -14,6 +15,7 @@ public class ProjectViewModel extends ApiViewModel {
 
     final ApiRequest<Project> project = new ApiRequest<>();
     final ApiRequest<List<Modification>> modifications = new ApiRequest<>();
+    final ApiRequest<Budget> budget = new ApiRequest<>();
     final ApiRequest<Void> deleting = new ApiRequest<>();
 
     public ProjectViewModel(@NonNull Application application) {
@@ -23,6 +25,7 @@ public class ProjectViewModel extends ApiViewModel {
     void load(long id) {
         project.run(api.project(id));
         modifications.run(api.modifications(id));
+        budget.run(api.projectBudget(id));
     }
 
     void delete(long id) {

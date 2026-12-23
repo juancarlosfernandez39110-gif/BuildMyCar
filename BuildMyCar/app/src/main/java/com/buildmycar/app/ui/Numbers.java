@@ -15,6 +15,8 @@ public final class Numbers {
     private static final Pattern COST = Pattern.compile("\\d{1,8}([.,]\\d{1,2})?");
     private static final Locale SPAIN = Locale.forLanguageTag("es-ES");
 
+    public static final BigDecimal HUNDRED = BigDecimal.valueOf(100);
+
     private Numbers() {
     }
 
@@ -40,5 +42,12 @@ public final class Numbers {
         NumberFormat format = NumberFormat.getCurrencyInstance(SPAIN);
         format.setCurrency(Currency.getInstance("EUR"));
         return format.format(cost);
+    }
+
+    /** Porcentaje para mostrarlo, por ejemplo 59,7 %. Recibe 59.7, no 0.597. */
+    public static String formatPercent(BigDecimal percent) {
+        NumberFormat format = NumberFormat.getPercentInstance(SPAIN);
+        format.setMaximumFractionDigits(1);
+        return format.format(percent.divide(HUNDRED));
     }
 }
