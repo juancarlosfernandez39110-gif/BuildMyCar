@@ -5,7 +5,7 @@ Aplicación para crear, planificar y gestionar proyectos de modificación de coc
 ## Estructura
 
 - `BuildMyCar/` → aplicación Android.
-- `buildmycar-api/` → backend Spring Boot.
+- `buildmycar-api/` → backend Spring Boot ([cómo arrancarlo](buildmycar-api/README.md)).
 - `documentation/` → documentación técnica y funcional.
 - `AGENTS.md` → instrucciones para los agentes.
 - `context.md` → contexto general del proyecto.
