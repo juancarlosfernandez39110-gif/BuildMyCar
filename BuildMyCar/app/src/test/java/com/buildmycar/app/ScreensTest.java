@@ -39,6 +39,7 @@ import com.buildmycar.app.garage.Car;
 import com.buildmycar.app.garage.CarActivity;
 import com.buildmycar.app.garage.CarFormActivity;
 import com.buildmycar.app.garage.GarageActivity;
+import com.buildmycar.app.homologation.HomologationActivity;
 import com.buildmycar.app.modification.ModificationFormActivity;
 import com.buildmycar.app.part.CatalogActivity;
 import com.buildmycar.app.part.PartFormActivity;
@@ -115,6 +116,11 @@ public class ScreensTest {
             + "\"total\":" + TOTALS + "}]}";
     private static final String NO_TOTALS = "{\"plannedTotal\":0.00,\"spentTotal\":0.00,\"margin\":0.00,"
             + "\"remainingToBuy\":0.00,\"usedPercent\":null}";
+    private static final String TOPIC = "{\"id\":\"frenos\",\"title\":\"Frenos y pinzas\",\"category\":\"BRAKES\","
+            + "\"level\":\"REFORM\",\"codes\":[\"7.1\"],\"summary\":\"Es una reforma.\",\"notes\":[],\"papers\":[{"
+            + "\"id\":\"PROJECT\",\"name\":\"Proyecto técnico\",\"help\":\"Lo redacta un técnico.\"}]}";
+    private static final String GUIDE = "{\"checkedOn\":\"2026-12-23\",\"sources\":[{\"title\":\"Manual de Reformas\","
+            + "\"url\":\"https://example.com/manual.pdf\"}],\"topics\":[" + TOPIC + "]}";
     private static final String POWER_PARTS = "{\"id\":5,\"name\":\"Coilovers\",\"projectName\":\"Stage 1\","
             + "\"status\":\"INSTALLED\",\"actualTotal\":300.00},{\"id\":6,\"name\":\"Escape\","
             + "\"projectName\":\"Stage 1\",\"status\":\"PLANNED\",\"actualTotal\":null}";
@@ -640,6 +646,49 @@ public class ScreensTest {
         assertEquals("Frenos", textOf(after, R.id.category_filter));
         assertEquals("disco", nextRequest("GET").getUrl().queryParameter("search"));
         assertEquals("BRAKES", nextRequest("GET").getUrl().queryParameter("category"));
+    }
+
+    @Test
+    public void catalogSaysIfAPartNeedsHomologation() {
+        respond("GET /api/homologation/part", 200, "{\"topic\":" + TOPIC + "}");
+        Activity catalog = open(CatalogActivity.class, new Intent());
+        waitUntilListContains(catalog, "Brembo Disco Xtra");
+
+        row(catalog, 0).performClick();
+
+        TextView message = ShadowDialog.getLatestDialog().findViewById(android.R.id.message);
+        waitUntil(() -> message.getText().toString().contains("Suele ser reforma"));
+        assertTrue(message.getText().toString().contains("Papeles habituales: proyecto técnico."));
+    }
+
+    @Test
+    public void projectShowsTheHomologationOfItsModifications() {
+        respond("GET /api/homologation", 200, GUIDE);
+        respond("GET /api/projects/3/homologation", 200, "{\"modifications\":[{\"modificationId\":5,"
+                + "\"name\":\"Kit de frenos\",\"category\":\"BRAKES\",\"topic\":" + TOPIC + "},{\"modificationId\":6,"
+                + "\"name\":\"Cosa rara\",\"category\":\"OTHER\",\"topic\":null}]}");
+        Activity project = open(ProjectActivity.class, new Intent().putExtra(ProjectActivity.EXTRA_ID, 3L));
+        chooseMenu(project, R.id.homologation);
+        Activity screen = open(HomologationActivity.class, assertOpened(project, HomologationActivity.class));
+
+        waitUntilListContains(screen, "Kit de frenos");
+        assertTrue(listContains(screen, "no un consejo legal"));
+        assertTrue(listContains(screen, "Consulta con tu ITV"));
+        row(screen, 1).performClick();
+        TextView message = ShadowDialog.getLatestDialog().findViewById(android.R.id.message);
+        assertTrue(message.getText().toString().contains("• Proyecto técnico. Lo redacta un técnico."));
+    }
+
+    @Test
+    public void garageOpensTheHomologationGuide() {
+        respond("GET /api/homologation", 200, GUIDE);
+        Activity garage = open(GarageActivity.class, new Intent());
+        chooseMenu(garage, R.id.homologation);
+        Activity screen = open(HomologationActivity.class, assertOpened(garage, HomologationActivity.class));
+
+        waitUntilListContains(screen, "Frenos y pinzas");
+        waitUntilListContains(screen, "Manual de Reformas");
+        assertTrue(listContains(screen, "23 de diciembre de 2026"));
     }
 
     @Test

@@ -1,0 +1,124 @@
+.guide-section {
+  max-width: 820px;
+  margin-top: 2rem;
+}
+
+.guide-section h2,
+.guide-section > .soft {
+  margin-bottom: 1rem;
+}
+
+.steps,
+.bullets {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.steps {
+  list-style: decimal;
+}
+
+.bullets {
+  list-style: disc;
+}
+
+.steps ::marker,
+.bullets ::marker {
+  color: var(--accent);
+}
+
+.topic summary {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  min-height: 56px;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.topic summary::-webkit-details-marker {
+  display: none;
+}
+
+.topic summary .level {
+  grid-column: 2;
+}
+
+.topic summary:focus-visible {
+  outline-offset: -3px;
+}
+
+.topic > :not(summary) {
+  padding: 0 1.25rem 1.25rem calc(34px + 2.5rem);
+}
+
+.topic > .soft {
+  padding-bottom: 0.5rem;
+}
+
+.topic-details {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.topic-details h4 {
+  margin: 0.25rem 0 0;
+}
+
+@media (min-width: 620px) {
+  .topic summary {
+    grid-template-columns: 34px 1fr auto;
+  }
+
+  .topic summary .level {
+    grid-column: 3;
+  }
+}
+
+@media (max-width: 619px) {
+  .topic > :not(summary) {
+    padding-left: 1.25rem;
+  }
+}
+
+/* El texto dice siempre el nivel; el testigo solo ayuda a verlo de un vistazo. */
+.level {
+  font-weight: 600;
+}
+
+.level::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 0.5rem;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+}
+
+.level-DEPENDS::before,
+.level-UNKNOWN::before {
+  border-color: var(--accent);
+}
+
+.level-REFORM::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.level-REFORM {
+  color: var(--accent);
+}
+
+.part-homologation {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 25%);
+}

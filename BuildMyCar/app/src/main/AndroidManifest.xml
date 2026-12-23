@@ -33,6 +33,7 @@
         <activity android:name=".modification.ModificationFormActivity" />
         <activity android:name=".photo.PhotosActivity" />
         <activity android:name=".photo.PhotoFormActivity" />
+        <activity android:name=".homologation.HomologationActivity" />
         <activity android:name=".video.VideoActivity" />
         <activity android:name=".power.PowerActivity" />
         <activity android:name=".power.PowerFormActivity" />
