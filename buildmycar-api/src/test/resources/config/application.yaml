@@ -2,6 +2,8 @@
 app:
   jwt:
     secret: clave-solo-para-pruebas-automaticas-0123456789
+  moderation:
+    emails: moderador@example.com
   ai:
     # Las pruebas nunca llaman a la IA real, aunque el ordenador tenga una clave.
     api-key: ""

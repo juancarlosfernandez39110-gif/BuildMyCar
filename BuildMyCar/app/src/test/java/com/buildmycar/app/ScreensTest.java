@@ -20,6 +20,7 @@ import android.widget.AutoCompleteTextView;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
@@ -39,6 +40,13 @@ import com.buildmycar.app.part.PartFormActivity;
 import com.buildmycar.app.photo.PhotoFormActivity;
 import com.buildmycar.app.photo.PhotosActivity;
 import com.buildmycar.app.project.ProjectActivity;
+import com.buildmycar.app.social.BuildActivity;
+import com.buildmycar.app.social.ExploreActivity;
+import com.buildmycar.app.social.ModerationActivity;
+import com.buildmycar.app.social.OwnProfileActivity;
+import com.buildmycar.app.social.ProfileActivity;
+import com.buildmycar.app.social.ProfileFormActivity;
+import com.buildmycar.app.social.SharingFormActivity;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -60,6 +68,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -105,6 +114,11 @@ public class ScreensTest {
 
     private static final String AFTER_PHOTO = photo(23, "AFTER", "2026-11-20", "\"Stage 1\"");
     private static final String BEFORE_PHOTO = photo(21, "BEFORE", "2026-03-14", "null");
+
+    private static final String BUILD_SUMMARY = "{\"id\":40,\"name\":\"Escape E30\",\"brand\":\"BMW\","
+            + "\"model\":\"325i\",\"year\":1989,\"username\":\"ana_e30\",\"coverPhotoId\":null}";
+    private static final String PROFILE = "{\"profile\":{\"username\":\"ana_e30\",\"bio\":null,\"removed\":false},"
+            + "\"moderator\":false}";
 
     @Rule
     public final TemporaryFolder folder = new TemporaryFolder();
@@ -670,6 +684,215 @@ public class ScreensTest {
     }
 
     @Test
+    public void exploreShowsBuildsAndSearches() {
+        respond("GET /api/builds", 200, "{\"builds\":[" + BUILD_SUMMARY + "],\"hasMore\":false}");
+        Activity explore = open(ExploreActivity.class, null);
+        waitUntilListContains(explore, "Escape E30");
+        waitUntilListContains(explore, "@ana_e30");
+
+        type(explore, R.id.search, " bmw ");
+        waitUntil(() -> {
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300));
+            return requests.stream().anyMatch(request -> "bmw".equals(request.getUrl().queryParameter("search")));
+        });
+
+        row(explore, 0).performClick();
+        assertOpened(explore, BuildActivity.class);
+    }
+
+    @Test
+    public void sharedBuildWithoutCostsShowsNoAmounts() {
+        respond("GET /api/builds/40", 200, build("null", "null"));
+        Activity build = open(BuildActivity.class, BuildActivity.of(app, 40));
+
+        waitUntilListContains(build, "BMW 325i · 1989 · 2.5 M20");
+        waitUntilListContains(build, "Instalada · Escape · 2 unidades");
+        waitUntilListContains(build, "14 de marzo de 2026");
+
+        assertFalse(listContains(build, "€"));
+        assertFalse(listContains(build, "Margen del presupuesto"));
+        assertNotNull("Las fotos se piden como parte del build", waitForPath("/api/builds/40/photos/21/image"));
+        assertNull(findPath("/api/photos/21/image"));
+    }
+
+    @Test
+    public void sharedBuildWithCostsShowsTheBudget() {
+        respond("GET /api/builds/40", 200, build(TOTALS, "450.50"));
+        Activity build = open(BuildActivity.class, BuildActivity.of(app, 40));
+
+        waitUntilListContains(build, "Margen del presupuesto");
+        waitUntilListContains(build, "Previsto: 2 × 450,50\u00a0€ = 901,00\u00a0€");
+    }
+
+    @Test
+    public void reportNeedsAReason() {
+        respond("GET /api/builds/40", 200, build("null", "null"));
+        respond("POST /api/builds/40/reports", 204, "");
+        Activity build = open(BuildActivity.class, BuildActivity.of(app, 40));
+        waitUntilListContains(build, "@ana_e30");
+
+        chooseMenu(build, R.id.report);
+        AlertDialog dialog = (AlertDialog) ShadowDialog.getLatestDialog();
+        View send = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+        assertFalse(send.isEnabled());
+        ((RadioGroup) dialog.findViewById(R.id.reasons)).getChildAt(1).performClick();
+        assertTrue(send.isEnabled());
+        send.performClick();
+        waitUntil(() -> findRequest("POST") != null);
+
+        JsonObject body = bodyOf(nextRequest("POST"));
+        assertEquals("PERSONAL_DATA", body.get("reason").getAsString());
+        assertFalse(body.has("details"));
+    }
+
+    @Test
+    public void sharingWithoutProfileAsksToCreateIt() {
+        respond("GET /api/projects/3/sharing", 200, sharing(false, false));
+        respond("GET /api/profile", 200, "{\"profile\":null,\"moderator\":false}");
+        Activity form = open(SharingFormActivity.class, new Intent().putExtra(SharingFormActivity.EXTRA_ID, 3L));
+        waitUntil(() -> ShadowDialog.getLatestDialog() != null);
+
+        ShadowDialog.getLatestDialog().findViewById(android.R.id.button1).performClick();
+        shadowOf(Looper.getMainLooper()).idle();
+
+        assertOpened(form, ProfileFormActivity.class);
+    }
+
+    @Test
+    public void projectIsSharedWithoutCostsUnlessChosen() {
+        respond("GET /api/projects/3/sharing", 200, sharing(false, false));
+        respond("GET /api/profile", 200, PROFILE);
+        respond("PUT /api/projects/3/sharing", 200, sharing(true, false));
+        Activity project = open(ProjectActivity.class, new Intent().putExtra(ProjectActivity.EXTRA_ID, 3L));
+        chooseMenu(project, R.id.share);
+        Activity form = open(SharingFormActivity.class, assertOpened(project, SharingFormActivity.class));
+        waitUntil(() -> findPath("/api/projects/3/sharing") != null && form.findViewById(R.id.save).isEnabled());
+
+        type(form, R.id.description, "Mi primer build");
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+
+        JsonObject body = bodyOf(nextRequest("PUT"));
+        assertEquals("Mi primer build", body.get("description").getAsString());
+        assertFalse(body.get("showCosts").getAsBoolean());
+    }
+
+    @Test
+    public void editingASharedProjectKeepsItsCostsVisible() {
+        respond("GET /api/projects/3/sharing", 200,
+                "{\"shared\":true,\"description\":\"Hola\",\"showCosts\":true,\"removed\":false}");
+        respond("GET /api/profile", 200, PROFILE);
+        respond("PUT /api/projects/3/sharing", 200, sharing(true, false));
+        Activity form = open(SharingFormActivity.class, new Intent().putExtra(SharingFormActivity.EXTRA_ID, 3L));
+        waitUntil(() -> textOf(form, R.id.description).equals("Hola"));
+
+        assertTrue(((CheckBox) form.findViewById(R.id.show_costs)).isChecked());
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+
+        assertTrue(bodyOf(nextRequest("PUT")).get("showCosts").getAsBoolean());
+    }
+
+    @Test
+    public void unsharingWarnsFirst() {
+        respond("GET /api/projects/3/sharing", 200, sharing(true, false));
+        respond("GET /api/profile", 200, PROFILE);
+        respond("DELETE /api/projects/3/sharing", 204, "");
+        Activity form = open(SharingFormActivity.class, new Intent().putExtra(SharingFormActivity.EXTRA_ID, 3L));
+        waitUntil(() -> ((Toolbar) form.findViewById(R.id.toolbar)).getMenu().size() > 0);
+
+        chooseMenu(form, R.id.unshare);
+        assertNull("No se deja de compartir antes de confirmar", findRequest("DELETE"));
+        ShadowDialog.getLatestDialog().findViewById(android.R.id.button1).performClick();
+        waitUntil(form::isFinishing);
+
+        assertNotNull(findRequest("DELETE"));
+    }
+
+    @Test
+    public void removedProjectCannotBeSharedAgain() {
+        respond("GET /api/projects/3/sharing", 200, sharing(true, true));
+        respond("GET /api/profile", 200, PROFILE);
+        Activity form = open(SharingFormActivity.class, new Intent().putExtra(SharingFormActivity.EXTRA_ID, 3L));
+
+        waitUntil(() -> isVisible(form, R.id.error));
+
+        assertEquals(app.getString(R.string.share_removed), textOf(form, R.id.error));
+        assertFalse(form.findViewById(R.id.save).isEnabled());
+    }
+
+    @Test
+    public void profileCanBeCreated() {
+        respond("GET /api/profile", 200, "{\"profile\":null,\"moderator\":false}");
+        respond("PUT /api/profile", 200, "{\"username\":\"ana_e30\",\"bio\":null,\"removed\":false}");
+        Activity profile = open(OwnProfileActivity.class, null);
+        waitUntilListContains(profile, app.getString(R.string.own_profile_empty));
+        assertFalse(isMenuItemVisible(profile, R.id.reports));
+        profile.findViewById(R.id.add).performClick();
+
+        Activity form = open(ProfileFormActivity.class, assertOpened(profile, ProfileFormActivity.class));
+        type(form, R.id.username, "ana_e30");
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+
+        assertEquals("ana_e30", bodyOf(nextRequest("PUT")).get("username").getAsString());
+    }
+
+    @Test
+    public void profileShowsItsBuilds() {
+        respond("GET /api/profiles/ana_e30", 200, "{\"username\":\"ana_e30\",\"bio\":\"Clásicos\",\"own\":false,"
+                + "\"builds\":[" + BUILD_SUMMARY + "]}");
+        Activity profile = open(ProfileActivity.class, ProfileActivity.of(app, "ana_e30"));
+
+        waitUntilListContains(profile, "Clásicos");
+        waitUntilListContains(profile, "Escape E30");
+        assertTrue(isMenuItemVisible(profile, R.id.report));
+    }
+
+    @Test
+    public void moderatorRemovesAReportedBuild() {
+        respond("GET /api/profile", 200, "{\"profile\":null,\"moderator\":true}");
+        respond("GET /api/moderation/reports", 200, "[{\"buildId\":40,\"buildName\":\"Escape E30\","
+                + "\"username\":\"ana_e30\",\"text\":null,\"removed\":false,"
+                + "\"reports\":[{\"reason\":\"SPAM\",\"details\":\"Vende relojes\"}]}]");
+        respond("PUT /api/moderation/builds/40", 204, "");
+        Activity profile = open(OwnProfileActivity.class, null);
+        waitUntil(() -> isMenuItemVisible(profile, R.id.reports));
+        chooseMenu(profile, R.id.reports);
+        Activity reports = open(ModerationActivity.class, assertOpened(profile, ModerationActivity.class));
+        waitUntilListContains(reports, "Es publicidad o spam: Vende relojes");
+
+        row(reports, 0).performClick();
+        assertNull(findRequest("PUT"));
+        ShadowDialog.getLatestDialog().findViewById(android.R.id.button1).performClick();
+        waitUntil(() -> findRequest("PUT") != null);
+
+        assertEquals("REMOVE", bodyOf(nextRequest("PUT")).get("decision").getAsString());
+    }
+
+    private static String build(String budget, String plannedCost) {
+        String plannedTotal = plannedCost.equals("null") ? "null" : "901.00";
+        return "{\"id\":40,\"name\":\"Escape E30\",\"description\":null,\"username\":\"ana_e30\",\"own\":false,"
+                + "\"brand\":\"BMW\",\"model\":\"325i\",\"year\":1989,\"engine\":\"2.5 M20\",\"coverPhotoId\":21,"
+                + "\"budget\":" + budget + ",\"modifications\":[{\"name\":\"Colectores\",\"category\":\"EXHAUST\","
+                + "\"status\":\"INSTALLED\",\"quantity\":2,\"plannedCost\":" + plannedCost + ",\"actualCost\":null,"
+                + "\"plannedTotal\":" + plannedTotal + ",\"actualTotal\":null}],\"photos\":[" + BEFORE_PHOTO + "]}";
+    }
+
+    private static String sharing(boolean shared, boolean removed) {
+        return "{\"shared\":" + shared + ",\"description\":null,\"showCosts\":false,\"removed\":" + removed + "}";
+    }
+
+    private static boolean isMenuItemVisible(Activity screen, int item) {
+        return ((Toolbar) screen.findViewById(R.id.toolbar)).getMenu().findItem(item).isVisible();
+    }
+
+    private RecordedRequest waitForPath(String path) {
+        waitUntil(() -> findPath(path) != null);
+        return findPath(path);
+    }
+
+    @Test
     public void suggestionsAreAskedForAndOnlyTheChosenOneIsAdded() {
         respond("GET /api/ai", 200, "{\"available\":true}");
         respond("POST /api/projects/3/ai/suggestions", 200, SUGGESTIONS);
@@ -858,17 +1081,19 @@ public class ScreensTest {
     }
 
     private static void waitUntilListContains(Activity screen, String text) {
+        waitUntil(() -> listContains(screen, text));
+    }
+
+    private static boolean listContains(Activity screen, String text) {
         RecyclerView list = screen.findViewById(R.id.list);
-        waitUntil(() -> {
-            for (int i = 0; i < list.getChildCount(); i++) {
-                ArrayList<View> found = new ArrayList<>();
-                list.getChildAt(i).findViewsWithText(found, text, View.FIND_VIEWS_WITH_TEXT);
-                if (!found.isEmpty()) {
-                    return true;
-                }
+        for (int i = 0; i < list.getChildCount(); i++) {
+            ArrayList<View> found = new ArrayList<>();
+            list.getChildAt(i).findViewsWithText(found, text, View.FIND_VIEWS_WITH_TEXT);
+            if (!found.isEmpty()) {
+                return true;
             }
-            return false;
-        });
+        }
+        return false;
     }
 
     /** Las respuestas llegan por otro hilo: deja trabajar a la pantalla hasta que se cumpla la condición. */

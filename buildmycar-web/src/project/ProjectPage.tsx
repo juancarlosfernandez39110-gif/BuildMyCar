@@ -38,6 +38,9 @@ export function ProjectPage() {
       back={{ to: `/coches/${car.id}`, label: carName(car) }}
       actions={
         <>
+          <Link className="button button-quiet" to={`/proyectos/${id}/compartir`}>
+            Compartir
+          </Link>
           <Link className="button button-quiet" to={`/proyectos/${id}/resumen`}>
             Resumen con IA
           </Link>

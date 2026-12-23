@@ -5,13 +5,15 @@ interface PhotoImageProps {
   id: number | null;
   alt: string;
   full?: boolean;
+  /** Build compartido al que pertenece la foto; sin él, es una foto propia. */
+  buildId?: number;
 }
 
 /**
  * Imagen de una foto. La API exige la sesión también para las imágenes, así que no basta con poner su dirección en
  * un <img>: se descarga aparte, y solo cuando está a punto de verse.
  */
-export function PhotoImage({ id, alt, full }: PhotoImageProps) {
+export function PhotoImage({ id, alt, full, buildId }: PhotoImageProps) {
   const [url, setUrl] = useState<string>();
   const [failed, setFailed] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -28,7 +30,7 @@ export function PhotoImage({ id, alt, full }: PhotoImageProps) {
           return;
         }
         observer.disconnect();
-        api.image(`/photos/${id}/${full ? 'image' : 'thumbnail'}`).then(
+        api.image(`${buildId === undefined ? '' : `/builds/${buildId}`}/photos/${id}/${full ? 'image' : 'thumbnail'}`).then(
           (blob) => {
             if (current) {
               created = URL.createObjectURL(blob);
@@ -50,7 +52,7 @@ export function PhotoImage({ id, alt, full }: PhotoImageProps) {
       setUrl(undefined);
       setFailed(false);
     };
-  }, [id, full]);
+  }, [id, full, buildId]);
 
   return (
     <div className="photo" ref={box}>

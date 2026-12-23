@@ -27,6 +27,7 @@ import com.buildmycar.api.ai.AiUnavailableException;
 import com.buildmycar.api.auth.EmailAlreadyRegisteredException;
 import com.buildmycar.api.part.ReadOnlyPartException;
 import com.buildmycar.api.photo.InvalidImageException;
+import com.buildmycar.api.social.SocialRuleException;
 
 /** Convierte los errores en respuestas "problem+json" con textos en español y sin detalles internos. */
 @RestControllerAdvice
@@ -47,6 +48,11 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler
 	ProblemDetail handleReadOnlyPart(ReadOnlyPartException ex) {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());
+	}
+
+	@ExceptionHandler
+	ProblemDetail handleSocialRule(SocialRuleException ex) {
+		return ProblemDetail.forStatusAndDetail(ex.getStatus(), ex.getMessage());
 	}
 
 	@ExceptionHandler

@@ -4,6 +4,12 @@
         android:id="@+id/catalog"
         android:title="@string/catalog" />
     <item
+        android:id="@+id/explore"
+        android:title="@string/explore" />
+    <item
+        android:id="@+id/own_profile"
+        android:title="@string/own_profile" />
+    <item
         android:id="@+id/logout"
         android:title="@string/logout" />
 </menu>

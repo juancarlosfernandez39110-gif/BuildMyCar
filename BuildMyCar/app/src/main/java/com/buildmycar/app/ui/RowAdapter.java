@@ -17,7 +17,8 @@ import com.buildmycar.app.photo.PhotoLoader;
 
 import java.util.function.LongConsumer;
 
-final class RowAdapter extends ListAdapter<Row, RowAdapter.Holder> {
+/** Filas de una lista. */
+public final class RowAdapter extends ListAdapter<Row, RowAdapter.Holder> {
 
     private static final DiffUtil.ItemCallback<Row> DIFF = new DiffUtil.ItemCallback<>() {
         @Override
@@ -31,9 +32,11 @@ final class RowAdapter extends ListAdapter<Row, RowAdapter.Holder> {
         }
     };
 
+    @Nullable
     private final LongConsumer onClick;
 
-    RowAdapter(LongConsumer onClick) {
+    /** Con onClick null, las filas solo se leen. */
+    public RowAdapter(@Nullable LongConsumer onClick) {
         super(DIFF);
         this.onClick = onClick;
     }
@@ -57,9 +60,12 @@ final class RowAdapter extends ListAdapter<Row, RowAdapter.Holder> {
         showOptional(holder.subtitle, row.subtitle());
         showOptional(holder.detail, row.detail());
         holder.cover.setVisibility(row.cover() == null ? View.GONE : View.VISIBLE);
-        PhotoLoader.of(holder.cover).show(holder.cover, row.cover() == null ? null : row.cover().photoId(),
+        PhotoLoader.of(holder.cover).show(holder.cover, row.cover() == null ? null : row.cover().buildId(),
+                row.cover() == null ? null : row.cover().photoId(),
                 getItemViewType(position) == R.layout.item_row_large ? PhotoLoader.IMAGE : PhotoLoader.THUMBNAIL);
-        holder.itemView.setOnClickListener(view -> onClick.accept(row.id()));
+        if (onClick != null) {
+            holder.itemView.setOnClickListener(view -> onClick.accept(row.id()));
+        }
     }
 
     private static void showOptional(TextView view, @Nullable String text) {
@@ -68,7 +74,7 @@ final class RowAdapter extends ListAdapter<Row, RowAdapter.Holder> {
     }
 
     /** Los dos diseños de fila tienen las mismas vistas. */
-    static final class Holder extends RecyclerView.ViewHolder {
+    public static final class Holder extends RecyclerView.ViewHolder {
 
         final ImageView cover;
         final TextView title;

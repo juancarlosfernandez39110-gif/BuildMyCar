@@ -57,7 +57,9 @@ async function toError(response: Response) {
 }
 
 async function json<T>(response: Promise<Response>): Promise<T> {
-  return (await response).json();
+  const answer = await response;
+  // 204: hecho, sin nada que contar.
+  return answer.status === 204 ? (undefined as T) : answer.json();
 }
 
 export const api = {

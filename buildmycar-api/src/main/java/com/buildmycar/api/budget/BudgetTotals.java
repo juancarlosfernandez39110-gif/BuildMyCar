@@ -15,7 +15,7 @@ import com.buildmycar.api.money.Money;
 public record BudgetTotals(BigDecimal plannedTotal, BigDecimal spentTotal, BigDecimal margin,
 		BigDecimal remainingToBuy, BigDecimal usedPercent) {
 
-	static BudgetTotals of(Collection<Modification> modifications) {
+	public static BudgetTotals of(Collection<Modification> modifications) {
 		BigDecimal planned = sum(modifications, modification ->
 				modification.getStatus() == ModificationStatus.DISCARDED ? Money.ZERO : modification.plannedTotal());
 		// Lo pagado cuenta en cualquier estado, también si después se descarta.
