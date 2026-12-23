@@ -726,6 +726,10 @@ dialog p + p {
 }
 
 /* Perfiles y builds compartidos */
+.notice p + p {
+  margin-top: 0.6rem;
+}
+
 .text {
   max-width: 70ch;
   white-space: pre-line;

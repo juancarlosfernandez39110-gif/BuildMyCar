@@ -149,6 +149,32 @@ El catálogo se carga desde un archivo al arrancar: ver [`catalog.md`](../docume
 - Las listas van de la foto más reciente a la más antigua. Las respuestas añaden `id`, `carId`, `projectId`, `projectName`, `width`, `height` y `createdAt`.
 - Las imágenes también exigen la cabecera `Authorization`, y la copia que guarda el navegador solo sirve para esa sesión. Lo que no existe o es de otro usuario responde 404.
 
+## Perfiles y builds compartidos
+
+| Petición | Datos | Respuesta |
+|---|---|---|
+| `GET /api/profile` | — | 200 con `profile` (`null` si no lo ha creado) y `moderator` |
+| `PUT /api/profile` | `username`; `bio`, opcional | 200 con el perfil creado o actualizado; 409 si el nombre ya está en uso |
+| `DELETE /api/profile` | — | 204; deja también de compartir todos sus proyectos |
+| `GET /api/projects/{id}/sharing` | — | 200 con `shared`, `description`, `showCosts` y `removed` |
+| `PUT /api/projects/{id}/sharing` | `description` y `showCosts`, opcionales | 200; comparte el proyecto o cambia lo que enseña. 409 si falta el perfil |
+| `DELETE /api/projects/{id}/sharing` | — | 204; deja de compartirlo |
+| `GET /api/builds` | `search`, opcional | 200 con `builds` (100 como máximo, del último al primero) y `hasMore` |
+| `GET /api/builds/{id}` | — | 200 con el build; su `id` es el del proyecto |
+| `GET /api/builds/{id}/photos/{photoId}/image` | — | 200 con la imagen; también `/thumbnail` |
+| `GET /api/profiles/{username}` | — | 200 con el perfil y sus builds |
+| `POST /api/builds/{id}/reports` | `reason`; `details`, opcional | 204 |
+| `POST /api/profiles/{username}/reports` | `reason`; `details`, opcional | 204 |
+| `GET /api/moderation/reports` | — | 200 con lo denunciado; 403 si no es moderador |
+| `PUT /api/moderation/builds/{id}` | `decision`: `REMOVE` o `KEEP` | 204; 403 si no es moderador |
+| `PUT /api/moderation/profiles/{username}` | `decision`: `REMOVE` o `KEEP` | 204; 403 si no es moderador |
+
+- `reason`: `OFFENSIVE`, `PERSONAL_DATA`, `STOLEN_PHOTOS`, `SPAM` u `OTHER`.
+- Lo que no se comparte responde 404. Lo que el usuario intenta cambiar después de una retirada responde 403.
+- Qué se enseña y qué no: ver [`social.md`](../documentation/social.md).
+
+Para ser moderador, regístrate en la app o la web, pon tu correo en `MODERATOR_EMAILS` dentro de `.env` y reinicia la API. Las denuncias aparecen entonces en «Mi perfil».
+
 ## Pruebas
 
 Con Docker abierto: `.\mvnw.cmd test` en Windows o `./mvnw test` en macOS y Linux. Usan un MySQL temporal propio (Testcontainers), así que no tocan tus datos y no necesitan `.env`.

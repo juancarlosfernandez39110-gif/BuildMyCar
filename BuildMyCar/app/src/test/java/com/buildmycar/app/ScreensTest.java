@@ -770,6 +770,22 @@ public class ScreensTest {
     }
 
     @Test
+    public void editingASharedProjectKeepsItsCostsVisible() {
+        respond("GET /api/projects/3/sharing", 200,
+                "{\"shared\":true,\"description\":\"Hola\",\"showCosts\":true,\"removed\":false}");
+        respond("GET /api/profile", 200, PROFILE);
+        respond("PUT /api/projects/3/sharing", 200, sharing(true, false));
+        Activity form = open(SharingFormActivity.class, new Intent().putExtra(SharingFormActivity.EXTRA_ID, 3L));
+        waitUntil(() -> textOf(form, R.id.description).equals("Hola"));
+
+        assertTrue(((CheckBox) form.findViewById(R.id.show_costs)).isChecked());
+        form.findViewById(R.id.save).performClick();
+        waitUntil(form::isFinishing);
+
+        assertTrue(bodyOf(nextRequest("PUT")).get("showCosts").getAsBoolean());
+    }
+
+    @Test
     public void unsharingWarnsFirst() {
         respond("GET /api/projects/3/sharing", 200, sharing(true, false));
         respond("GET /api/profile", 200, PROFILE);

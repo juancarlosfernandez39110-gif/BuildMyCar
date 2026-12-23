@@ -22,6 +22,7 @@ Lee `context.md` solo si necesitas contexto general. Lee la documentación espec
 | Tablas, relaciones y migraciones | `documentation/data-model.md` |
 | Presupuestos, costes y totales | `documentation/budget-rules.md` |
 | Catálogo de piezas | `documentation/catalog.md` |
+| Perfiles, builds compartidos y denuncias | `documentation/social.md` |
 
 Inspecciona solo los archivos que vayas a modificar y sus dependencias directas. No supongas que algo está implementado por aparecer en la documentación: el código y las pruebas determinan el estado real.
 
@@ -71,7 +72,7 @@ No introduzcas tecnologías nuevas sin explicar su utilidad y obtener autorizaci
 
 ## 7. Seguridad (prioritaria)
 
-Cada usuario solo accede a sus propios datos. Obligatorio:
+Cada usuario solo accede a sus propios datos y a lo que otros comparten, con los límites de `documentation/social.md`. Obligatorio:
 - Obtener el usuario siempre del JWT validado, nunca de un `userId` enviado por el cliente.
 - Comprobar en el backend que coches, proyectos, modificaciones y fotos pertenecen al usuario.
 - Validar permisos en cada operación.

@@ -27,7 +27,7 @@ Cliente web sobre la misma API. React con TypeScript, con lo mismo que ofrece la
 Ayudas para planificar un build, resumir proyectos y sugerir modificaciones. Alcance a definir al llegar.
 
 ## Fase 9 — Parte social
-Perfil público opcional y compartir builds. Moderación y privacidad a definir al llegar.
+Perfil público opcional y compartir builds con otros usuarios registrados. Denuncias que revisa un moderador. Sin comentarios ni mensajes. Reglas en `social.md`.
 
 ## Fase posterior opcional
 Integraciones con catálogos externos, tras comprobar disponibilidad y licencia.

@@ -41,7 +41,7 @@ De momento solo funciona en tu ordenador: publicarla en internet está pendiente
 - `src/session/`: sesión del usuario.
 - `src/ui/`: piezas comunes (formularios, ventanas, formatos).
 - `src/styles.css`: diseño. Los colores son los de la app Android.
-- El resto, una carpeta por tema: `auth`, `garage`, `project`, `modification`, `budget`, `part` y `photo`.
+- El resto, una carpeta por tema: `auth`, `garage`, `project`, `modification`, `budget`, `part`, `photo` y `social`.
 
 El navegador pide los datos a la propia web, en `/api`, y Vite los reenvía a la API (`vite.config.ts`). Así la API no necesita permisos especiales para la web.
 
