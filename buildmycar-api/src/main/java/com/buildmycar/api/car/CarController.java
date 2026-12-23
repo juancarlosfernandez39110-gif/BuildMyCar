@@ -49,6 +49,12 @@ public class CarController {
 		return cars.update(userId, id, request);
 	}
 
+	@PutMapping("/{id}/look")
+	public CarResponse changeLook(@CurrentUserId Long userId, @PathVariable Long id,
+			@Valid @RequestBody CarLookRequest look) {
+		return cars.changeLook(userId, id, look);
+	}
+
 	@DeleteMapping("/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void delete(@CurrentUserId Long userId, @PathVariable Long id) {
