@@ -15,7 +15,7 @@ import jakarta.validation.Payload;
 @Target(ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)
 @Constraint(validatedBy = PhotoDate.Validator.class)
-@interface PhotoDate {
+public @interface PhotoDate {
 
 	String message();
 
