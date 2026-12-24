@@ -24,7 +24,7 @@ function wheels({ spec }: CarShape, kit: Kit) {
   const outwards = (kit.spacers ? 0.02 : 0) + (kit.arches ? 0.035 : 0);
   for (const axle of spec.axles) {
     for (const side of SIDES) {
-      const wheel = createWheel(spec.wheelRadius, { ...kit.wheels, brakes: kit.brakes });
+      const wheel = createWheel(spec.wheelRadius, { ...kit.wheels, brakes: kit.brakes, stock: spec.design?.spokes });
       wheel.position.set(spec.length / 2 - axle, spec.wheelRadius, side * (spec.width / 2 - 0.135 + outwards));
       if (side < 0) wheel.rotation.y = Math.PI;
       group.add(wheel);
