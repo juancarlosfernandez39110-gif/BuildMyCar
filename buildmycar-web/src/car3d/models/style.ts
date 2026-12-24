@@ -45,9 +45,12 @@ export interface Mark {
  */
 export interface Lamp {
   front: { high: Point[]; low: Point[] };
-  side: { high: Point[]; low: Point[] };
+  /** Sin él, el faro cabe entero en el frontal. */
+  side?: { high: Point[]; low: Point[] };
   /** Tiras de luz a lo largo de un borde, separadas de él. */
   strips?: { along: 'high' | 'low'; inset: number; width: number }[];
+  /** Color del cristal, si no es el oscuro normal. */
+  lens?: string;
 }
 
 export interface Grille {
@@ -99,9 +102,14 @@ export function projector(y: number, z: number, size = 0.028): Mark {
 }
 
 /** Aro de luz. */
-export function ring(y: number, z: number, radius: number): Mark {
+export function ring(y: number, z: number, radius: number, light = DAYLIGHT): Mark {
   const points = between(0, 2 * Math.PI, 24).map((t): Point => [y + radius * Math.cos(t), z + radius * Math.sin(t)]);
-  return { points, light: DAYLIGHT, width: 0.011 };
+  return { points, light, width: 0.011 };
+}
+
+/** Piloto redondo. */
+export function redRing(y: number, z: number, radius: number): Mark {
+  return { ...ring(y, z, radius, REAR_LIGHT), width: 0.018 };
 }
 
 /** Hueco negro del paragolpes. */
@@ -222,23 +230,26 @@ function side(style: Style) {
     if (style.chromeWindows) color.shape(glass, CHROME, 0.05);
     color.shape(glass, TRIM, style.chromeWindows ? 0.026 : 0.045);
     color.shape(glass, GLASS, 0.004);
-    const [middle, last] = pillars as [number, number];
-    color.line([[middle, low(middle)], [middle + 0.05, high(middle + 0.05)]], '#101114', 0.075);
-    color.line([[last, low(last)], [last - 0.015, high(last - 0.015)]], '#101114', 0.03);
+    const [middle, last] = pillars;
+    if (middle) color.line([[middle, low(middle)], [middle + 0.05, high(middle + 0.05)]], '#101114', 0.075);
+    if (last) color.line([[last, low(last)], [last - 0.015, high(last - 0.015)]], '#101114', 0.03);
 
     const sill = spec.sill + guard + 0.04;
-    // Las juntas suben con la carrocería.
-    const lift = Math.max(0, deck(length / 2) - 0.97);
+    // Las juntas suben o bajan con la carrocería.
+    const [first, second, third] = spec.doors as [number, number, number?];
+    const raised = deck(length / 2) - 0.97;
+    const lift = third ? Math.max(0, raised) : raised;
     const crease = (s: number) => creaseHeight(shape, s, style.crease.at);
     const arch = spec.wheelRadius + shape.archRadius * 0.72;
-    const [first, second, third] = spec.doors as [number, number, number];
     const seam = (points: Point[], width = 0.008) => color.line(points, SEAM, width);
     seam([[first + 0.05, deck(first)], [first, crease(first)], [first, 0.6 + lift], [first - 0.015, sill]]);
     seam([[second, deck(second)], [second, 0.6 + lift], [second - 0.01, sill]]);
-    const doorEnd = Math.min(to - 0.02, third + 0.32);
-    seam([[doorEnd, deck(doorEnd)], [third + 0.17, 0.88 + lift], [third + 0.07, 0.76 + lift], [third - 0.08, arch]]);
+    if (third) {
+      const doorEnd = Math.min(to - 0.02, third + 0.32);
+      seam([[doorEnd, deck(doorEnd)], [third + 0.17, 0.88 + lift], [third + 0.07, 0.76 + lift], [third - 0.08, arch]]);
+    }
     seam([[first, sill], [spec.axles[1] - shape.archRadius - 0.03, sill]]);
-    const lampEnd = style.headlight.side.high[style.headlight.side.high.length - 1]![0];
+    const lampEnd = style.headlight.side?.high.at(-1)![0] ?? 0.2;
     if (style.clamshell) seam(between(lampEnd - 0.05, first, 30).map((s): Point => [s, crease(s) + 0.004]));
     // Uniones de los paragolpes.
     seam([[0.42, 0.72 + lift], [0.47, 0.6 + lift], [spec.axles[0] - shape.archRadius - 0.01, 0.5 + lift]], 0.006);
@@ -246,8 +257,8 @@ function side(style: Style) {
 
     const { headlight, taillight } = style;
     const flip = (points: Point[], paint: Paint) => paint(points.map(([s, z]): Point => [length - s, z]));
-    drawLamp(headlight.side, headlight.strips, LENS, DAYLIGHT, color, light, (points, paint) => paint(points));
-    drawLamp(taillight.side, taillight.strips, RED, REAR_LIGHT, color, light, flip);
+    if (headlight.side) drawLamp(headlight.side, headlight.strips, headlight.lens ?? LENS, DAYLIGHT, color, light, (points, paint) => paint(points));
+    if (taillight.side) drawLamp(taillight.side, taillight.strips, taillight.lens ?? RED, REAR_LIGHT, color, light, flip);
     drawMarks(style.side ?? [], color, light, (points, paint) => paint(points));
   };
 }
@@ -276,7 +287,7 @@ function front(style: Style) {
     const low = spec.sill + (spec.cladding ? 0.13 : 0.06);
     windowAcross(shape, color, deck(shape.roofFrom + 0.2) - 0.05, roof(spec.glass[0]) - 0.02);
     color.shape([[0, 0], [spec.width, 0], [spec.width, low], [0, low]], TRIM, 0.004);
-    drawLamp(style.headlight.front, style.headlight.strips, LENS, DAYLIGHT, color, light, both);
+    drawLamp(style.headlight.front, style.headlight.strips, style.headlight.lens ?? LENS, DAYLIGHT, color, light, both);
     for (const { outline, split } of style.grille) {
       const [right, left] = mirrored(outline, middle) as [Point[], Point[]];
       if (split) [right, left].forEach((points) => color.shape(points, '#060607', 0.01));
@@ -300,7 +311,7 @@ function rear(style: Style) {
     both(style.lid, (points) => color.line(points, SEAM, 0.008));
     const [end, z] = style.lid[style.lid.length - 1]!;
     color.line([[middle - end, z], [middle + end, z]], SEAM, 0.008);
-    drawLamp(style.taillight.front, style.taillight.strips, RED, REAR_LIGHT, color, light, both);
+    drawLamp(style.taillight.front, style.taillight.strips, style.taillight.lens ?? RED, REAR_LIGHT, color, light, both);
 
     const number = style.rearPlate;
     color.shape(

@@ -140,7 +140,8 @@ export function sideWidth({ spec, deck, halfWidth, archRadius }: CarShape, s: nu
 function sideHeights({ spec }: CarShape, low: number, shoulder: number) {
   const { design } = spec;
   if (!design) return range(SIDE_ROWS).map((t) => low + (shoulder - low) * t);
-  const crease = spec.sill + (shoulder - spec.sill) * design.crease;
+  // En los coches bajos, el paso de rueda puede llegar hasta la arista: ahí la fila sube con él.
+  const crease = Math.max(spec.sill + (shoulder - spec.sill) * design.crease, low + 0.02);
   const above = 5;
   const below = SIDE_ROWS - above - 1;
   return [
