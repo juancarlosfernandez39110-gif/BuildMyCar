@@ -16,7 +16,7 @@ Suscripción al Preparador virtual (terminada, pendiente de la revisión del pro
 - [x] Guía de ITV y homologación por tipo de pieza, en servidor, app y web, basada en el Manual de Reformas vigente. Ver `documentation/homologation.md`.
 - [x] Potencia por euro: CV antes y después de cada mejora y lo que costó cada uno, en servidor, app y web. Ver `documentation/power-rules.md`.
 - [x] Coche en 3D según la carrocería, con color y carrocería guardados en la cuenta, en la web y en la app. Ver `documentation/car-3d.md`.
-- [x] Veintiún coches con su propio dibujo en 3D, sin logotipos, en la web y en la app: Audi A3 y A4, BMW Serie 3, Dacia Duster, Ford Focus, Hyundai Tucson, Kia Sportage, Mercedes Clase A y C, Nissan Qashqai, Peugeot 3008, Renault Captur y Mégane, SEAT Arona, Ateca, Ibiza y León, y Volkswagen Golf, Polo, T-Roc y Tiguan.
+- [x] Treinta y un coches con su propio dibujo en 3D, sin logotipos, en la web y en la app: Audi A3, A4, A5 y TT, BMW Serie 3 y 4, Dacia Duster, Ford Focus y Mustang, Hyundai Tucson, Kia Sportage, Mazda MX-5, Mercedes Clase A y C, Nissan 350Z, GT-R y Qashqai, Peugeot 3008, Porsche 911, Renault Captur y Mégane, SEAT Arona, Ateca, Ibiza y León, Toyota GT86 y Supra, y Volkswagen Golf, Polo, T-Roc y Tiguan.
 - [x] Modificaciones del coche puestas en el 3D (llantas, rebaje, alerón y otras), con piezas genéricas, en la web y en la app.
 - [x] Diseño «Garaje de noche» en la web y la app: taller con luces ámbar, fotos a todo el ancho y dibujos por categoría.
 - [x] Mantenimiento y avisos: ITV, seguro, aceite y demás, por fecha o kilómetros, con historial y gasto, en servidor, app y web. Ver `documentation/maintenance.md`.
