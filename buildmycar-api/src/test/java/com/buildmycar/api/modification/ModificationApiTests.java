@@ -84,6 +84,20 @@ class ModificationApiTests extends ApiTestSupport {
 				.andExpect(jsonPath("$[0].status").value("PLANNED"));
 	}
 
+	@Test
+	void carListShowsModificationsOfAllItsProjectsAndOnlyToItsOwner() throws Exception {
+		create(PLANNED);
+		create("/api/projects/" + newProject(owner, car, "Estética") + "/modifications", owner, PURCHASED);
+		create("/api/projects/" + newProject(owner, newCar(owner), "Otro coche") + "/modifications", owner, PLANNED);
+
+		send(get("/api/cars/{id}/modifications", car), owner)
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$", hasSize(2)))
+				.andExpect(jsonPath("$[0].status").value("PLANNED"))
+				.andExpect(jsonPath("$[1].status").value("PURCHASED"));
+		send(get("/api/cars/{id}/modifications", car), stranger).andExpect(status().isNotFound());
+	}
+
 	@ParameterizedTest
 	@EnumSource(value = ModificationStatus.class, names = { "PURCHASED", "INSTALLED" })
 	void actualCostIsRequiredOncePaid(ModificationStatus status) throws Exception {

@@ -6,7 +6,7 @@ import { BODIES, type BodyType } from './bodies';
 const DEFAULT_BODY: BodyType = 'SEDAN';
 
 /** Sin mayúsculas, tildes ni signos: «Citroën C4-Cactus» y «citroen c4 cactus» son lo mismo. */
-function plain(text: string) {
+export function plain(text: string) {
   return text
     .normalize('NFD')
     .replace(/\p{Mark}/gu, '')

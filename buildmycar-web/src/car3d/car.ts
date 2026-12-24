@@ -1,7 +1,6 @@
 import {
   CatmullRomCurve3,
   CylinderGeometry,
-  DoubleSide,
   Group,
   Mesh,
   MeshPhysicalMaterial,
@@ -14,19 +13,21 @@ import {
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { drawArtwork } from './artwork';
 import { BODIES, type BodyType } from './bodies';
+import { fitKit } from './kit/parts';
+import type { Kit } from './kit/kit';
+import { BLACK, GLOSS, STEEL } from './materials';
+import { release } from './release';
 import { cabin, lowerBody, type View, VIEWS } from './geometry';
 import { type CarShape, shapeOf } from './shape';
-import { createWheel } from './wheel';
 
-const BLACK = new MeshStandardMaterial({ color: '#0a0a0b', roughness: 0.75, side: DoubleSide });
-const GLOSS = new MeshStandardMaterial({ color: '#0b0b0d', roughness: 0.2 });
-const STEEL = new MeshStandardMaterial({ color: '#8d9096', roughness: 0.25, metalness: 1 });
 
-/** Coche completo, centrado y apoyado en el suelo, con el morro hacia +x. */
-export function createCar(body: BodyType) {
-  const shape = shapeOf(BODIES[body]);
+/** Coche sin ruedas ni piezas, que pone `fit`: centrado y apoyado en el suelo, con el morro hacia +x. */
+export function createCar(type: BodyType) {
+  const shape = shapeOf(BODIES[type]);
   const { spec } = shape;
   const car = new Group();
+  const body = new Group();
+  car.add(body);
   const paint = new MeshPhysicalMaterial({ metalness: 0.45, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.04 });
   const fabric = new MeshStandardMaterial({ color: '#111113', roughness: 0.95 });
   const artwork = new Map(VIEWS.map((view) => [view, artworkMaterial(shape, view)]));
@@ -34,28 +35,33 @@ export function createCar(body: BodyType) {
   const lower = lowerBody(shape);
   const add = (surfaces: typeof lower.surfaces, base: MeshStandardMaterial) => {
     for (const { view, geometry } of surfaces) {
-      car.add(new Mesh(geometry, base));
+      body.add(new Mesh(geometry, base));
       const overlay = new Mesh(geometry, artwork.get(view));
       overlay.renderOrder = 1;
-      car.add(overlay);
+      body.add(overlay);
     }
   };
   add(lower.surfaces, paint);
   add(cabin(shape), spec.softTop ? fabric : paint);
-  car.add(new Mesh(lower.underside, BLACK));
+  body.add(new Mesh(lower.underside, BLACK));
 
-  for (const axle of spec.axles) {
-    for (const side of [1, -1]) {
-      const wheel = createWheel(spec.wheelRadius);
-      wheel.position.set(spec.length / 2 - axle, spec.wheelRadius, side * (spec.width / 2 - 0.135));
-      if (side < 0) wheel.rotation.y = Math.PI;
-      car.add(wheel);
-    }
+  const pipes = [1, -1].map((side) => addDetails(body, shape, side, paint));
+
+  let fitted: Object3D[] = [];
+  /** Pone las piezas indicadas y quita las anteriores. */
+  function fit(kit: Kit) {
+    fitted.forEach((part) => {
+      part.removeFromParent();
+      release(part);
+    });
+    const { wheels, parts } = fitKit(shape, kit);
+    car.add(wheels);
+    body.add(parts);
+    fitted = [wheels, parts];
+    body.position.y = kit.height ?? 0;
+    pipes.forEach((pipe) => (pipe.visible = !kit.exhaust));
   }
-  for (const side of [1, -1]) {
-    addDetails(car, shape, side, paint);
-  }
-  return { car, paint, height: shape.height, length: spec.length };
+  return { car, paint, fit, height: shape.height, length: spec.length };
 }
 
 function artworkMaterial(shape: CarShape, view: View) {
@@ -75,6 +81,7 @@ function artworkMaterial(shape: CarShape, view: View) {
   });
 }
 
+/** Espejo, manetas, barras y escape de un lado. Devuelve el escape, que se puede cambiar. */
 function addDetails(car: Object3D, { spec, deck, roof, halfWidth }: CarShape, side: number, paint: MeshStandardMaterial) {
   const place = (mesh: Mesh, s: number, y: number, z: number) => {
     mesh.position.set(spec.length / 2 - s, z, side * y);
@@ -93,7 +100,6 @@ function addDetails(car: Object3D, { spec, deck, roof, halfWidth }: CarShape, si
   }
   const pipe = place(new Mesh(new CylinderGeometry(0.042, 0.042, 0.1, 32, 1, true), STEEL), spec.length - 0.17, 0.56, spec.sill + 0.09);
   pipe.rotation.z = Math.PI / 2;
-  STEEL.side = DoubleSide;
   if (spec.rails) {
     const [from, to] = [spec.glass[0] + 0.15, spec.glass[1]];
     const path = Array.from({ length: 9 }, (_, i) => {
@@ -104,4 +110,5 @@ function addDetails(car: Object3D, { spec, deck, roof, halfWidth }: CarShape, si
     });
     car.add(new Mesh(new TubeGeometry(new CatmullRomCurve3(path), 60, 0.016, 10), GLOSS));
   }
+  return pipe;
 }

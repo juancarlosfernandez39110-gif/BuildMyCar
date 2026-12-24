@@ -35,5 +35,8 @@ body {
 }
 
 .car3d-controls {
+  /* Con muchas piezas, la lista se desplaza y el coche conserva su sitio. */
+  max-height: 55vh;
+  overflow-y: auto;
   padding: 0 1rem 1rem;
 }

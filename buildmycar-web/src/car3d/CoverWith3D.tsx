@@ -1,6 +1,6 @@
 import { type ReactNode, useRef, useState } from 'react';
 import { api } from '../api/client';
-import type { Car, CarBrand } from '../api/types';
+import type { Car, CarBrand, Modification } from '../api/types';
 import { messageOf, useLoad } from '../ui/useLoad';
 import { CarViewer } from './CarViewer';
 import { type Look, lookOf } from './look';
@@ -48,11 +48,20 @@ interface LoadedViewerProps {
 
 function LoadedViewer({ car, look, onLookChange, error }: LoadedViewerProps) {
   const brands = useLoad('car-models', () => api.get<CarBrand[]>('/car-models'));
-  if (brands.loading) {
+  const modifications = useLoad(`car ${car.id} modifications`, () => api.get<Modification[]>(`/cars/${car.id}/modifications`));
+  if (brands.loading || modifications.loading) {
     return <div className="car3d-stage cover" />;
   }
-  // Si la lista falla, el coche se ve igual, con la carrocería por defecto.
+  // Si la lista falla, el coche se ve igual, con la carrocería por defecto; sin las modificaciones, va de serie.
   return (
-    <CarViewer car={car} brands={brands.data ?? []} look={look} onLookChange={onLookChange} error={error} scrolls />
+    <CarViewer
+      car={car}
+      brands={brands.data ?? []}
+      modifications={modifications.data}
+      look={look}
+      onLookChange={onLookChange}
+      error={error}
+      scrolls
+    />
   );
 }

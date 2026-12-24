@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import type { CarBrand } from '../api/types';
 import { CarViewer } from './CarViewer';
 import './embedded.css';
+import type { CarModification } from './kit/kit';
 import { lookOf } from './look';
 
 interface EmbeddedCar {
@@ -14,18 +15,25 @@ interface EmbeddedCar {
 
 declare global {
   interface Window {
-    openCar(car: EmbeddedCar, brands: CarBrand[]): void;
+    openCar(car: EmbeddedCar, brands: CarBrand[], modifications?: CarModification[]): void;
     /** Lo pone la app para guardar el aspecto en la cuenta. */
     app?: { saveLook(color: string, body: string | null): void };
   }
 }
 
-function EmbeddedViewer({ car, brands }: { car: EmbeddedCar; brands: CarBrand[] }) {
+interface EmbeddedViewerProps {
+  car: EmbeddedCar;
+  brands: CarBrand[];
+  modifications?: CarModification[];
+}
+
+function EmbeddedViewer({ car, brands, modifications }: EmbeddedViewerProps) {
   const [look, setLook] = useState(() => lookOf(car));
   return (
     <CarViewer
       car={car}
       brands={brands}
+      modifications={modifications}
       look={look}
       onLookChange={(next) => {
         setLook(next);
@@ -38,9 +46,9 @@ function EmbeddedViewer({ car, brands }: { car: EmbeddedCar; brands: CarBrand[] 
 const root = createRoot(document.getElementById('root')!);
 
 /** La app Android abre esta página y llama a esta función con el coche (Car3dActivity). */
-window.openCar = (car, brands) =>
+window.openCar = (car, brands, modifications) =>
   root.render(
     <StrictMode>
-      <EmbeddedViewer car={car} brands={brands} />
+      <EmbeddedViewer car={car} brands={brands} modifications={modifications} />
     </StrictMode>,
   );

@@ -1492,26 +1492,29 @@ public class ScreensTest {
     }
 
     @Test
-    public void theCarOpensIn3dWithItsSavedLook() {
+    public void theCarOpensIn3dWithItsSavedLookAndItsModifications() {
         respond("GET /api/cars/7", 200, CAR.replace("\"notes\"", "\"color\":\"RED\",\"body\":\"ESTATE\",\"notes\""));
         respond("GET /api/car-models", 200,
                 "[{\"brand\":\"SEAT\",\"models\":[{\"name\":\"Ibiza\",\"body\":\"HATCHBACK\"}]}]");
+        respond("GET /api/cars/7/modifications", 200, "[{\"id\":3,\"projectId\":2,\"name\":\"Llantas\","
+                + "\"category\":\"WHEELS\",\"status\":\"PLANNED\",\"quantity\":4,\"plannedCost\":295}]");
         Activity car = open(CarActivity.class, new Intent().putExtra(CarActivity.EXTRA_ID, 7L));
         waitUntilListContains(car, "Stage 1");
         car.findViewById(R.id.open_3d).performClick();
 
         Activity screen = open(Car3dActivity.class, assertOpened(car, Car3dActivity.class));
         assertEquals("openCar({\"brand\":\"SEAT\",\"model\":\"Ibiza\",\"color\":\"RED\",\"body\":\"ESTATE\"},"
-                        + "[{\"brand\":\"SEAT\",\"models\":[{\"name\":\"Ibiza\",\"body\":\"HATCHBACK\"}]}])",
+                        + "[{\"brand\":\"SEAT\",\"models\":[{\"name\":\"Ibiza\",\"body\":\"HATCHBACK\"}]}],"
+                        + "[{\"name\":\"Llantas\",\"category\":\"WHEELS\",\"status\":\"PLANNED\"}])",
                 scriptOnceLoaded(screen));
     }
 
     @Test
-    public void withoutTheListOfModelsTheCarStillOpensIn3d() {
+    public void withoutModelsNorModificationsTheCarStillOpensIn3d() {
         Activity screen = open(Car3dActivity.class,
                 Car3dActivity.of(app, 7, new Car("SEAT", "Ibiza", 2004, "1.9 TDI", null, null)));
 
-        assertEquals("openCar({\"brand\":\"SEAT\",\"model\":\"Ibiza\"},[])", scriptOnceLoaded(screen));
+        assertEquals("openCar({\"brand\":\"SEAT\",\"model\":\"Ibiza\"},[],null)", scriptOnceLoaded(screen));
     }
 
     @Test

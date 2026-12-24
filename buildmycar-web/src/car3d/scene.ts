@@ -11,15 +11,17 @@ import {
   PlaneGeometry,
   PMREMGenerator,
   Scene,
-  Texture,
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { BodyType } from './bodies';
 import { createCar } from './car';
+import type { Kit } from './kit/kit';
+import { release } from './release';
 
 export interface CarView {
   setPaint(color: string): void;
+  setKit(kit: Kit): void;
   /** Gira la vista alrededor del coche, en radianes. */
   turn(angle: number): void;
   dispose(): void;
@@ -27,6 +29,7 @@ export interface CarView {
 
 interface ViewOptions {
   color: string;
+  kit: Kit;
   /** Sin giro automático. */
   still?: boolean;
   /** La página se desplaza con la rueda y con gestos verticales, así que el visor no los usa. */
@@ -34,7 +37,7 @@ interface ViewOptions {
 }
 
 /** Dibuja el coche en el lienzo y deja girarlo. Lanza un error si el dispositivo no admite WebGL. */
-export function showCar(canvas: HTMLCanvasElement, body: BodyType, { color, still, scrolls }: ViewOptions): CarView {
+export function showCar(canvas: HTMLCanvasElement, body: BodyType, { color, kit, still, scrolls }: ViewOptions): CarView {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -46,8 +49,9 @@ export function showCar(canvas: HTMLCanvasElement, body: BodyType, { color, stil
   sun.position.set(3, 6, 4);
   scene.add(sun);
 
-  const { car, paint, height, length } = createCar(body);
+  const { car, paint, fit, height, length } = createCar(body);
   paint.color.set(color);
+  fit(kit);
   scene.add(car, floorShadow());
 
   const camera = new PerspectiveCamera(28, 1, 0.1, 60);
@@ -97,6 +101,7 @@ export function showCar(canvas: HTMLCanvasElement, body: BodyType, { color, stil
 
   return {
     setPaint: (value) => paint.color.set(value),
+    setKit: fit,
     turn(angle) {
       controls.autoRotate = false;
       camera.position.applyAxisAngle(camera.up, angle);
@@ -105,14 +110,7 @@ export function showCar(canvas: HTMLCanvasElement, body: BodyType, { color, stil
       renderer.setAnimationLoop(null);
       observer.disconnect();
       controls.dispose();
-      scene.traverse((object) => {
-        if (!(object instanceof Mesh)) return;
-        object.geometry.dispose();
-        for (const value of Object.values(object.material)) {
-          if (value instanceof Texture) value.dispose();
-        }
-        object.material.dispose();
-      });
+      release(scene);
       environment.dispose();
       renderer.dispose();
     },
@@ -139,12 +137,7 @@ function studioLight(renderer: WebGLRenderer) {
   const generator = new PMREMGenerator(renderer);
   const texture = generator.fromScene(studio, 0.015).texture;
   generator.dispose();
-  studio.traverse((object) => {
-    if (object instanceof Mesh) {
-      object.geometry.dispose();
-      object.material.dispose();
-    }
-  });
+  release(studio);
   return texture;
 }
 

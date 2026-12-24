@@ -16,6 +16,10 @@ import com.buildmycar.app.R;
 import com.buildmycar.app.databinding.ActivityCar3dBinding;
 import com.buildmycar.app.garage.Car;
 import com.buildmycar.app.garage.CarBrand;
+import com.buildmycar.app.modification.Modification;
+import com.buildmycar.app.modification.ModificationCategory;
+import com.buildmycar.app.modification.ModificationStatus;
+import com.buildmycar.app.network.ApiResult;
 import com.buildmycar.app.session.SessionActivity;
 import com.buildmycar.app.ui.ApiViewModel;
 import com.buildmycar.app.ui.Screens;
@@ -37,11 +41,17 @@ public class Car3dActivity extends SessionActivity {
     private ActivityCar3dBinding binding;
     private Car3dViewModel model;
     private boolean pageReady;
-    @Nullable
-    private List<CarBrand> brands;
 
     /** Lo que la página necesita saber del coche. */
     private record PageCar(String brand, String model, @Nullable String color, @Nullable String body) {
+    }
+
+    /** Lo que la página necesita para poner cada pieza en el coche. */
+    private record PageModification(String name, ModificationCategory category, ModificationStatus status) {
+
+        static PageModification of(Modification modification) {
+            return new PageModification(modification.name(), modification.category(), modification.status());
+        }
     }
 
     public static Intent of(Context context, long id, Car car) {
@@ -68,14 +78,15 @@ public class Car3dActivity extends SessionActivity {
                         Snackbar.LENGTH_LONG).show();
             }
         });
-        model.brands.observe(this, result -> {
-            if (result.isLoading() || result.error() != null && closedByServer(result.error())) {
-                return;
-            }
-            // Si la lista falla, el coche se ve igual, con la carrocería por defecto.
-            brands = result.isSuccess() ? result.data() : List.of();
+        model.loadModifications(getIntent().getLongExtra(EXTRA_ID, 0));
+        model.brands.observe(this, this::onLoaded);
+        model.modifications.observe(this, this::onLoaded);
+    }
+
+    private void onLoaded(ApiResult<?> result) {
+        if (result.error() == null || !closedByServer(result.error())) {
             showCar();
-        });
+        }
     }
 
     /** La página solo sale de la propia app: sin red y sin poder ir a otra dirección. */
@@ -121,15 +132,22 @@ public class Car3dActivity extends SessionActivity {
     }
 
     private void showCar() {
-        if (!pageReady || brands == null) {
+        ApiResult<List<CarBrand>> brands = model.brands.getValue();
+        ApiResult<List<Modification>> modifications = model.modifications.getValue();
+        if (!pageReady || brands == null || brands.isLoading() || modifications == null || modifications.isLoading()) {
             return;
         }
+        // Si algo falla, el coche se ve igual: con la carrocería por defecto o sin sus modificaciones.
+        List<CarBrand> pageBrands = brands.isSuccess() ? brands.data() : List.of();
+        List<PageModification> pageModifications = modifications.isSuccess()
+                ? modifications.data().stream().map(PageModification::of).toList() : null;
         Gson gson = new Gson();
         CarLook look = model.lookOr(new CarLook(
                 getIntent().getStringExtra(EXTRA_COLOR), getIntent().getStringExtra(EXTRA_BODY)));
         PageCar car = new PageCar(getIntent().getStringExtra(EXTRA_BRAND), getIntent().getStringExtra(EXTRA_MODEL),
                 look.color(), look.body());
-        binding.page.evaluateJavascript("openCar(" + gson.toJson(car) + "," + gson.toJson(brands) + ")", null);
+        binding.page.evaluateJavascript("openCar(" + gson.toJson(car) + "," + gson.toJson(pageBrands) + ","
+                + gson.toJson(pageModifications) + ")", null);
     }
 
     @Override
