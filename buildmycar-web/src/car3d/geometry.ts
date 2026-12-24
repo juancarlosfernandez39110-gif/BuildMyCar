@@ -160,7 +160,8 @@ export function lowerBend({ spec, deck }: CarShape) {
     const nose = 0.2 * across + 0.22 * ((z - faceTop * 0.62) / faceTop) ** 2;
     const tail = 0.13 * across + 0.2 * ((z - deck(spec.length) * 0.72) / faceTop) ** 2;
     // El portón se inclina hacia la luna.
-    const hatch = (spec.design?.hatchLean ?? 0) * Math.max(0, (z - 0.76) / 0.25) ** 1.4;
+    const { hatchLean = 0, hatchFrom = 0 } = spec.design ?? {};
+    const hatch = hatchLean * Math.max(0, (z - hatchFrom) / 0.25) ** 1.4;
     return [s + front * nose - rear * (tail + hatch), y, z];
   };
 }
