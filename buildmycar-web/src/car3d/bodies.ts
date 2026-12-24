@@ -1,3 +1,5 @@
+import type { Design } from './design';
+
 /** Tipos de carrocería que sabe dibujar el visor. Son diseños propios: no copian ningún coche real. */
 export type BodyType =
   | 'HATCHBACK'
@@ -38,6 +40,8 @@ export interface BodySpec {
   softTop?: boolean;
   /** Caja de carga: principio y fin. */
   bed?: [from: number, to: number];
+  /** Rasgos de un modelo concreto. Sin él, los genéricos. */
+  design?: Design;
 }
 
 const SEDAN: BodySpec = {

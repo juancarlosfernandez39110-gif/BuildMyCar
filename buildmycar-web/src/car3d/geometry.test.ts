@@ -1,10 +1,10 @@
 import { type BufferGeometry, Vector3 } from 'three';
 import { expect, test } from 'vitest';
-import { BODIES, type BodyType } from './bodies';
 import { cabin, lowerBody } from './geometry';
+import { type DesignId, DESIGNS } from './models/designs';
 import { shapeOf } from './shape';
 
-const TYPES = Object.keys(BODIES) as BodyType[];
+const TYPES = Object.keys(DESIGNS) as DesignId[];
 
 /** Caras de la chapa, con su centro, la dirección hacia la que miran y la que dan sus normales. */
 function facesOf(geometry: BufferGeometry) {
@@ -20,7 +20,7 @@ function facesOf(geometry: BufferGeometry) {
 }
 
 test.each(TYPES)('la carrocería %s cabe en sus medidas y mira hacia fuera', (type) => {
-  const shape = shapeOf(BODIES[type]);
+  const shape = shapeOf(DESIGNS[type]);
   const { length, width } = shape.spec;
   const surfaces = [...lowerBody(shape).surfaces, ...cabin(shape)];
   for (const { view, geometry } of surfaces) {

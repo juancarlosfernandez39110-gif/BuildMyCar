@@ -12,18 +12,18 @@ import {
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { drawArtwork } from './artwork';
-import { BODIES, type BodyType } from './bodies';
 import { fitKit } from './kit/parts';
 import type { Kit } from './kit/kit';
 import { BLACK, GLOSS, STEEL } from './materials';
 import { release } from './release';
 import { cabin, lowerBody, type View, VIEWS } from './geometry';
+import { type DesignId, DESIGNS } from './models/designs';
 import { type CarShape, shapeOf } from './shape';
 
 
 /** Coche sin ruedas ni piezas, que pone `fit`: centrado y apoyado en el suelo, con el morro hacia +x. */
-export function createCar(type: BodyType) {
-  const shape = shapeOf(BODIES[type]);
+export function createCar(type: DesignId) {
+  const shape = shapeOf(DESIGNS[type]);
   const { spec } = shape;
   const car = new Group();
   const body = new Group();
@@ -46,6 +46,8 @@ export function createCar(type: BodyType) {
   body.add(new Mesh(lower.underside, BLACK));
 
   const pipes = [1, -1].map((side) => addDetails(body, shape, side, paint));
+
+  if (spec.design) body.add(...spec.design.details(shape, paint));
 
   let fitted: Object3D[] = [];
   /** Pone las piezas indicadas y quita las anteriores. */
@@ -88,11 +90,13 @@ function addDetails(car: Object3D, { spec, deck, roof, halfWidth }: CarShape, si
     car.add(mesh);
     return mesh;
   };
-  const mirrorAt = spec.windows.from + 0.16;
-  const mirror = place(new Mesh(new SphereGeometry(1, 32, 20), paint), mirrorAt, halfWidth(mirrorAt) + 0.09, deck(mirrorAt) + 0.09);
-  mirror.scale.set(0.075, 0.065, 0.115);
-  const arm = place(new Mesh(new RoundedBoxGeometry(0.06, 0.03, 0.16, 2, 0.012), GLOSS), mirrorAt, halfWidth(mirrorAt) - 0.01, deck(mirrorAt) + 0.035);
-  arm.rotation.x = side * 0.25;
+  if (!spec.design) {
+    const at = spec.windows.from + 0.16;
+    const mirror = place(new Mesh(new SphereGeometry(1, 32, 20), paint), at, halfWidth(at) + 0.09, deck(at) + 0.09);
+    mirror.scale.set(0.075, 0.065, 0.115);
+    const arm = place(new Mesh(new RoundedBoxGeometry(0.06, 0.03, 0.16, 2, 0.012), GLOSS), at, halfWidth(at) - 0.01, deck(at) + 0.035);
+    arm.rotation.x = side * 0.25;
+  }
 
   for (const door of spec.doors.slice(1)) {
     const at = door - 0.16;

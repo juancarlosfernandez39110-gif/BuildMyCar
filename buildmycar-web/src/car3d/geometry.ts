@@ -1,4 +1,5 @@
 import { BufferAttribute, BufferGeometry, Vector3 } from 'three';
+import type { BodySpec } from './bodies';
 import type { CarShape } from './shape';
 
 /** Desde dónde se proyecta el dibujo (ventanas, faros, juntas) sobre cada cara. */
@@ -93,7 +94,7 @@ const SIDE_ROWS = 22;
 const EDGE_ROWS = 9;
 const TOP_ROWS = 12;
 
-/** Perfil del lateral según la altura (0 abajo, 1 en el hombro): bajos remetidos y una línea marcada en la puerta. */
+/** Perfil del lateral según la altura (0 abajo, 1 en el hombro): bajos remetidos y una línea suave en la puerta. */
 function sideProfile(h: number) {
   const tuck = 0.2 * Math.max(0, 0.42 - h) ** 1.5;
   const crease = 0.007 * Math.exp(-(((h - 0.8) / 0.06) ** 2));
@@ -103,7 +104,10 @@ function sideProfile(h: number) {
 
 function bodyStations({ spec, archRadius }: CarShape) {
   const stations = [
-    ...range(150).map((t) => t * spec.length),
+    // Sobre las ruedas ya hay otras secciones: mezclarlas deja ondas en los reflejos.
+    ...range(150)
+      .map((t) => t * spec.length)
+      .filter((s) => spec.axles.every((axle) => Math.abs(s - axle) > archRadius)),
     ...range(12).flatMap((t) => {
       const near = 0.09 * (1 - Math.cos((t * Math.PI) / 2));
       return [near, spec.length - near];
@@ -116,14 +120,33 @@ function bodyStations({ spec, archRadius }: CarShape) {
 /** Alto del canto redondeado entre el lateral y el capó. */
 const SHOULDER = 0.075;
 
+/** Alto del canto a lo largo del coche: algunos diseños lo afinan en el morro. */
+export function edgeOf({ design }: BodySpec, s: number) {
+  return design?.edge(s) ?? SHOULDER;
+}
+
 /** Media anchura del lateral a una altura, con los pasos de rueda algo marcados. */
-export function sideWidth({ spec, deck, halfWidth, archRadius }: CarShape, s: number, z: number, shoulder = deck(s) - SHOULDER) {
-  let y = halfWidth(s) * sideProfile((z - spec.sill) / (shoulder - spec.sill));
+export function sideWidth({ spec, deck, halfWidth, archRadius }: CarShape, s: number, z: number, shoulder = deck(s) - edgeOf(spec, s)) {
+  const profile = spec.design?.sideProfile ?? sideProfile;
+  let y = halfWidth(s) * profile((z - spec.sill) / (shoulder - spec.sill));
   for (const axle of spec.axles) {
     const d = Math.hypot(s - axle, z - spec.wheelRadius) - archRadius;
     y += 0.018 * Math.exp(-((Math.max(0, d) / 0.07) ** 2));
   }
   return y;
+}
+
+/** Alturas de las filas del lateral. Si el diseño tiene una arista, hay una fila justo en ella para que quede nítida. */
+function sideHeights({ spec }: CarShape, low: number, shoulder: number) {
+  const { design } = spec;
+  if (!design) return range(SIDE_ROWS).map((t) => low + (shoulder - low) * t);
+  const crease = spec.sill + (shoulder - spec.sill) * design.crease;
+  const above = 5;
+  const below = SIDE_ROWS - above - 1;
+  return [
+    ...range(below).map((t) => low + (crease - 0.007 - low) * t),
+    ...range(above).map((t) => crease + (shoulder - crease) * t),
+  ];
 }
 
 /** Curva el morro y la zaga de la parte baja. */
@@ -149,20 +172,20 @@ export function lowerBody(shape: CarShape) {
     const drop = toEnd < radius ? radius - Math.sqrt(radius ** 2 - (radius - toEnd) ** 2) : 0;
     const top = deck(s) - drop;
     const low = bottom(s);
-    const edge = SHOULDER;
+    const edge = edgeOf(spec, s);
+    const inset = edge * 1.73;
     const shoulder = top - edge;
     const row: P[] = [];
     const widthAt = (z: number) => sideWidth(shape, s, z, shoulder);
-    for (const t of range(SIDE_ROWS)) {
-      const z = low + (shoulder - low) * t;
+    for (const z of sideHeights(shape, low, shoulder)) {
       row.push([s, widthAt(z), z]);
     }
     const start = widthAt(shoulder);
     for (const t of range(EDGE_ROWS).slice(1)) {
       const angle = (t * Math.PI) / 2;
-      row.push([s, start - 0.13 * (1 - Math.cos(angle)), shoulder + edge * Math.sin(angle) * 0.82]);
+      row.push([s, start - inset * (1 - Math.cos(angle)), shoulder + edge * Math.sin(angle) * 0.82]);
     }
-    const inner = start - 0.13;
+    const inner = start - inset;
     for (const t of range(TOP_ROWS).slice(1)) {
       row.push([s, inner * (1 - t), shoulder + edge * (0.82 + 0.18 * Math.sin((t * Math.PI) / 2)) + 0.012 * (1 - (1 - t) ** 2)]);
     }
