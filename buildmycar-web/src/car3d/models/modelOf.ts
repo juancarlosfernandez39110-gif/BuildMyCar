@@ -8,7 +8,7 @@ interface CarModel {
   /** Carrocería que representa el dibujo: con otra se ve la genérica. */
   body: BodyType;
   /** Otras versiones o generaciones con el mismo nombre. */
-  except: RegExp;
+  except?: RegExp;
   /** Cómo se explica al usuario. */
   label: string;
 }
@@ -40,12 +40,33 @@ export const MODELS = {
     except: or(NOT_SEDAN, /\b(e(21|30|36|46|9[0-3])|f3[14]|g2[01])\b/),
     label: 'BMW Serie 3 berlina de 2011 a 2018',
   },
+  DACIA_DUSTER: {
+    brand: 'dacia',
+    model: /^duster\b/,
+    body: 'SUV',
+    except: otherThan('duster', 2, 'ii'),
+    label: 'Dacia Duster de 2018 a 2023',
+  },
   FORD_FOCUS: {
     brand: 'ford',
     model: /^focus\b(?! c max)/,
     body: 'HATCHBACK',
     except: or(NOT_HATCHBACK, otherThan('focus', 3, 'iii')),
     label: 'Ford Focus de 2014 a 2018',
+  },
+  HYUNDAI_TUCSON: {
+    brand: 'hyundai',
+    model: /^tucson\b/,
+    body: 'SUV',
+    except: /\b(jm|lm|tl)\b/,
+    label: 'Hyundai Tucson de 2020 en adelante',
+  },
+  KIA_SPORTAGE: {
+    brand: 'kia',
+    model: /^sportage\b/,
+    body: 'SUV',
+    except: otherThan('sportage', 5, 'v'),
+    label: 'Kia Sportage de 2021 en adelante',
   },
   MERCEDES_CLASE_A: {
     brand: 'mercedes',
@@ -61,12 +82,45 @@ export const MODELS = {
     except: or(NOT_SEDAN, /\bw20[2346]\b/),
     label: 'Mercedes-Benz Clase C berlina de 2014 a 2021',
   },
+  NISSAN_QASHQAI: {
+    brand: 'nissan',
+    model: /^qashqai\b(?! 2\b)/,
+    body: 'SUV',
+    except: /\b(j10|j12|e power)\b/,
+    label: 'Nissan Qashqai de 2014 a 2021',
+  },
+  PEUGEOT_3008: {
+    brand: 'peugeot',
+    model: /^3008\b/,
+    body: 'SUV',
+    except: otherThan('3008', 2, 'ii'),
+    label: 'Peugeot 3008 de 2016 a 2023',
+  },
+  RENAULT_CAPTUR: {
+    brand: 'renault',
+    model: /^captur\b/,
+    body: 'SUV',
+    except: otherThan('captur', 2, 'ii'),
+    label: 'Renault Captur de 2019 en adelante',
+  },
   RENAULT_MEGANE: {
     brand: 'renault',
     model: /^megane\b(?! e tech)/,
     body: 'HATCHBACK',
     except: or(NOT_HATCHBACK, otherThan('megane', 4, 'iv')),
     label: 'Renault Mégane de 2016 a 2023',
+  },
+  SEAT_ARONA: {
+    brand: 'seat',
+    model: /^arona\b/,
+    body: 'SUV',
+    label: 'SEAT Arona de 2017 en adelante',
+  },
+  SEAT_ATECA: {
+    brand: 'seat',
+    model: /^ateca\b/,
+    body: 'SUV',
+    label: 'SEAT Ateca de 2016 en adelante',
   },
   SEAT_IBIZA: {
     brand: 'seat',
@@ -96,6 +150,20 @@ export const MODELS = {
     except: or(NOT_HATCHBACK, /\b(6[nrc]|9n)\b/, otherThan('polo', 6, 'vi')),
     label: 'Volkswagen Polo de 2017 en adelante',
   },
+  VOLKSWAGEN_TIGUAN: {
+    brand: 'volkswagen',
+    model: /^tiguan\b/,
+    body: 'SUV',
+    except: or(/\ballspace\b/, otherThan('tiguan', 2, 'ii')),
+    label: 'Volkswagen Tiguan de 2016 a 2024',
+  },
+  VOLKSWAGEN_T_ROC: {
+    brand: 'volkswagen',
+    model: /^t ?roc\b/,
+    body: 'SUV',
+    except: /\bcabrio\w*\b/,
+    label: 'Volkswagen T-Roc de 2017 a 2025',
+  },
 } satisfies Record<string, CarModel>;
 
 export type ModelId = keyof typeof MODELS;
@@ -106,7 +174,7 @@ export function designOf(car: { brand: string; model: string }, body: BodyType):
   const [brand, name] = [plain(car.brand), plain(car.model)];
   const found = (Object.keys(MODELS) as ModelId[]).find((id) => {
     const model: CarModel = MODELS[id];
-    return model.body === body && brand.split(' ')[0] === model.brand && model.model.test(name) && !model.except.test(name);
+    return model.body === body && brand.split(' ')[0] === model.brand && model.model.test(name) && !model.except?.test(name);
   });
   return found ?? body;
 }

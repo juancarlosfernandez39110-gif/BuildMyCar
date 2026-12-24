@@ -13,6 +13,8 @@ export interface Design {
   edge: (s: number) => number;
   /** Cuánto se adelanta la zaga por arriba, en metros. */
   hatchLean: number;
+  /** Altura desde la que empieza a adelantarse. */
+  hatchFrom: number;
   /** Media anchura relativa del lateral según la altura (0 a 1). */
   sideProfile: (h: number) => number;
   artwork: Record<View, Painter>;

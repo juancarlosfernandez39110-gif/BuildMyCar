@@ -69,6 +69,8 @@ export interface Style {
   clamshell?: boolean;
   /** Tapa de maletero de tres volúmenes. */
   boot?: boolean;
+  /** Techo de otro color. */
+  roof?: string;
   headlight: Lamp;
   taillight: Lamp;
   grille: Grille[];
@@ -87,7 +89,7 @@ type Paint = (points: Point[]) => void;
 
 /** Coche con sus medidas y sus rasgos. */
 export function styledCar(measures: Omit<BodySpec, 'design'>, style: Style): BodySpec {
-  return { ...measures, design: designOf(style, measures.length) };
+  return { ...measures, design: designOf(style, measures) };
 }
 
 /** Lente de un proyector, casi cuadrada. */
@@ -119,13 +121,14 @@ export function chrome(width: number, ...points: Point[]): Mark {
   return { points, color: CHROME, width };
 }
 
-function designOf(style: Style, length: number): Design {
+function designOf(style: Style, { length, deck }: Omit<BodySpec, 'design'>): Design {
   // El canto se afina en el morro y, si no hay maletero, también en la zaga, para que los faros quepan en la chapa.
   const tail: Point[] = style.boot ? [[length, 0.075]] : [[length - 0.7, 0.075], [length - 0.12, 0.04], [length, 0.035]];
   return {
     crease: style.crease.at,
     edge: smoothCurve([[0, 0.03], [0.15, 0.036], [0.7, 0.075], ...tail]),
     hatchLean: style.boot ? 0 : 0.085,
+    hatchFrom: Math.max(0.76, deck[deck.length - 1]![1] - 0.26),
     sideProfile: sideProfile(style.crease),
     artwork: { side: side(style), top: top(style), front: front(style), rear: rear(style) },
     pixelsPerMetre: { side: 640, front: 900, rear: 900 },
@@ -194,7 +197,15 @@ function side(style: Style) {
   return (shape: CarShape, color: Board, light: Board) => {
     const { spec, deck, roof, bottom } = shape;
     const { length } = spec;
-    color.shape([...between(0, length, 300).map((s): Point => [s, bottom(s) + 0.035]), [length, 0], [0, 0]], TRIM, 0.001);
+    // Bajos y, en los todocaminos, protecciones de plástico que rodean también las ruedas.
+    const guard = spec.cladding ? 0.11 : 0.035;
+    color.shape([...between(0, length, 300).map((s): Point => [s, bottom(s) + guard]), [length, 0], [0, 0]], TRIM, 0.001);
+    if (spec.cladding) {
+      const radius = shape.archRadius + 0.05;
+      for (const axle of spec.axles) {
+        color.shape(between(0, 2 * Math.PI, 60).map((t): Point => [axle + radius * Math.cos(t), spec.wheelRadius + radius * Math.sin(t)]), TRIM, 0.002);
+      }
+    }
 
     const { from, to, pillars } = spec.windows;
     const { top, rise } = style.windowEnd;
@@ -202,6 +213,11 @@ function side(style: Style) {
     const roofLine = (s: number) => roof(s) - 0.075;
     const high = (s: number) =>
       s < top ? roofLine(s) : roofLine(top) + ((deck(to) + 0.022 + rise - roofLine(top)) * (s - top)) / (to - top);
+    if (style.roof) {
+      // Llega hasta el portón y deja del color del coche solo los montantes delanteros.
+      const edge = (s: number) => (s < to ? Math.max(high(s), low(s)) : deck(s) + 0.022 + rise);
+      color.shape(region(edge, (s) => roof(s) + 0.05, spec.glass[0], shape.roofTo), style.roof, 0.004);
+    }
     const glass = region(low, (s) => Math.max(high(s), low(s)), from, to);
     if (style.chromeWindows) color.shape(glass, CHROME, 0.05);
     color.shape(glass, TRIM, style.chromeWindows ? 0.026 : 0.045);
@@ -210,21 +226,23 @@ function side(style: Style) {
     color.line([[middle, low(middle)], [middle + 0.05, high(middle + 0.05)]], '#101114', 0.075);
     color.line([[last, low(last)], [last - 0.015, high(last - 0.015)]], '#101114', 0.03);
 
-    const sill = spec.sill + 0.075;
+    const sill = spec.sill + guard + 0.04;
+    // Las juntas suben con la carrocería.
+    const lift = Math.max(0, deck(length / 2) - 0.97);
     const crease = (s: number) => creaseHeight(shape, s, style.crease.at);
     const arch = spec.wheelRadius + shape.archRadius * 0.72;
     const [first, second, third] = spec.doors as [number, number, number];
     const seam = (points: Point[], width = 0.008) => color.line(points, SEAM, width);
-    seam([[first + 0.05, deck(first)], [first, crease(first)], [first, 0.6], [first - 0.015, sill]]);
-    seam([[second, deck(second)], [second, 0.6], [second - 0.01, sill]]);
+    seam([[first + 0.05, deck(first)], [first, crease(first)], [first, 0.6 + lift], [first - 0.015, sill]]);
+    seam([[second, deck(second)], [second, 0.6 + lift], [second - 0.01, sill]]);
     const doorEnd = Math.min(to - 0.02, third + 0.32);
-    seam([[doorEnd, deck(doorEnd)], [third + 0.17, 0.88], [third + 0.07, 0.76], [third - 0.08, arch]]);
+    seam([[doorEnd, deck(doorEnd)], [third + 0.17, 0.88 + lift], [third + 0.07, 0.76 + lift], [third - 0.08, arch]]);
     seam([[first, sill], [spec.axles[1] - shape.archRadius - 0.03, sill]]);
     const lampEnd = style.headlight.side.high[style.headlight.side.high.length - 1]![0];
     if (style.clamshell) seam(between(lampEnd - 0.05, first, 30).map((s): Point => [s, crease(s) + 0.004]));
     // Uniones de los paragolpes.
-    seam([[0.42, 0.72], [0.47, 0.6], [spec.axles[0] - shape.archRadius - 0.01, 0.5]], 0.006);
-    seam([[length - 0.3, 0.83], [length - 0.36, 0.66], [spec.axles[1] + shape.archRadius + 0.01, 0.56]], 0.006);
+    seam([[0.42, 0.72 + lift], [0.47, 0.6 + lift], [spec.axles[0] - shape.archRadius - 0.01, 0.5 + lift]], 0.006);
+    seam([[length - 0.3, 0.83 + lift], [length - 0.36, 0.66 + lift], [spec.axles[1] + shape.archRadius + 0.01, 0.56 + lift]], 0.006);
 
     const { headlight, taillight } = style;
     const flip = (points: Point[], paint: Paint) => paint(points.map(([s, z]): Point => [length - s, z]));
@@ -237,6 +255,10 @@ function side(style: Style) {
 function top(style: Style) {
   return ({ spec, roofFrom, roofTo }: CarShape, color: Board) => {
     const middle = spec.width / 2;
+    if (style.roof) {
+      const [from, to] = spec.glass;
+      color.shape([[from, middle - 0.72], [to + 0.1, middle - 0.72], [to + 0.1, middle + 0.72], [from, middle + 0.72]], style.roof, 0.002);
+    }
     for (const sign of [1, -1]) {
       if (!style.clamshell) {
         color.line([[0.16, middle + sign * 0.6], [0.6, middle + sign * 0.7], [roofFrom + 0.25, middle + sign * 0.74]], SEAM, 0.008);
@@ -251,8 +273,9 @@ function front(style: Style) {
     const { spec, deck, roof } = shape;
     const middle = spec.width / 2;
     const both = (points: Point[], paint: Paint) => mirrored(points, middle).forEach(paint);
+    const low = spec.sill + (spec.cladding ? 0.13 : 0.06);
     windowAcross(shape, color, deck(shape.roofFrom + 0.2) - 0.05, roof(spec.glass[0]) - 0.02);
-    color.shape([[0, 0], [spec.width, 0], [spec.width, spec.sill + 0.06], [0, spec.sill + 0.06]], TRIM, 0.004);
+    color.shape([[0, 0], [spec.width, 0], [spec.width, low], [0, low]], TRIM, 0.004);
     drawLamp(style.headlight.front, style.headlight.strips, LENS, DAYLIGHT, color, light, both);
     for (const { outline, split } of style.grille) {
       const [right, left] = mirrored(outline, middle) as [Point[], Point[]];
@@ -268,6 +291,10 @@ function rear(style: Style) {
     const { spec, deck, roof } = shape;
     const middle = spec.width / 2;
     const both = (points: Point[], paint: Paint) => mirrored(points, middle).forEach(paint);
+    if (style.roof) {
+      const belt = deck(shape.roofTo) + 0.022 + style.windowEnd.rise;
+      color.shape([[0, belt], [0, shape.height], [spec.width, shape.height], [spec.width, belt]], style.roof, 0.004);
+    }
     windowAcross(shape, color, deck(shape.roofTo) + 0.04, roof(spec.glass[1]) - 0.03);
 
     both(style.lid, (points) => color.line(points, SEAM, 0.008));
@@ -281,7 +308,7 @@ function rear(style: Style) {
       'rgba(0, 0, 0, 0.45)',
       0.02,
     );
-    const low = spec.sill + 0.07;
+    const low = spec.sill + (spec.cladding ? 0.14 : 0.07);
     color.shape(
       [[0, 0], [spec.width, 0], [spec.width, low], [middle + 0.72, low + 0.01], [middle + 0.64, low + 0.1], [middle - 0.64, low + 0.1], [middle - 0.72, low + 0.01], [0, low]],
       TRIM,
