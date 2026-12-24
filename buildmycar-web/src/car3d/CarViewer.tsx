@@ -6,6 +6,7 @@ import './car3d.css';
 import { type CarModification, type FitStage, fitted } from './kit/kit';
 import { KitControls } from './kit/KitControls';
 import { type CarColor, COLORS, type Look } from './look';
+import { designOf, type ModelId, MODELS } from './models/modelOf';
 import type { CarView } from './scene';
 
 const BODY_NAMES: Record<BodyType, string> = {
@@ -39,6 +40,7 @@ export function CarViewer({ car, brands, modifications, look, onLookChange, erro
   const view = useRef<CarView>(undefined);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const body = look.body ?? bodyOf(car, brands);
+  const design = designOf(car, body);
   const { paint } = COLORS[look.color];
   const [stage, setStage] = useState<FitStage>('PLANNED');
   const shown = useMemo(() => fitted(modifications ?? [], stage), [modifications, stage]);
@@ -55,7 +57,7 @@ export function CarViewer({ car, brands, modifications, look, onLookChange, erro
     import('./scene')
       .then(({ showCar }) => {
         if (!current || !canvas.current) return;
-        view.current = showCar(canvas.current, body, {
+        view.current = showCar(canvas.current, design, {
           color: currentPaint.current,
           kit: currentKit.current,
           scrolls,
@@ -69,7 +71,7 @@ export function CarViewer({ car, brands, modifications, look, onLookChange, erro
       view.current?.dispose();
       view.current = undefined;
     };
-  }, [body, scrolls]);
+  }, [design, scrolls]);
 
   useEffect(() => view.current?.setPaint(paint), [paint]);
   useEffect(() => view.current?.setKit(kit), [kit]);
@@ -78,7 +80,7 @@ export function CarViewer({ car, brands, modifications, look, onLookChange, erro
     <div className="car3d">
       <div className={scrolls ? 'car3d-stage cover' : 'car3d-stage'}>
         <canvas
-          key={body}
+          key={design}
           ref={canvas}
           tabIndex={0}
           role="img"
@@ -127,9 +129,11 @@ export function CarViewer({ car, brands, modifications, look, onLookChange, erro
           </p>
         )}
         <p>
-          Es un modelo orientativo según la carrocería, no una copia exacta de tu coche.
+          {design in MODELS
+            ? `Es un dibujo propio y sin logotipos del ${MODELS[design as ModelId].label}, no una copia exacta.`
+            : 'Es un modelo orientativo según la carrocería, no una copia exacta de tu coche.'}
           {shown.visible.length > 0 &&
-            ' Las piezas también son genéricas: se reconocen por su nombre y su categoría, sin copiar una marca ni un modelo.'}
+            ' Las piezas son genéricas: se reconocen por su nombre y su categoría, sin copiar una marca ni un modelo.'}
         </p>
       </div>
     </div>

@@ -3,11 +3,13 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 import { car, fakeApi, modification, open, reply, totals } from '../test/fakeApi';
 import { bodyOf } from './bodyOf';
+import { designOf } from './models/modelOf';
 
 const scene = vi.hoisted(() => ({ showCar: vi.fn() }));
 vi.mock('./scene', () => scene);
 
 const brands = [
+  { brand: 'Audi', models: [{ name: 'A4', body: 'SEDAN' }, { name: 'A4 Allroad', body: 'ESTATE' }] },
   { brand: 'BMW', models: [{ name: '325i E30', body: 'COUPE' }] },
   { brand: 'Citroën', models: [{ name: 'C4', body: 'HATCHBACK' }, { name: 'C4 Cactus', body: 'SUV' }] },
 ];
@@ -39,6 +41,23 @@ test('reconoce el modelo aunque se escriba de otra forma', () => {
   expect(bodyOf({ brand: 'Citroën', model: 'C45' }, brands)).toBe('SEDAN');
   expect(bodyOf({ brand: 'BMW', model: '325iE30' }, brands)).toBe('COUPE');
   expect(bodyOf({ brand: 'Otra', model: 'C4' }, brands)).toBe('SEDAN');
+});
+
+test('el Audi A4 berlina tiene su propio dibujo, y sus otras versiones no', () => {
+  expect(designOf({ brand: 'audi', model: 'A4 2.0 TDI' }, 'SEDAN')).toBe('AUDI_A4');
+  expect(designOf({ brand: 'Audi', model: 'A4' }, 'ESTATE')).toBe('ESTATE');
+  expect(designOf({ brand: 'Audi', model: 'A4 Avant' }, 'SEDAN')).toBe('SEDAN');
+  expect(designOf({ brand: 'Audi', model: 'A45' }, 'SEDAN')).toBe('SEDAN');
+  expect(designOf({ brand: 'Otra', model: 'A4' }, 'SEDAN')).toBe('SEDAN');
+});
+
+test('un Audi A4 se ve con su dibujo, y al elegir otra carrocería, con la genérica', async () => {
+  openCar({ 'GET /cars/1': { ...car, brand: 'Audi', model: 'A4' }, 'PUT /cars/1/look': car });
+  await waitFor(() => expect(shown()).toEqual(['AUDI_A4']));
+  screen.getByText(/sin logotipos del Audi A4 berlina de 2016 a 2024/);
+  await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Carrocería' }), 'Familiar');
+  await waitFor(() => expect(shown()).toEqual(['AUDI_A4', 'ESTATE']));
+  screen.getByText(/modelo orientativo según la carrocería/);
 });
 
 test('un coche sin foto se ve en 3D, y el color y la carrocería se guardan en la cuenta', async () => {

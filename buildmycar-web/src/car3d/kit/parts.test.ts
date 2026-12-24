@@ -1,11 +1,11 @@
 import { Box3, BufferGeometry, Mesh, Vector3 } from 'three';
 import { expect, test } from 'vitest';
-import { BODIES, type BodyType } from '../bodies';
+import { type DesignId, DESIGNS } from '../models/designs';
 import { shapeOf } from '../shape';
 import type { Kit } from './kit';
 import { fitKit } from './parts';
 
-const TYPES = Object.keys(BODIES) as BodyType[];
+const TYPES = Object.keys(DESIGNS) as DesignId[];
 const PIECES: Kit[] = [
   { splitter: true }, { skirts: true }, { diffuser: true }, { arches: true }, { spoiler: 'LIP' }, { spoiler: 'WING' },
 ];
@@ -20,7 +20,7 @@ function volume(geometry: BufferGeometry) {
 }
 
 test.each(TYPES)('las piezas encajan en la carrocería %s', (type) => {
-  const shape = shapeOf(BODIES[type]);
+  const shape = shapeOf(DESIGNS[type]);
   const { length, width } = shape.spec;
   for (const kit of PIECES) {
     const name = JSON.stringify(kit);
@@ -38,7 +38,7 @@ test.each(TYPES)('las piezas encajan en la carrocería %s', (type) => {
 });
 
 test('sin piezas solo hay cuatro ruedas de serie', () => {
-  const { wheels, parts } = fitKit(shapeOf(BODIES.SEDAN), {});
+  const { wheels, parts } = fitKit(shapeOf(DESIGNS.SEDAN), {});
   expect(wheels.children).toHaveLength(4);
   expect(parts.children).toHaveLength(0);
 });

@@ -14,9 +14,9 @@ import {
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import type { BodyType } from './bodies';
 import { createCar } from './car';
 import type { Kit } from './kit/kit';
+import type { DesignId } from './models/modelOf';
 import { release } from './release';
 
 export interface CarView {
@@ -37,7 +37,7 @@ interface ViewOptions {
 }
 
 /** Dibuja el coche en el lienzo y deja girarlo. Lanza un error si el dispositivo no admite WebGL. */
-export function showCar(canvas: HTMLCanvasElement, body: BodyType, { color, kit, still, scrolls }: ViewOptions): CarView {
+export function showCar(canvas: HTMLCanvasElement, design: DesignId, { color, kit, still, scrolls }: ViewOptions): CarView {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -49,7 +49,7 @@ export function showCar(canvas: HTMLCanvasElement, body: BodyType, { color, kit,
   sun.position.set(3, 6, 4);
   scene.add(sun);
 
-  const { car, paint, fit, height, length } = createCar(body);
+  const { car, paint, fit, height, length } = createCar(design);
   paint.color.set(color);
   fit(kit);
   scene.add(car, floorShadow());

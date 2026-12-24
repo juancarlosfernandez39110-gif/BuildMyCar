@@ -3,9 +3,9 @@ import type { Point } from './bodies';
 import { CANVAS_HEIGHT, type View } from './geometry';
 import type { CarShape } from './shape';
 
-const GLASS = '#07090c';
-const TRIM = '#0c0c0e';
-const SEAM = 'rgba(0, 0, 0, 0.9)';
+export const GLASS = '#07090c';
+export const TRIM = '#0c0c0e';
+export const SEAM = 'rgba(0, 0, 0, 0.9)';
 const MATTE = '#00c000';
 const GLOSSY = '#003000';
 const PIXELS_PER_METRE = 440;
@@ -19,21 +19,21 @@ export interface Artwork {
 }
 
 /** Lienzo en metros: x a lo largo o a lo ancho, y hacia arriba. */
-class Board {
+export class Board {
   readonly canvas = document.createElement('canvas');
   readonly context: CanvasRenderingContext2D;
   /** Lienzo que repite cada trazo con su brillo. */
   roughness?: Board;
-  constructor(width: number, height: number, background?: string) {
-    this.canvas.width = Math.round(width * PIXELS_PER_METRE);
-    this.canvas.height = Math.round(height * PIXELS_PER_METRE);
+  constructor(width: number, height: number, scale: number, background?: string) {
+    this.canvas.width = Math.round(width * scale);
+    this.canvas.height = Math.round(height * scale);
     const context = this.canvas.getContext('2d');
     if (!context) throw new Error('El navegador no permite dibujar');
     if (background) {
       context.fillStyle = background;
       context.fillRect(0, 0, this.canvas.width, this.canvas.height);
     }
-    context.setTransform(PIXELS_PER_METRE, 0, 0, -PIXELS_PER_METRE, 0, this.canvas.height);
+    context.setTransform(scale, 0, 0, -scale, 0, this.canvas.height);
     context.lineJoin = 'round';
     context.lineCap = 'round';
     this.context = context;
@@ -79,7 +79,7 @@ function lamps({ spec, deck }: CarShape) {
   return { front, rear };
 }
 
-function between(from: number, to: number, count = 40) {
+export function between(from: number, to: number, count = 40) {
   return Array.from({ length: count + 1 }, (_, i) => from + ((to - from) * i) / count);
 }
 
@@ -87,11 +87,13 @@ export function drawArtwork(shape: CarShape, view: View): Artwork {
   const { spec, height } = shape;
   const across = view === 'side' || view === 'top' ? spec.length : spec.width;
   const tall = view === 'top' ? spec.width : height * CANVAS_HEIGHT;
-  const color = new Board(across, tall);
-  const light = new Board(across, tall, '#000');
-  const roughness = new Board(across, tall, MATTE);
+  const { design } = spec;
+  const scale = design?.pixelsPerMetre[view] ?? PIXELS_PER_METRE;
+  const color = new Board(across, tall, scale);
+  const light = new Board(across, tall, scale, '#000');
+  const roughness = new Board(across, tall, scale, MATTE);
   color.roughness = roughness;
-  ({ side, top, front, rear })[view](shape, color, light);
+  (design?.artwork ?? { side, top, front, rear })[view](shape, color, light);
   return { color: color.texture(), light: light.texture(), roughness: roughness.texture(false) };
 }
 
@@ -161,7 +163,7 @@ function top(shape: CarShape, color: Board) {
 }
 
 /** Refleja una forma respecto al centro del coche. */
-function mirrored(points: Point[], middle: number): Point[][] {
+export function mirrored(points: Point[], middle: number): Point[][] {
   return [1, -1].map((sign) => points.map(([y, z]): Point => [middle + sign * y, z]));
 }
 
@@ -218,7 +220,7 @@ function rear(shape: CarShape, color: Board, light: Board) {
 }
 
 /** Luna delantera o trasera, con el marco negro. */
-function windowAcross({ spec, height }: CarShape, color: Board, low: number, high: number) {
+export function windowAcross({ spec, height }: CarShape, color: Board, low: number, high: number) {
   const middle = spec.width / 2;
   const widthAt = (z: number) => middle - 0.21 - (z - low) * spec.lean * (height > 1.6 ? 0.8 : 0.95);
   const points: Point[] = [
@@ -231,6 +233,6 @@ function windowAcross({ spec, height }: CarShape, color: Board, low: number, hig
 }
 
 /** Matrícula en blanco. */
-function plate(color: Board, middle: number, z: number) {
+export function plate(color: Board, middle: number, z: number) {
   color.shape([[middle - 0.24, z - 0.045], [middle - 0.24, z + 0.045], [middle + 0.24, z + 0.045], [middle + 0.24, z - 0.045]], '#d9d9dc', 0.012);
 }
