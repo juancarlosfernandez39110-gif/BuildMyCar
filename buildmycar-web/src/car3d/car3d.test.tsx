@@ -43,12 +43,31 @@ test('reconoce el modelo aunque se escriba de otra forma', () => {
   expect(bodyOf({ brand: 'Otra', model: 'C4' }, brands)).toBe('SEDAN');
 });
 
-test('el Audi A4 berlina tiene su propio dibujo, y sus otras versiones no', () => {
-  expect(designOf({ brand: 'audi', model: 'A4 2.0 TDI' }, 'SEDAN')).toBe('AUDI_A4');
-  expect(designOf({ brand: 'Audi', model: 'A4' }, 'ESTATE')).toBe('ESTATE');
-  expect(designOf({ brand: 'Audi', model: 'A4 Avant' }, 'SEDAN')).toBe('SEDAN');
-  expect(designOf({ brand: 'Audi', model: 'A45' }, 'SEDAN')).toBe('SEDAN');
-  expect(designOf({ brand: 'Otra', model: 'A4' }, 'SEDAN')).toBe('SEDAN');
+test.each([
+  ['audi', 'A4 2.0 TDI', 'SEDAN', 'AUDI_A4'],
+  ['Audi', 'A4', 'ESTATE', 'ESTATE'],
+  ['Audi', 'A4 Avant', 'SEDAN', 'SEDAN'],
+  ['Audi', 'A45', 'SEDAN', 'SEDAN'],
+  ['Otra', 'A4', 'SEDAN', 'SEDAN'],
+  ['BMW', 'Serie 3', 'SEDAN', 'BMW_SERIE_3'],
+  ['BMW', '320d', 'SEDAN', 'BMW_SERIE_3'],
+  ['BMW', '325i E30', 'SEDAN', 'SEDAN'],
+  ['Mercedes-Benz', 'Clase C', 'SEDAN', 'MERCEDES_CLASE_C'],
+  ['Mercedes', 'A200', 'HATCHBACK', 'MERCEDES_CLASE_A'],
+  ['Renault', 'Mégane', 'HATCHBACK', 'RENAULT_MEGANE'],
+  ['Renault', 'Mégane E-Tech', 'HATCHBACK', 'HATCHBACK'],
+  ['Volkswagen', 'Golf 1.6 TDI', 'HATCHBACK', 'VOLKSWAGEN_GOLF'],
+  ['Volkswagen', 'Golf 7 GTI', 'HATCHBACK', 'VOLKSWAGEN_GOLF'],
+  ['Volkswagen', 'Golf VII', 'HATCHBACK', 'VOLKSWAGEN_GOLF'],
+  ['Volkswagen', 'Golf Mk4', 'HATCHBACK', 'HATCHBACK'],
+  ['Volkswagen', 'Golf IV', 'HATCHBACK', 'HATCHBACK'],
+  ['Volkswagen', 'Golf VIII', 'HATCHBACK', 'HATCHBACK'],
+  ['Volkswagen', 'Golf Plus', 'HATCHBACK', 'HATCHBACK'],
+  ['SEAT', 'León FR', 'HATCHBACK', 'SEAT_LEON'],
+  ['SEAT', 'León ST', 'HATCHBACK', 'HATCHBACK'],
+  ['Ford', 'Focus ST', 'HATCHBACK', 'FORD_FOCUS'],
+] as const)('%s %s (%s) se dibuja como %s', (brand, model, body, design) => {
+  expect(designOf({ brand, model }, body)).toBe(design);
 });
 
 test('un Audi A4 se ve con su dibujo, y al elegir otra carrocería, con la genérica', async () => {

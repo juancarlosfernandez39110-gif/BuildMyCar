@@ -16,7 +16,7 @@ Suscripción al Preparador virtual (terminada, pendiente de la revisión del pro
 - [x] Guía de ITV y homologación por tipo de pieza, en servidor, app y web, basada en el Manual de Reformas vigente. Ver `documentation/homologation.md`.
 - [x] Potencia por euro: CV antes y después de cada mejora y lo que costó cada uno, en servidor, app y web. Ver `documentation/power-rules.md`.
 - [x] Coche en 3D según la carrocería, con color y carrocería guardados en la cuenta, en la web y en la app. Ver `documentation/car-3d.md`.
-- [x] Audi A4 berlina con su propio dibujo en 3D, sin logotipos, en la web y en la app.
+- [x] Once coches con su propio dibujo en 3D, sin logotipos, en la web y en la app: Audi A3 y A4, BMW Serie 3, Ford Focus, Mercedes Clase A y C, Renault Mégane, SEAT Ibiza y León, y Volkswagen Golf y Polo.
 - [x] Modificaciones del coche puestas en el 3D (llantas, rebaje, alerón y otras), con piezas genéricas, en la web y en la app.
 - [x] Diseño «Garaje de noche» en la web y la app: taller con luces ámbar, fotos a todo el ancho y dibujos por categoría.
 - [x] Mantenimiento y avisos: ITV, seguro, aceite y demás, por fecha o kilómetros, con historial y gasto, en servidor, app y web. Ver `documentation/maintenance.md`.
@@ -25,11 +25,12 @@ Suscripción al Preparador virtual (terminada, pendiente de la revisión del pro
 - [x] Skills para los agentes en `.claude/skills/`: cerrar fase, nueva pantalla y actualizar catálogo.
 
 ## Siguiente
-1. Probar la app en un emulador o en un móvil.
+1. Seguir dibujando coches en 3D por tandas.
+2. Probar la app en un emulador o en un móvil.
 
 ## Decisiones pendientes del propietario
 - Eslogan y logotipo.
-- Qué otros coches tendrán dibujo propio en 3D. El diseño de un coche real puede estar protegido: consultarlo antes de publicar.
+- El diseño de un coche real, como los que tienen dibujo propio en 3D, puede estar protegido: consultarlo antes de publicar.
 - Si se publica la web en internet, y dónde.
 - Cuándo activar la IA: necesita una clave de Anthropic y cuesta dinero.
 - Cuándo crear la cuenta de Google Play Console (25 $, una vez) para poder cobrar.

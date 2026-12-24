@@ -159,7 +159,9 @@ export function lowerBend({ spec, deck }: CarShape) {
     // El morro sobresale a media altura y se retrasa hacia el capó y hacia los bajos.
     const nose = 0.2 * across + 0.22 * ((z - faceTop * 0.62) / faceTop) ** 2;
     const tail = 0.13 * across + 0.2 * ((z - deck(spec.length) * 0.72) / faceTop) ** 2;
-    return [s + front * nose - rear * tail, y, z];
+    // El portón se inclina hacia la luna.
+    const hatch = (spec.design?.hatchLean ?? 0) * Math.max(0, (z - 0.76) / 0.25) ** 1.4;
+    return [s + front * nose - rear * (tail + hatch), y, z];
   };
 }
 
@@ -251,7 +253,9 @@ export function cabin(shape: CarShape) {
     const front = Math.max(0, (windscreenEnd - s) / (windscreenEnd - roofFrom));
     const rear = Math.max(0, (s - rearStart) / (roofTo - rearStart));
     const middle = 1 - (y / (spec.width / 2)) ** 2;
-    return [s - 0.17 * front * middle + 0.1 * rear * middle, y, z];
+    // En un portón, la luna sigue la curva de la chapa que tiene debajo.
+    const back = spec.design?.hatchLean ? 0.165 * (middle - 1) : 0.1 * middle;
+    return [s - 0.17 * front * middle + back * rear, y, z];
   };
   const loft = new Loft(shape);
   loft.build(

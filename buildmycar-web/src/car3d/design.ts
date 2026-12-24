@@ -11,6 +11,8 @@ export interface Design {
   crease: number;
   /** Alto del canto redondeado entre el lateral y el capó, según la distancia al morro. */
   edge: (s: number) => number;
+  /** Cuánto se adelanta la zaga por arriba, en metros. */
+  hatchLean: number;
   /** Media anchura relativa del lateral según la altura (0 a 1). */
   sideProfile: (h: number) => number;
   artwork: Record<View, Painter>;
@@ -18,4 +20,6 @@ export interface Design {
   pixelsPerMetre: Partial<Record<View, number>>;
   /** Piezas con volumen: parrilla, retrovisores… */
   details: (shape: CarShape, paint: MeshStandardMaterial) => Object3D[];
+  /** Radios de las llantas de serie, dobles, y su anchura respecto a la normal. */
+  spokes?: { count: number; width: number };
 }

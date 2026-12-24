@@ -25,14 +25,16 @@ export interface WheelOptions {
   /** Diámetro de la llanta, en pulgadas. */
   size?: number;
   brakes?: { color: string; big: boolean };
+  /** Radios dobles de las llantas de serie. */
+  stock?: { count: number; width: number };
 }
 
 /** Rueda con la cara exterior hacia +z y el eje en el origen. */
-export function createWheel(radius: number, { color, size = 18, brakes }: WheelOptions = {}) {
+export function createWheel(radius: number, { color, size = 18, brakes, stock = { count: 5, width: 1 } }: WheelOptions = {}) {
   // Orientativo: el tamaño de la rueda no cambia, y cada pulgada de llanta le quita goma.
   const rim = radius * (color ? 0.76 + Math.max(-3, Math.min(size - 18, 3)) * 0.03 : 0.74);
   const metal = color ? new MeshStandardMaterial({ color, roughness: 0.28, metalness: 0.6 }) : METAL;
-  const spokes = color ? 10 : 5;
+  const spokes = color ? 10 : stock.count;
   const half = WIDTH / 2;
   const wheel = new Group();
   const around = (points: [number, number][], material: MeshStandardMaterial) => {
@@ -52,7 +54,7 @@ export function createWheel(radius: number, { color, size = 18, brakes }: WheelO
 
   for (let i = 0; i < spokes; i++) {
     for (const side of [1, -1]) {
-      const spoke = new Mesh(spokeGeometry(rim, side, color ? 0.45 : 1), metal);
+      const spoke = new Mesh(spokeGeometry(rim, side, color ? 0.45 : stock.width), metal);
       spoke.rotation.z = (i * 2 * Math.PI) / spokes + Math.PI / 2;
       spoke.position.z = half - 0.045;
       wheel.add(spoke);
